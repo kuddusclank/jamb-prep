@@ -34,6 +34,6 @@
     "SMTP_FROM": "noreply@send.lecterniq.com"
   },
   "triggers": {
-    "crons": ["*/5 * * * *", "0 6 * * *"]
+    "crons": ["*/5 * * * *", "0 6 * * *", "0 7 * * 1", "0 14 * * 5"]
   }
 }

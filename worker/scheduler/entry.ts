@@ -20,6 +20,8 @@ import type { SmtpConfig } from '../services/smtp-client';
 import {
   drainEmailOutboxBatch,
   scanAndEnqueue24hUpgradeNudges,
+  scanAndEnqueueFridayWeekendNudges,
+  scanAndEnqueueMondayKickoffNudges,
 } from '../services/email-outbox-service';
 
 export interface SchedulerWorkerEnv extends DatabaseBindingEnv {
@@ -154,7 +156,7 @@ export function createStudyReminderSchedulerHandler(options?: SchedulerHandlerOp
           }
         );
 
-        // Process queued lifecycle emails (welcome, 24h nudge, mock results)
+        // Process queued lifecycle emails (welcome, 24h nudge, mock results, weekly campaigns)
         if (smtp) {
           try {
             const nudgedCount = await scanAndEnqueue24hUpgradeNudges(db.sql, now);
@@ -163,6 +165,35 @@ export function createStudyReminderSchedulerHandler(options?: SchedulerHandlerOp
             }
           } catch (nudgeErr) {
             console.error('[scheduler] Failed 24h upgrade nudge scan:', nudgeErr);
+          }
+
+          // Compute day of week in West Africa Time (WAT = UTC+1)
+          const watDate = new Date(now.getTime() + 1 * 60 * 60 * 1000);
+          const watDay = watDate.getUTCDay(); // 0 = Sun, 1 = Mon, ..., 5 = Fri, 6 = Sat
+          const watHour = watDate.getUTCHours();
+
+          // Friday Campaign: "Don't let your weekend go to waste" (Triggers after 12:00 WAT on Fridays)
+          if (watDay === 5 && watHour >= 12) {
+            try {
+              const friCount = await scanAndEnqueueFridayWeekendNudges(db.sql, now);
+              if (friCount > 0) {
+                console.info(`[scheduler] Enqueued ${friCount} Friday weekend upgrade campaigns.`);
+              }
+            } catch (friErr) {
+              console.error('[scheduler] Failed Friday campaign scan:', friErr);
+            }
+          }
+
+          // Monday Campaign: "Someone just scored 312 on their JAMB mock. Was it you?" (Triggers after 07:00 WAT on Mondays)
+          if (watDay === 1 && watHour >= 7) {
+            try {
+              const monCount = await scanAndEnqueueMondayKickoffNudges(db.sql, now);
+              if (monCount > 0) {
+                console.info(`[scheduler] Enqueued ${monCount} Monday kickoff upgrade campaigns.`);
+              }
+            } catch (monErr) {
+              console.error('[scheduler] Failed Monday campaign scan:', monErr);
+            }
           }
 
           try {

@@ -5,7 +5,16 @@
  * 1. Welcome Email (Immediate upon registration)
  * 2. 24-Hour Non-Subscribed Upgrade Nudge
  * 3. Mock Exam Result & Performance Breakdown
+ * 4. 20 Friday Weekend Study Campaigns (Auto-rotating)
+ * 5. 20 Monday Motivation Campaigns (Auto-rotating)
  */
+
+import {
+  type CampaignVariation,
+  FRIDAY_CAMPAIGN_VARIATIONS,
+  MONDAY_CAMPAIGN_VARIATIONS,
+  getCampaignVariation,
+} from './campaign-variations.ts';
 
 export function wrapBase64(str: string): string {
   const b64 = Buffer.from(str, 'utf8').toString('base64');
@@ -29,6 +38,30 @@ export interface UpgradeNudgeEmailData {
   profileUrl?: string;
   privacyUrl?: string;
   termsUrl?: string;
+}
+
+export interface FridayWeekendStudyEmailData {
+  studentName: string;
+  pricingUrl?: string;
+  practiceUrl?: string;
+  dashboardUrl?: string;
+  profileUrl?: string;
+  privacyUrl?: string;
+  termsUrl?: string;
+  variation?: CampaignVariation;
+  variationId?: number;
+}
+
+export interface MondayMotivationEmailData {
+  studentName: string;
+  pricingUrl?: string;
+  practiceUrl?: string;
+  dashboardUrl?: string;
+  profileUrl?: string;
+  privacyUrl?: string;
+  termsUrl?: string;
+  variation?: CampaignVariation;
+  variationId?: number;
 }
 
 export interface SubjectScoreBreakdown {
@@ -407,6 +440,497 @@ Privacy Policy: ${privacyUrl}
         <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 540px; margin-top: 16px;">
           <tr>
             <td align="center" style="font-size: 11px; color: #9ca3af;">
+              &copy; ${new Date().getFullYear()} JAMBPrep. All rights reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return { subject, html, text };
+}
+
+export function renderFridayWeekendStudyEmail(data: FridayWeekendStudyEmailData): {
+  subject: string;
+  html: string;
+  text: string;
+} {
+  const {
+    studentName,
+    pricingUrl = 'https://jambprep.lecterniq.com/pricing',
+    practiceUrl = 'https://jambprep.lecterniq.com/practice',
+    dashboardUrl = 'https://jambprep.lecterniq.com/dashboard',
+    profileUrl = 'https://jambprep.lecterniq.com/profile',
+    privacyUrl = 'https://jambprep.lecterniq.com/privacy',
+    termsUrl = 'https://jambprep.lecterniq.com/terms',
+  } = data;
+
+  const v: CampaignVariation =
+    data.variation ??
+    (data.variationId
+      ? FRIDAY_CAMPAIGN_VARIATIONS.find((it) => it.id === data.variationId) ?? FRIDAY_CAMPAIGN_VARIATIONS[0]
+      : getCampaignVariation('friday', new Date()));
+
+  const subject = v.subject;
+
+  const paragraphsHtml = v.paragraphs
+    .map((p) => `<p style="font-size: 14px; color: #475569; line-height: 1.65; margin: 0 0 16px 0;">${p}</p>`)
+    .join('\n');
+
+  const highlightBoxHtml = v.highlightBox
+    ? `
+      <div style="background-color: #f0fdf4; border-left: 4px solid #116149; border-radius: 6px; padding: 14px 18px; margin-bottom: 24px;">
+        <p style="font-size: 13px; font-weight: 700; color: #065f46; margin: 0 0 4px 0;">
+          ${v.highlightBox.title}
+        </p>
+        <p style="font-size: 13px; color: #166534; line-height: 1.5; margin: 0;">
+          ${v.highlightBox.content}
+        </p>
+      </div>`
+    : '';
+
+  const text = `Hi ${studentName},
+
+${v.headline}
+
+${v.paragraphs.join('\n\n')}
+
+${v.highlightBox ? `--- ${v.highlightBox.title} ---\n${v.highlightBox.content}\n\n` : ''}What you get this weekend with Pro (₦1,000 / month):
+• Unlimited CBT practice runs across all your 4 subjects
+• Full-length timed mock exams simulating authentic JAMB hall screens
+• Step-by-step explanations verifying why option A is correct and why B, C, D are traps
+• Full offline mode on your phone so you can practice even when you have no data
+
+${v.ctaText}:
+${pricingUrl}
+
+Or continue with your 10 free daily questions:
+${practiceUrl}
+
+---
+JAMBPrep · Your subjects. Your pace. Your next step.
+Notification Settings: ${profileUrl}
+Privacy Policy: ${privacyUrl}
+`;
+
+  const html = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+  <title>${v.headline}</title>
+  <style type="text/css">
+    body { margin: 0 !important; padding: 0 !important; -webkit-text-size-adjust: 100% !important; -ms-text-size-adjust: 100% !important; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; }
+    table { border-collapse: collapse !important; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    td, th { border-collapse: collapse !important; }
+    img { border: 0 !important; line-height: 100% !important; outline: none !important; text-decoration: none !important; display: inline-block; }
+    a { text-decoration: none; }
+    @media only screen and (max-width: 600px) {
+      .email-wrapper { padding: 12px 6px !important; }
+      .container { width: 100% !important; max-width: 100% !important; border-radius: 8px !important; }
+      .header-cell { padding: 20px 16px 14px 16px !important; }
+      .content-cell { padding: 22px 16px 20px 16px !important; }
+      .footer-cell { padding: 18px 16px !important; }
+      .headline { font-size: 19px !important; line-height: 1.35 !important; }
+      .body-text { font-size: 14px !important; line-height: 1.65 !important; }
+      .cta-table { width: 100% !important; }
+      .cta-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; font-size: 15px !important; padding: 16px 14px !important; }
+      .stack-col { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin-bottom: 12px !important; }
+      .stack-col:last-child { margin-bottom: 0 !important; }
+      .spacer-col { display: none !important; width: 0 !important; height: 0 !important; font-size: 0 !important; line-height: 0 !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8fafc;">
+  <table role="presentation" class="email-wrapper" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; padding: 36px 12px; width: 100%;">
+    <tr>
+      <td align="center">
+        <!-- Pre-header text for email clients -->
+        <div style="display: none; font-size: 1px; color: #f8fafc; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+          ${v.preheader}
+        </div>
+
+        <table role="presentation" class="container" width="560" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; width: 100%; min-width: 280px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin: 0 auto;">
+          
+          <!-- Header -->
+          <tr>
+            <td class="header-cell" style="padding: 26px 32px 18px 32px; background-color: #ffffff;">
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <a href="https://jambprep.lecterniq.com" target="_blank" style="display: inline-block;">
+                      <img src="https://jambprep.lecterniq.com/icon-192.png" width="32" height="32" alt="JAMBPrep" style="display: inline-block; vertical-align: middle; border-radius: 7px;" />
+                      <span style="display: inline-block; vertical-align: middle; padding-left: 10px; font-size: 19px; font-weight: 700; color: #116149; letter-spacing: -0.3px;">
+                        JAMB<span style="color: #0f172a;">Prep</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="font-size: 11px; font-weight: 700; color: ${v.badgeColor}; background-color: ${v.badgeBg}; border: 1px solid ${v.badgeBorder}; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;">
+                      ${v.badge}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 0 32px;"><div style="height: 1px; background-color: #f1f5f9;">&nbsp;</div></td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td class="content-cell" style="padding: 30px 32px 26px 32px;">
+              <h1 class="headline" style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; line-height: 1.35; letter-spacing: -0.3px;">
+                ${v.headline}
+              </h1>
+
+              <p class="body-text" style="font-size: 15px; color: #334155; line-height: 1.6; margin: 0 0 16px 0;">
+                Hi <strong>${studentName}</strong>,
+              </p>
+
+              ${paragraphsHtml}
+
+              ${highlightBoxHtml}
+
+              <!-- Comparison Card -->
+              <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 24px;">
+                <div style="font-size: 12px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px;">
+                  What you get this weekend:
+                </div>
+
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td class="stack-col" width="48%" valign="top" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; box-sizing: border-box;">
+                      <div style="font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 6px;">FREE PLAN</div>
+                      <div style="font-size: 13px; color: #64748b; line-height: 1.5;">
+                        &bull; Capped at 10 questions/day<br/>
+                        &bull; Study cut off after 4 mins<br/>
+                        &bull; No exam timer simulation<br/>
+                        &bull; Explanations locked
+                      </div>
+                    </td>
+                    <td class="spacer-col" width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
+                    <td class="stack-col" width="48%" valign="top" style="background-color: #f0fdf4; border: 1.5px solid #10b981; border-radius: 8px; padding: 14px; box-sizing: border-box;">
+                      <div style="font-size: 12px; font-weight: 800; color: #116149; margin-bottom: 6px;">PRO PASS &bull; &#8358;1,000/mo</div>
+                      <div style="font-size: 13px; color: #065f46; font-weight: 500; line-height: 1.5;">
+                        &bull; <strong>Unlimited</strong> CBT questions<br/>
+                        &bull; Full 2hr timed mocks<br/>
+                        &bull; Step-by-step solutions<br/>
+                        &bull; Full offline access
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- CTA Button -->
+              <table role="presentation" class="cta-table" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 18px;">
+                <tr>
+                  <td align="center">
+                    <a href="${pricingUrl}" target="_blank" class="cta-btn" style="display: inline-block; background-color: #116149; color: #ffffff; font-size: 15px; font-weight: 700; text-align: center; padding: 15px 36px; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 4px rgba(17, 97, 73, 0.25);">
+                      ${v.ctaText}
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size: 13px; color: #64748b; text-align: center; margin: 0 0 10px 0; line-height: 1.5;">
+                Busy right now? <a href="${practiceUrl}" style="color: #116149; font-weight: 600; text-decoration: underline;">Take your 10 free daily questions &rarr;</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer-cell" style="background-color: #f8fafc; padding: 20px 32px; border-top: 1px solid #e2e8f0; border-radius: 0 0 12px 12px;">
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" style="font-size: 12px; color: #94a3b8;">
+                    JAMBPrep &bull; by LecternIQ
+                  </td>
+                  <td align="right" style="font-size: 12px; color: #94a3b8;">
+                    <a href="${profileUrl}" style="color: #64748b; text-decoration: underline;">Preferences</a>
+                    &nbsp;&bull;&nbsp;
+                    <a href="${privacyUrl}" style="color: #64748b; text-decoration: underline;">Privacy</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Micro footer -->
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; margin-top: 16px;">
+          <tr>
+            <td align="center" style="font-size: 11px; color: #94a3b8;">
+              &copy; ${new Date().getFullYear()} JAMBPrep. All rights reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return { subject, html, text };
+}
+
+export function renderMondayMotivationEmail(data: MondayMotivationEmailData): {
+  subject: string;
+  html: string;
+  text: string;
+} {
+  const {
+    studentName,
+    pricingUrl = 'https://jambprep.lecterniq.com/pricing',
+    practiceUrl = 'https://jambprep.lecterniq.com/practice',
+    dashboardUrl = 'https://jambprep.lecterniq.com/dashboard',
+    profileUrl = 'https://jambprep.lecterniq.com/profile',
+    privacyUrl = 'https://jambprep.lecterniq.com/privacy',
+    termsUrl = 'https://jambprep.lecterniq.com/terms',
+  } = data;
+
+  const v: CampaignVariation =
+    data.variation ??
+    (data.variationId
+      ? MONDAY_CAMPAIGN_VARIATIONS.find((it) => it.id === data.variationId) ?? MONDAY_CAMPAIGN_VARIATIONS[0]
+      : getCampaignVariation('monday', new Date()));
+
+  const subject = v.subject;
+
+  const paragraphsHtml = v.paragraphs
+    .map((p) => `<p style="font-size: 14px; color: #475569; line-height: 1.65; margin: 0 0 16px 0;">${p}</p>`)
+    .join('\n');
+
+  const highlightBoxHtml = v.highlightBox
+    ? `
+      <div style="background-color: #f0fdf4; border-left: 4px solid #116149; border-radius: 6px; padding: 14px 18px; margin-bottom: 24px;">
+        <p style="font-size: 13px; font-weight: 700; color: #065f46; margin: 0 0 4px 0;">
+          ${v.highlightBox.title}
+        </p>
+        <p style="font-size: 13px; color: #166534; line-height: 1.5; margin: 0;">
+          ${v.highlightBox.content}
+        </p>
+      </div>`
+    : '';
+
+  const statsBannerHtml = v.statsBanner
+    ? `
+      <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 24px;">
+        <tr>
+          ${v.statsBanner
+            .map(
+              (sb, i) => `
+            <td class="stat-card" width="${Math.floor(100 / v.statsBanner!.length) - 2}%" align="center" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 8px;">
+              <div style="font-size: 20px; font-weight: 800; color: ${sb.color};">${sb.stat}</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${sb.label}</div>
+            </td>
+            ${i < v.statsBanner!.length - 1 ? '<td width="3%" style="font-size: 1px;">&nbsp;</td>' : ''}
+          `
+            )
+            .join('')}
+        </tr>
+      </table>`
+    : '';
+
+  const text = `Hi ${studentName},
+
+${v.headline}
+
+${v.paragraphs.join('\n\n')}
+
+${v.highlightBox ? `--- ${v.highlightBox.title} ---\n${v.highlightBox.content}\n\n` : ''}${v.statsBanner ? v.statsBanner.map((s) => `${s.stat} — ${s.label}`).join('\n') + '\n\n' : ''}What you unlock on Pro (₦1,000 / month):
+• Unlimited Drill Mode: Practice 50, 100, or 200 questions daily without any locks or timers
+• Verified Step-by-Step Solutions: Learn exactly WHY option B is correct and why A, C, D are traps
+• Authentic CBT Mock Simulator: Train under the exact 2-hour countdown to master exam speed
+• Diagnostic Weakness Tracker: Pinpoint the exact topics costing you marks before JAMB does
+
+${v.ctaText}:
+${pricingUrl}
+
+Go to your Dashboard:
+${dashboardUrl}
+
+---
+JAMBPrep · Your subjects. Your pace. Your next step.
+Notification Settings: ${profileUrl}
+Privacy Policy: ${privacyUrl}
+`;
+
+  const html = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+  <title>${v.headline}</title>
+  <style type="text/css">
+    body { margin: 0 !important; padding: 0 !important; -webkit-text-size-adjust: 100% !important; -ms-text-size-adjust: 100% !important; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; }
+    table { border-collapse: collapse !important; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    td, th { border-collapse: collapse !important; }
+    img { border: 0 !important; line-height: 100% !important; outline: none !important; text-decoration: none !important; display: inline-block; }
+    a { text-decoration: none; }
+    @media only screen and (max-width: 600px) {
+      .email-wrapper { padding: 12px 6px !important; }
+      .container { width: 100% !important; max-width: 100% !important; border-radius: 8px !important; }
+      .header-cell { padding: 20px 16px 14px 16px !important; }
+      .content-cell { padding: 22px 16px 20px 16px !important; }
+      .footer-cell { padding: 18px 16px !important; }
+      .headline { font-size: 19px !important; line-height: 1.35 !important; }
+      .body-text { font-size: 14px !important; line-height: 1.65 !important; }
+      .cta-table { width: 100% !important; }
+      .cta-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; font-size: 15px !important; padding: 16px 14px !important; }
+      .stack-col { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; margin-bottom: 12px !important; }
+      .stack-col:last-child { margin-bottom: 0 !important; }
+      .spacer-col { display: none !important; width: 0 !important; height: 0 !important; font-size: 0 !important; line-height: 0 !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8fafc;">
+  <table role="presentation" class="email-wrapper" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; padding: 36px 12px; width: 100%;">
+    <tr>
+      <td align="center">
+        <!-- Pre-header text for email clients -->
+        <div style="display: none; font-size: 1px; color: #f8fafc; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+          ${v.preheader}
+        </div>
+
+        <table role="presentation" class="container" width="560" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; width: 100%; min-width: 280px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin: 0 auto;">
+          
+          <!-- Header -->
+          <tr>
+            <td class="header-cell" style="padding: 26px 32px 18px 32px; background-color: #ffffff;">
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <a href="https://jambprep.lecterniq.com" target="_blank" style="display: inline-block;">
+                      <img src="https://jambprep.lecterniq.com/icon-192.png" width="32" height="32" alt="JAMBPrep" style="display: inline-block; vertical-align: middle; border-radius: 7px;" />
+                      <span style="display: inline-block; vertical-align: middle; padding-left: 10px; font-size: 19px; font-weight: 700; color: #116149; letter-spacing: -0.3px;">
+                        JAMB<span style="color: #0f172a;">Prep</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="font-size: 11px; font-weight: 700; color: ${v.badgeColor}; background-color: ${v.badgeBg}; border: 1px solid ${v.badgeBorder}; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;">
+                      ${v.badge}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding: 0 32px;"><div style="height: 1px; background-color: #f1f5f9;">&nbsp;</div></td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td class="content-cell" style="padding: 30px 32px 26px 32px;">
+              <h1 class="headline" style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; line-height: 1.35; letter-spacing: -0.3px;">
+                ${v.headline}
+              </h1>
+
+              <p class="body-text" style="font-size: 15px; color: #334155; line-height: 1.6; margin: 0 0 16px 0;">
+                Happy Monday, <strong>${studentName}</strong>.
+              </p>
+
+              ${paragraphsHtml}
+
+              ${statsBannerHtml}
+
+              ${highlightBoxHtml}
+
+              <!-- What Pro Unlocks -->
+              <div style="background-color: #f0fdf4; border-radius: 10px; border: 1px solid #bbf7d0; padding: 18px; margin-bottom: 24px;">
+                <div style="font-size: 12px; font-weight: 700; color: #116149; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px;">
+                  What you unlock the moment you activate Pro:
+                </div>
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td style="font-size: 13px; color: #14532d; padding: 5px 0; line-height: 1.5;">
+                      &bull; <strong>Unlimited Drill Mode:</strong> Practice 50, 100, or 200 questions daily without any locks or timers.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 13px; color: #14532d; padding: 5px 0; line-height: 1.5;">
+                      &bull; <strong>Verified Step-by-Step Solutions:</strong> Learn exactly WHY option B is correct and why A, C, D are traps.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 13px; color: #14532d; padding: 5px 0; line-height: 1.5;">
+                      &bull; <strong>Authentic CBT Mock Simulator:</strong> Train under the exact 2-hour countdown to master exam speed.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="font-size: 13px; color: #14532d; padding: 5px 0; line-height: 1.5;">
+                      &bull; <strong>Diagnostic Weakness Tracker:</strong> Pinpoint the exact topics costing you marks before JAMB does.
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- Price Box -->
+              <div style="text-align: center; margin-bottom: 22px;">
+                <span style="font-size: 28px; font-weight: 900; color: #116149;">&#8358;1,000</span>
+                <span style="font-size: 16px; color: #94a3b8; text-decoration: line-through; margin-left: 8px;">&#8358;2,000</span>
+                <span style="display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; color: #047857; background-color: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 12px; vertical-align: middle;">50% OFF</span>
+                <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Unlimited access for 30 days &bull; Cheaper than a plate of food</div>
+              </div>
+
+              <!-- CTA Button -->
+              <table role="presentation" class="cta-table" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 18px;">
+                <tr>
+                  <td align="center">
+                    <a href="${pricingUrl}" target="_blank" class="cta-btn" style="display: inline-block; background-color: #116149; color: #ffffff; font-size: 15px; font-weight: 700; text-align: center; padding: 15px 36px; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 4px rgba(17, 97, 73, 0.25);">
+                      ${v.ctaText}
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size: 13px; color: #64748b; text-align: center; margin: 0 0 10px 0; line-height: 1.5;">
+                Need to review your weak topics first? <a href="${dashboardUrl}" style="color: #116149; font-weight: 600; text-decoration: underline;">Open Student Dashboard &rarr;</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer-cell" style="background-color: #f8fafc; padding: 20px 32px; border-top: 1px solid #e2e8f0; border-radius: 0 0 12px 12px;">
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" style="font-size: 12px; color: #94a3b8;">
+                    JAMBPrep &bull; by LecternIQ
+                  </td>
+                  <td align="right" style="font-size: 12px; color: #94a3b8;">
+                    <a href="${profileUrl}" style="color: #64748b; text-decoration: underline;">Preferences</a>
+                    &nbsp;&bull;&nbsp;
+                    <a href="${privacyUrl}" style="color: #64748b; text-decoration: underline;">Privacy</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Micro footer -->
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; margin-top: 16px;">
+          <tr>
+            <td align="center" style="font-size: 11px; color: #94a3b8;">
               &copy; ${new Date().getFullYear()} JAMBPrep. All rights reserved.
             </td>
           </tr>

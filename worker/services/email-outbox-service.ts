@@ -12,16 +12,21 @@ import {
   render24hUpgradeNudgeEmail,
   renderMockResultEmail,
   renderWelcomeEmail,
+  renderFridayWeekendStudyEmail,
+  renderMondayMotivationEmail,
   type MockResultEmailData,
   type UpgradeNudgeEmailData,
   type WelcomeEmailData,
+  type FridayWeekendStudyEmailData,
+  type MondayMotivationEmailData,
 } from './lifecycle-email-templates';
+import { getCampaignVariation } from './campaign-variations.ts';
 
 export type SqlClient = SqlTagExecutor;
 
 export interface EnqueueEmailParams {
   userId?: string | null;
-  emailType: 'welcome' | 'unsubscribed_24h_nudge' | 'mock_result';
+  emailType: 'welcome' | 'unsubscribed_24h_nudge' | 'mock_result' | 'weekly_reengagement_friday' | 'weekly_reengagement_monday';
   recipientEmail: string;
   recipientName?: string | null;
   subject: string;
@@ -166,6 +171,180 @@ export async function scanAndEnqueue24hUpgradeNudges(
 }
 
 /**
+ * Returns ISO week string like '2026-W47' for deterministic weekly campaign deduplication.
+ */
+export function getIsoWeekString(date: Date = new Date()): string {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/**
+ * Scans for all free-tier students who are NOT attached to a school,
+ * and enqueues their Friday "Don't let your weekend go to waste" campaign email.
+ * Deduplicated per ISO week (e.g. fri-2026-W47).
+ */
+export async function scanAndEnqueueFridayWeekendNudges(
+  sql: SqlClient,
+  now: Date = new Date()
+): Promise<number> {
+  const variation = getCampaignVariation('friday', now);
+  const weekReference = `fri-${getIsoWeekString(now)}-v${variation.id}`;
+
+  try {
+    const eligibleStudents = await sql<Array<{
+      user_id: string;
+      email: string;
+      display_name: string | null;
+    }>>`
+      SELECT
+        u.id AS user_id,
+        u.email,
+        p.display_name
+      FROM auth.users u
+      JOIN public.profiles p ON p.id = u.id
+      WHERE p.role = 'student'
+        -- Exclude students attached to any school
+        AND NOT EXISTS (
+          SELECT 1 FROM public.school_students ss
+          WHERE ss.student_user_id = u.id
+        )
+        AND NOT EXISTS (
+          SELECT 1 FROM public.school_members sm
+          WHERE sm.user_id = u.id
+        )
+        -- Exclude students with an active paid subscription
+        AND NOT EXISTS (
+          SELECT 1 FROM public.subscription_entitlements se
+          WHERE se.user_id = u.id AND se.expires_at > ${now.toISOString()}::timestamptz
+        )
+        -- Exclude if already enqueued for this specific week's Friday campaign
+        AND NOT EXISTS (
+          SELECT 1 FROM public.email_outbox o
+          WHERE o.user_id = u.id
+            AND o.email_type = 'weekly_reengagement_friday'
+            AND o.reference_id = ${weekReference}
+        )
+      LIMIT 100
+    `;
+
+    let enqueuedCount = 0;
+    for (const student of eligibleStudents) {
+      if (!student.email || !student.email.includes('@')) continue;
+      const studentName = student.display_name?.trim() || student.email.split('@')[0];
+
+      const enqueued = await enqueueLifecycleEmail(sql, {
+        userId: student.user_id,
+        emailType: 'weekly_reengagement_friday',
+        recipientEmail: student.email,
+        recipientName: studentName,
+        subject: variation.subject,
+        payload: {
+          studentName,
+          pricingUrl: 'https://jambprep.lecterniq.com/pricing',
+          practiceUrl: 'https://jambprep.lecterniq.com/practice',
+          dashboardUrl: 'https://jambprep.lecterniq.com/dashboard',
+          variationId: variation.id,
+        },
+        referenceId: weekReference,
+        priority: 7,
+      });
+
+      if (enqueued) enqueuedCount++;
+    }
+
+    return enqueuedCount;
+  } catch (err) {
+    console.warn('[email-outbox] scanAndEnqueueFridayWeekendNudges error:', err);
+    return 0;
+  }
+}
+
+/**
+ * Scans for all free-tier students who are NOT attached to a school,
+ * and enqueues their Monday "Fresh week, 7 days closer to exam" kickoff campaign email.
+ * Deduplicated per ISO week (e.g. mon-2026-W47).
+ */
+export async function scanAndEnqueueMondayKickoffNudges(
+  sql: SqlClient,
+  now: Date = new Date()
+): Promise<number> {
+  const variation = getCampaignVariation('monday', now);
+  const weekReference = `mon-${getIsoWeekString(now)}-v${variation.id}`;
+
+  try {
+    const eligibleStudents = await sql<Array<{
+      user_id: string;
+      email: string;
+      display_name: string | null;
+    }>>`
+      SELECT
+        u.id AS user_id,
+        u.email,
+        p.display_name
+      FROM auth.users u
+      JOIN public.profiles p ON p.id = u.id
+      WHERE p.role = 'student'
+        -- Exclude students attached to any school
+        AND NOT EXISTS (
+          SELECT 1 FROM public.school_students ss
+          WHERE ss.student_user_id = u.id
+        )
+        AND NOT EXISTS (
+          SELECT 1 FROM public.school_members sm
+          WHERE sm.user_id = u.id
+        )
+        -- Exclude students with an active paid subscription
+        AND NOT EXISTS (
+          SELECT 1 FROM public.subscription_entitlements se
+          WHERE se.user_id = u.id AND se.expires_at > ${now.toISOString()}::timestamptz
+        )
+        -- Exclude if already enqueued for this specific week's Monday campaign
+        AND NOT EXISTS (
+          SELECT 1 FROM public.email_outbox o
+          WHERE o.user_id = u.id
+            AND o.email_type = 'weekly_reengagement_monday'
+            AND o.reference_id = ${weekReference}
+        )
+      LIMIT 100
+    `;
+
+    let enqueuedCount = 0;
+    for (const student of eligibleStudents) {
+      if (!student.email || !student.email.includes('@')) continue;
+      const studentName = student.display_name?.trim() || student.email.split('@')[0];
+
+      const enqueued = await enqueueLifecycleEmail(sql, {
+        userId: student.user_id,
+        emailType: 'weekly_reengagement_monday',
+        recipientEmail: student.email,
+        recipientName: studentName,
+        subject: variation.subject,
+        payload: {
+          studentName,
+          pricingUrl: 'https://jambprep.lecterniq.com/pricing',
+          practiceUrl: 'https://jambprep.lecterniq.com/practice',
+          dashboardUrl: 'https://jambprep.lecterniq.com/dashboard',
+          variationId: variation.id,
+        },
+        referenceId: weekReference,
+        priority: 7,
+      });
+
+      if (enqueued) enqueuedCount++;
+    }
+
+    return enqueuedCount;
+  } catch (err) {
+    console.warn('[email-outbox] scanAndEnqueueMondayKickoffNudges error:', err);
+    return 0;
+  }
+}
+
+/**
  * Claims and delivers a throttled batch of pending/retryable emails from the outbox.
  * Paces deliveries to protect the SMTP server from load spikes.
  */
@@ -258,6 +437,10 @@ export async function drainEmailOutboxBatch(
         emailContent = renderWelcomeEmail(item.payload_json as WelcomeEmailData);
       } else if (item.email_type === 'unsubscribed_24h_nudge') {
         emailContent = render24hUpgradeNudgeEmail(item.payload_json as UpgradeNudgeEmailData);
+      } else if (item.email_type === 'weekly_reengagement_friday') {
+        emailContent = renderFridayWeekendStudyEmail(item.payload_json as FridayWeekendStudyEmailData);
+      } else if (item.email_type === 'weekly_reengagement_monday') {
+        emailContent = renderMondayMotivationEmail(item.payload_json as MondayMotivationEmailData);
       } else if (item.email_type === 'mock_result') {
         emailContent = renderMockResultEmail(item.payload_json as MockResultEmailData);
       } else {
