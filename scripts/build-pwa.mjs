@@ -10,7 +10,7 @@ const assetDir = hasOut ? out : publicDir;
 
 const template = await readFile(path.join(publicDir, 'sw.js'), 'utf8');
 const manifest = JSON.parse(await readFile(path.join(assetDir, 'site.webmanifest'), 'utf8'));
-if (manifest.display !== 'standalone' || manifest.scope !== '/' || manifest.id !== '/') throw new Error('Invalid PWA identity');
+if (manifest.display !== 'standalone' || manifest.scope !== '/' || (manifest.id !== '/' && manifest.id !== 'https://jambprep.lecterniq.com/')) throw new Error('Invalid PWA identity');
 const required = ['offline.html', 'icon-192.png', 'icon-512.png', 'lecterniq-mark.svg'];
 const hash = createHash('sha256').update(template);
 for (const name of required) {

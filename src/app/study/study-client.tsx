@@ -10,6 +10,7 @@ import {
   Search,
   Clock,
   CheckCircle2,
+  Circle,
   Layers,
   ChevronRight,
   GraduationCap,
@@ -168,6 +169,64 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
   const [topicSearchQuery, setTopicSearchQuery] = useState("");
   const [isStrategiesOpen, setIsStrategiesOpen] = useState(false);
 
+  // ==========================================
+  // TOPIC READING PROGRESS STATE & SYNC
+  // ==========================================
+  const storageKey = userId
+    ? `jambprep_study_read_topics_${userId}`
+    : "jambprep_study_read_topics_guest";
+
+  const [readTopicKeys, setReadTopicKeys] = useState<Set<string>>(() => new Set());
+  const [readingSeconds, setReadingSeconds] = useState(0);
+  const [scrolledToBottom, setScrolledToBottom] = useState(false);
+  const bottomSentinelRef = React.useRef<HTMLDivElement>(null);
+
+  // Load completed topics from localStorage
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          setReadTopicKeys(new Set(arr));
+        }
+      }
+    } catch {
+      // Ignore localStorage errors
+    }
+  }, [storageKey]);
+
+  // Helper to persist updated completed topics
+  const saveReadTopicKeys = (newSet: Set<string>) => {
+    setReadTopicKeys(newSet);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(Array.from(newSet)));
+    } catch {
+      // Ignore localStorage errors
+    }
+  };
+
+  const toggleTopicReadStatus = (subjectCode: string, topicSlug: string) => {
+    const key = `${subjectCode.toUpperCase()}:${topicSlug.toLowerCase()}`;
+    const next = new Set(readTopicKeys);
+    if (next.has(key)) {
+      next.delete(key);
+    } else {
+      next.add(key);
+    }
+    saveReadTopicKeys(next);
+  };
+
+  const markTopicRead = (subjectCode: string, topicSlug: string) => {
+    const key = `${subjectCode.toUpperCase()}:${topicSlug.toLowerCase()}`;
+    if (!readTopicKeys.has(key)) {
+      const next = new Set(readTopicKeys);
+      next.add(key);
+      saveReadTopicKeys(next);
+    }
+  };
+
   // Active Subject & Topic
   const activeSubject = useMemo(() => {
     return getStudySubject(currentSubjectCode);
@@ -252,6 +311,50 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [currentTopicSlug, currentSubjectCode]);
+
+  // Reset timer & scroll detector when active topic changes
+  useEffect(() => {
+    setReadingSeconds(0);
+    setScrolledToBottom(false);
+  }, [activeTopic?.id]);
+
+  // Active reading dwell timer (1s tick)
+  useEffect(() => {
+    if (!activeTopic) return;
+    const timer = setInterval(() => {
+      setReadingSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [activeTopic?.id]);
+
+  // IntersectionObserver to detect scrolling to base of topic article
+  useEffect(() => {
+    if (!activeTopic) return;
+    const node = bottomSentinelRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const first = entries[0];
+        if (first && first.isIntersecting) {
+          setScrolledToBottom(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [activeTopic?.id]);
+
+  // Dual condition auto-complete: dwell time >= 30 seconds AND scrolled to base
+  useEffect(() => {
+    if (!activeSubject || !activeTopic) return;
+    const key = `${activeSubject.code.toUpperCase()}:${activeTopic.slug.toLowerCase()}`;
+    if (!readTopicKeys.has(key) && readingSeconds >= 30 && scrolledToBottom) {
+      markTopicRead(activeSubject.code, activeTopic.slug);
+    }
+  }, [readingSeconds, scrolledToBottom, activeSubject, activeTopic, readTopicKeys]);
 
   // ==========================================
   // SUBSCRIPTION & PAYWALL GATE
@@ -360,6 +463,10 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
   // VIEW 3: TOPIC SUMMARY READER
   // ==========================================
   if (activeSubject && activeTopic) {
+    const isCurrentTopicRead = readTopicKeys.has(
+      `${activeSubject.code.toUpperCase()}:${activeTopic.slug.toLowerCase()}`
+    );
+
     return (
       <div className="space-y-6 max-w-4xl mx-auto pb-16">
         <StudyPageHeader
@@ -386,8 +493,18 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
               </span>
             </div>
           }
-          badge={`TOPIC ${activeTopic.order} OF ${activeSubject.totalTopics}`}
-          badgeIcon={<BookOpen size={13} className="text-[#116149]" />}
+          badge={
+            isCurrentTopicRead
+              ? `TOPIC ${activeTopic.order} OF ${activeSubject.totalTopics} • READ ✓`
+              : `TOPIC ${activeTopic.order} OF ${activeSubject.totalTopics}`
+          }
+          badgeIcon={
+            isCurrentTopicRead ? (
+              <CheckCircle2 size={13} className="text-emerald-600" />
+            ) : (
+              <BookOpen size={13} className="text-[#116149]" />
+            )
+          }
           title={activeTopic.title}
           subtitle={`${activeSubject.name} (${activeSubject.code}) • ~${activeTopic.readingTimeMinutes} min read • Comprehensive UTME Study Note`}
           rightElement={
@@ -419,9 +536,59 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
         )}
 
         {/* Main Content Article */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs">
+        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs relative">
           <StudyContentRenderer content={activeTopic.content} />
+          {/* Bottom sentinel for scroll detection */}
+          <div ref={bottomSentinelRef} className="h-6 w-full" />
         </article>
+
+        {/* Topic Reading Completion Card & Manual Button */}
+        <div
+          className={`p-4 sm:p-5 rounded-2xl border transition-all ${
+            isCurrentTopicRead
+              ? "bg-emerald-50/70 border-emerald-200 text-emerald-950"
+              : "bg-white border-slate-200 text-slate-800"
+          } shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
+        >
+          <div className="flex items-center gap-3">
+            <div
+              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                isCurrentTopicRead
+                  ? "bg-emerald-600 text-white"
+                  : "bg-slate-100 text-slate-400 border border-slate-200"
+              }`}
+            >
+              <CheckCircle2 size={20} />
+            </div>
+            <div className="space-y-0.5">
+              <h4 className="text-xs sm:text-sm font-bold">
+                {isCurrentTopicRead ? "Topic Marked as Read" : "Reading Dwell & Progress Tracker"}
+              </h4>
+              <p className="text-[11px] sm:text-xs text-slate-500">
+                {isCurrentTopicRead
+                  ? "Completed and logged. You can review this note anytime or jump into practice questions."
+                  : readingSeconds < 30
+                  ? `Active reading time: ${readingSeconds}s / 30s. Spend at least 30 seconds and scroll to the base to auto-complete.`
+                  : "30s reading target reached! Scroll to the base of the note or click to mark as read."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleTopicReadStatus(activeSubject.code, activeTopic.slug)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
+                isCurrentTopicRead
+                  ? "bg-emerald-700 text-white hover:bg-emerald-800"
+                  : "bg-[#092E28] text-white hover:bg-[#116149]"
+              }`}
+            >
+              <CheckCircle2 size={16} />
+              <span>{isCurrentTopicRead ? "Marked as Read ✓" : "Mark as Read"}</span>
+            </button>
+          </div>
+        </div>
 
         {/* Bottom Navigation */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
@@ -470,6 +637,13 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
   // VIEW 2: SUBJECT TOPIC LIST
   // ==========================================
   if (activeSubject) {
+    const completedTopicsInActiveSubject = activeSubject.topics.filter((t) =>
+      readTopicKeys.has(`${activeSubject.code.toUpperCase()}:${t.slug.toLowerCase()}`)
+    ).length;
+    const activeSubjectProgressPercent = Math.round(
+      (completedTopicsInActiveSubject / (activeSubject.totalTopics || 1)) * 100
+    );
+
     return (
       <div className="space-y-6 max-w-5xl mx-auto pb-16">
         <StudyPageHeader
@@ -502,6 +676,28 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
             </Link>
           }
         />
+
+        {/* Subject Progress Bar Card */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2.5 shadow-xs">
+          <div className="flex items-center justify-between text-xs sm:text-sm font-semibold">
+            <div className="flex items-center gap-2">
+              <span className="text-slate-900 font-bold">Topic Reading Progress</span>
+              <span className="text-slate-300">|</span>
+              <span className="text-emerald-700 font-semibold">
+                {completedTopicsInActiveSubject} of {activeSubject.totalTopics} topics read
+              </span>
+            </div>
+            <span className="font-mono font-bold text-emerald-800">
+              {activeSubjectProgressPercent}%
+            </span>
+          </div>
+          <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div
+              className="bg-emerald-600 h-full rounded-full transition-all duration-500 ease-out"
+              style={{ width: `${activeSubjectProgressPercent}%` }}
+            />
+          </div>
+        </div>
 
         {/* Subject Overview Card */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-xs">
@@ -595,46 +791,85 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs text-slate-500 font-semibold px-1">
             <span>OFFICIAL SYLLABUS TOPICS ({filteredTopics.length})</span>
-            <span>READING TIME</span>
+            <span>STATUS / DURATION</span>
           </div>
 
           <div className="space-y-2.5">
-            {filteredTopics.map((topic) => (
-              <div
-                key={topic.id}
-                onClick={() => handleSelectTopic(activeSubject.code, topic.slug)}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-white hover:border-[#116149] hover:shadow-xs transition-all cursor-pointer"
-              >
-                <div className="space-y-1.5 flex-1">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 text-xs font-mono font-bold text-slate-700">
-                      {String(topic.order).padStart(2, "0")}
-                    </span>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#116149] transition-colors">
-                      <MathRenderer content={topic.title} />
-                    </h3>
+            {filteredTopics.map((topic) => {
+              const isTopicRead = readTopicKeys.has(
+                `${activeSubject.code.toUpperCase()}:${topic.slug.toLowerCase()}`
+              );
+
+              return (
+                <div
+                  key={topic.id}
+                  onClick={() => handleSelectTopic(activeSubject.code, topic.slug)}
+                  className={`group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border transition-all cursor-pointer ${
+                    isTopicRead
+                      ? "border-emerald-200 bg-emerald-50/25 hover:border-emerald-400 hover:bg-emerald-50/45"
+                      : "border-slate-200 bg-white hover:border-[#116149] hover:shadow-xs"
+                  }`}
+                >
+                  <div className="space-y-1.5 flex-1">
+                    <div className="flex items-center gap-2.5">
+                      {isTopicRead ? (
+                        <span
+                          className="flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-600 text-white shrink-0 shadow-2xs"
+                          title="Completed topic"
+                        >
+                          <CheckCircle2 size={15} />
+                        </span>
+                      ) : (
+                        <span
+                          className="flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 text-xs font-mono font-bold text-slate-400 shrink-0"
+                          title="Unread topic"
+                        >
+                          {String(topic.order).padStart(2, "0")}
+                        </span>
+                      )}
+                      <h3
+                        className={`text-sm sm:text-base font-bold transition-colors ${
+                          isTopicRead
+                            ? "text-slate-900 group-hover:text-emerald-800"
+                            : "text-slate-800 group-hover:text-[#116149]"
+                        }`}
+                      >
+                        <MathRenderer content={topic.title} />
+                      </h3>
+                    </div>
+
+                    {topic.subtopics.length > 0 && (
+                      <p className="text-xs text-slate-500 line-clamp-1 pl-8">
+                        {topic.subtopics.slice(0, 4).join(" • ")}
+                      </p>
+                    )}
                   </div>
 
-                  {topic.subtopics.length > 0 && (
-                    <p className="text-xs text-slate-500 line-clamp-1 pl-8">
-                      {topic.subtopics.slice(0, 4).join(" • ")}
-                    </p>
-                  )}
-                </div>
+                  <div className="flex items-center gap-3 self-end sm:self-auto shrink-0 pl-8 sm:pl-0">
+                    <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
+                      <Clock size={13} />
+                      <span>~{topic.readingTimeMinutes} min</span>
+                    </span>
 
-                <div className="flex items-center gap-4 self-end sm:self-auto shrink-0 pl-8 sm:pl-0">
-                  <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
-                    <Clock size={13} />
-                    <span>~{topic.readingTimeMinutes} min</span>
-                  </span>
+                    {isTopicRead ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100/90 text-emerald-800 text-xs font-bold border border-emerald-200">
+                        <CheckCircle2 size={13} className="text-emerald-700" />
+                        <span>Read</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-500 text-xs font-medium border border-slate-200">
+                        <Circle size={10} className="text-slate-400" />
+                        <span>Unread</span>
+                      </span>
+                    )}
 
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
-                    <span>Read Topic</span>
-                    <ChevronRight size={14} />
-                  </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
+                      <ChevronRight size={14} />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {filteredTopics.length === 0 && (
               <div className="p-8 text-center rounded-xl border border-slate-200 bg-white space-y-2">
@@ -778,59 +1013,85 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {displayedSubjects.map((subj) => (
-              <div
-                key={subj.code}
-                onClick={() => handleSelectSubject(subj.code)}
-                className="group relative flex flex-col justify-between p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#116149] hover:shadow-xs transition-all cursor-pointer space-y-4"
-              >
-                {/* Header row */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-md bg-slate-100 font-mono text-xs font-bold text-slate-700 border border-slate-200">
-                      {subj.code}
-                    </span>
+            {displayedSubjects.map((subj) => {
+              const completedInSubj = subj.topics.filter((t) =>
+                readTopicKeys.has(`${subj.code.toUpperCase()}:${t.slug.toLowerCase()}`)
+              ).length;
+              const subjPercent = Math.round((completedInSubj / (subj.totalTopics || 1)) * 100);
 
-                    <div className="flex items-center gap-1.5">
-                      {subj.isCompulsory ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#116149] border border-emerald-200 text-[10.5px] font-bold">
-                          Compulsory
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200 text-[10.5px] font-semibold">
-                          Elective
-                        </span>
-                      )}
+              return (
+                <div
+                  key={subj.code}
+                  onClick={() => handleSelectSubject(subj.code)}
+                  className="group relative flex flex-col justify-between p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#116149] hover:shadow-xs transition-all cursor-pointer space-y-4"
+                >
+                  {/* Header row */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-1 rounded-md bg-slate-100 font-mono text-xs font-bold text-slate-700 border border-slate-200">
+                        {subj.code}
+                      </span>
+
+                      <div className="flex items-center gap-1.5">
+                        {subj.isCompulsory ? (
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#116149] border border-emerald-200 text-[10.5px] font-bold">
+                            Compulsory
+                          </span>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200 text-[10.5px] font-semibold">
+                            Elective
+                          </span>
+                        )}
+                      </div>
                     </div>
+
+                    <h3 className="text-lg font-bold text-[#092E28] group-hover:text-[#116149] transition-colors">
+                      {subj.name}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                      {getCleanSubjectSnippet(subj.overview)}
+                    </p>
+
+                    {completedInSubj > 0 && (
+                      <div className="space-y-1.5 pt-1">
+                        <div className="flex items-center justify-between text-[11px] font-semibold">
+                          <span className="text-emerald-700 font-bold">
+                            {completedInSubj} of {subj.totalTopics} read
+                          </span>
+                          <span className="font-mono text-emerald-800">{subjPercent}%</span>
+                        </div>
+                        <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                          <div
+                            className="bg-emerald-600 h-full rounded-full transition-all duration-300"
+                            style={{ width: `${subjPercent}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#092E28] group-hover:text-[#116149] transition-colors">
-                    {subj.name}
-                  </h3>
+                  {/* Footer row */}
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-3 text-slate-500 font-medium">
+                      <span className="flex items-center gap-1">
+                        <BookOpen size={13} />
+                        <span>{subj.totalTopics} Topics</span>
+                      </span>
+                      <span>•</span>
+                      <span className={completedInSubj > 0 ? "text-emerald-700 font-bold" : "text-slate-500"}>
+                        {completedInSubj > 0 ? `${completedInSubj}/${subj.totalTopics} Read` : `${subj.questionCount} Questions`}
+                      </span>
+                    </div>
 
-                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                    {getCleanSubjectSnippet(subj.overview)}
-                  </p>
-                </div>
-
-                {/* Footer row */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-3 text-slate-500 font-medium">
-                    <span className="flex items-center gap-1">
-                      <BookOpen size={13} />
-                      <span>{subj.totalTopics} Topics</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
+                      <span>Explore Topics</span>
+                      <ArrowRight size={14} />
                     </span>
-                    <span>•</span>
-                    <span>{subj.questionCount} Questions</span>
                   </div>
-
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
-                    <span>Explore Topics</span>
-                    <ArrowRight size={14} />
-                  </span>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
