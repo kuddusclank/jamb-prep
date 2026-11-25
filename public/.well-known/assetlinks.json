@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.lecterniq.jambprep",
+        "sha256_cert_fingerprints": ["31:9F:0F:6A:D0:29:56:AD:CE:F6:16:37:CB:94:09:62:FC:8B:B6:6E:88:EA:B1:01:DB:34:6B:82:92:BE:D7:C9"]
+      }
+    }]
