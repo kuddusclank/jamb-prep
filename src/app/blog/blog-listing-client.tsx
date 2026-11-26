@@ -77,11 +77,11 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
     <div className="min-h-screen bg-[#F6F8F5] text-[#092E28]">
       {/* Top Header */}
       <header className="sticky top-0 z-40 border-b border-zinc-200/60 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href={homeHref} className="flex items-center gap-2.5" title={homeLabel}>
-            <BrandMark size={28} />
-            <span className="text-lg font-bold tracking-tight text-[#092E28]">JAMBPrep</span>
-            <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-600">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-3.5 py-3 sm:px-6 sm:py-3.5">
+          <Link href={homeHref} className="flex items-center gap-2" title={homeLabel}>
+            <BrandMark size={24} />
+            <span className="text-base sm:text-lg font-bold tracking-tight text-[#092E28]">JAMBPrep</span>
+            <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-zinc-600">
               Blog
             </span>
           </Link>
@@ -120,35 +120,35 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
             )}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {isAuthenticated ? (
               <>
                 <Link
                   href="/practice"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                 >
                   <Layers size={13} className="text-[#116149]" />
                   Practice
                 </Link>
                 <Link
-                  href="/dashboard"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                  href={homeHref}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3 py-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
                 >
                   <LayoutDashboard size={13} />
-                  <span>Dashboard</span>
+                  <span>{homeLabel}</span>
                 </Link>
               </>
             ) : (
               <>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-zinc-200/60 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                  className="rounded-xl border border-zinc-200/60 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                  className="rounded-xl bg-[#116149] px-3 py-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
                 >
                   Start Free
                 </Link>

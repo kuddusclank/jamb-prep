@@ -100,59 +100,60 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
     <div className="min-h-screen bg-[#F6F8F5] text-[#092E28]">
       {/* Top Header */}
       <header className="sticky top-0 z-40 border-b border-zinc-200/60 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-2">
-            {isAuthenticated && (
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 hover:text-[#116149] transition shadow-xs"
-              >
-                <LayoutDashboard size={14} className="text-[#116149]" />
-                <span className="hidden sm:inline">Back to</span> Dashboard
-              </Link>
-            )}
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-3.5 py-3 sm:px-6 sm:py-3.5">
+          {/* Left: Back Link */}
+          <div className="flex items-center shrink-0">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 hover:text-[#116149] transition"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-zinc-600 hover:bg-zinc-100/70 hover:text-[#116149] transition"
+              title="Return to Blog"
             >
-              <ArrowLeft size={15} /> All Articles
+              <ArrowLeft size={15} />
+              <span className="hidden sm:inline">All Articles</span>
+              <span className="sm:hidden font-medium">Blog</span>
             </Link>
           </div>
 
-          <Link href={homeHref} className="flex items-center gap-2" title={homeLabel}>
-            <BrandMark size={24} />
-            <span className="text-base font-bold text-[#092E28]">JAMBPrep</span>
+          {/* Center: Brand Identity */}
+          <Link
+            href={homeHref}
+            className="flex items-center gap-2 px-1 text-center"
+            title={homeLabel}
+          >
+            <BrandMark size={22} />
+            <span className="text-sm sm:text-base font-bold tracking-tight text-[#092E28]">JAMBPrep</span>
           </Link>
 
-          <div className="flex items-center gap-2">
+          {/* Right: Auth-Aware Actions */}
+          <div className="flex items-center gap-2 shrink-0">
             {isAuthenticated ? (
               <>
                 <Link
                   href="/practice"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                 >
                   <Layers size={13} className="text-[#116149]" />
                   Practice
                 </Link>
                 <Link
-                  href="/dashboard"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                  href={homeHref}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3 py-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
                 >
                   <LayoutDashboard size={13} />
-                  <span>Dashboard</span>
+                  <span>{homeLabel}</span>
                 </Link>
               </>
             ) : (
               <>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                  className="rounded-xl border border-zinc-200/60 bg-white px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                  className="rounded-xl bg-[#116149] px-3 py-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
                 >
                   Start Free
                 </Link>
@@ -163,16 +164,16 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
       </header>
 
       {/* Article Container */}
-      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 space-y-8">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:py-10 sm:px-6 space-y-8">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400">
-          <Link href={homeHref} className="hover:text-zinc-600 font-medium">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400 overflow-x-auto whitespace-nowrap scrollbar-none py-0.5">
+          <Link href={homeHref} className="hover:text-zinc-600 font-medium shrink-0">
             {homeLabel}
           </Link>
-          <span>/</span>
-          <Link href="/blog" className="hover:text-zinc-600">Blog</Link>
-          <span>/</span>
-          <span className="text-zinc-600 font-medium">{cat.label}</span>
+          <span className="shrink-0">/</span>
+          <Link href="/blog" className="hover:text-zinc-600 shrink-0">Blog</Link>
+          <span className="shrink-0">/</span>
+          <span className="text-zinc-600 font-medium shrink-0">{cat.label}</span>
         </nav>
 
         {/* Article Header Card */}
