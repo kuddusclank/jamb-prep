@@ -125,10 +125,10 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+              className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-150 active:scale-95 cursor-pointer ${
                 selectedCategory === cat.id
                   ? "bg-[#092E28] text-white shadow-xs"
-                  : "border border-zinc-200/60 bg-white text-zinc-600 hover:bg-zinc-50 shadow-xs"
+                  : "border border-zinc-200/60 bg-white text-zinc-600 hover:bg-zinc-50 hover:border-zinc-300 shadow-xs"
               }`}
             >
               {cat.label}
@@ -138,7 +138,11 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
 
         {/* Featured Post (Hero Card) */}
         {featuredPost && (
-          <div className="overflow-hidden rounded-3xl border border-zinc-200/60 bg-white p-6 sm:p-8 shadow-xs transition hover:border-zinc-300/80 hover:shadow-sm">
+          <Link
+            href={`/blog/${featuredPost.slug}/`}
+            prefetch={true}
+            className="group block overflow-hidden rounded-3xl border border-zinc-200/60 bg-white p-6 sm:p-8 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md cursor-pointer"
+          >
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <div className="flex items-center gap-2">
@@ -160,11 +164,9 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                   </span>
                 </div>
 
-                <Link href={`/blog/${featuredPost.slug}/`}>
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#092E28] hover:text-[#116149] transition">
-                    {featuredPost.title}
-                  </h2>
-                </Link>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#092E28] group-hover:text-[#116149] transition">
+                  {featuredPost.title}
+                </h2>
 
                 <p className="text-xs sm:text-sm leading-relaxed text-zinc-600">
                   {featuredPost.excerpt}
@@ -186,15 +188,12 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
               </div>
 
               <div>
-                <Link
-                  href={`/blog/${featuredPost.slug}/`}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#092E28] px-5 py-3 text-xs font-bold text-white shadow-xs hover:bg-[#116149] transition"
-                >
+                <span className="inline-flex items-center gap-2 rounded-2xl bg-[#092E28] px-5 py-3 text-xs font-bold text-white shadow-xs group-hover:bg-[#116149] group-hover:translate-x-0.5 transition">
                   Read Full Article <ArrowRight size={15} />
-                </Link>
+                </span>
               </div>
             </div>
-          </div>
+          </Link>
         )}
 
         {/* Post Grid */}
@@ -215,9 +214,11 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                 badge: "bg-zinc-100 text-zinc-800 border-zinc-200/60",
               };
               return (
-                <article
+                <Link
                   key={post.id}
-                  className="flex flex-col justify-between rounded-2xl border border-zinc-200/60 bg-white p-5 shadow-xs transition hover:border-zinc-300/80 hover:shadow-sm"
+                  href={`/blog/${post.slug}/`}
+                  prefetch={true}
+                  className="group flex flex-col justify-between rounded-2xl border border-zinc-200/60 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-md cursor-pointer active:scale-[0.99]"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -231,11 +232,9 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                       </span>
                     </div>
 
-                    <Link href={`/blog/${post.slug}/`}>
-                      <h3 className="text-base font-bold text-[#092E28] hover:text-[#116149] transition line-clamp-2">
-                        {post.title}
-                      </h3>
-                    </Link>
+                    <h3 className="text-base font-bold text-[#092E28] group-hover:text-[#116149] transition line-clamp-2">
+                      {post.title}
+                    </h3>
 
                     <p className="text-xs text-zinc-600 line-clamp-3 leading-relaxed">
                       {post.excerpt}
@@ -251,14 +250,11 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                           })
                         : "Recent"}
                     </span>
-                    <Link
-                      href={`/blog/${post.slug}/`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#116149] hover:underline"
-                    >
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#116149] group-hover:translate-x-1 transition-transform">
                       Read <ArrowRight size={13} />
-                    </Link>
+                    </span>
                   </div>
-                </article>
+                </Link>
               );
             })}
           </div>

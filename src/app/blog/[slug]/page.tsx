@@ -4,7 +4,7 @@ import { getBlogPostBySlug, incrementBlogPostViews } from "@/lib/blog/queries";
 import ArticleReaderClient from "./article-reader-client";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 const SITE_URL = "https://jambprep.lecterniq.com";
 
