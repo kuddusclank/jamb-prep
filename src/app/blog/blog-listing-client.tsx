@@ -7,10 +7,10 @@ import { ArrowRight, Clock, Calendar, Search, Sparkles, Pin } from "lucide-react
 import type { PublicBlogPost } from "@/lib/blog/queries";
 
 const CATEGORY_MAP: Record<string, { label: string; badge: string }> = {
-  news: { label: "JAMB News", badge: "bg-blue-50 text-blue-800 border-blue-200" },
-  solution: { label: "Question Breakdown", badge: "bg-emerald-50 text-emerald-800 border-emerald-200" },
-  tips: { label: "Exam Hack", badge: "bg-amber-50 text-amber-800 border-amber-200" },
-  guide: { label: "University Guide", badge: "bg-purple-50 text-purple-800 border-purple-200" },
+  news: { label: "JAMB News", badge: "bg-blue-50/70 text-blue-700 border-blue-200/60" },
+  solution: { label: "Question Breakdown", badge: "bg-emerald-50/70 text-emerald-700 border-emerald-200/60" },
+  tips: { label: "Exam Hack", badge: "bg-amber-50/70 text-amber-700 border-amber-200/60" },
+  guide: { label: "University Guide", badge: "bg-purple-50/70 text-purple-700 border-purple-200/60" },
 };
 
 export default function BlogListingClient({ initialPosts }: { initialPosts: PublicBlogPost[] }) {
@@ -39,7 +39,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
   return (
     <div className="min-h-screen bg-[#F6F8F5] text-[#092E28]">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-zinc-200/60 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <BrandMark size={28} />
@@ -67,7 +67,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
           <div className="flex items-center gap-2.5">
             <Link
               href="/login"
-              className="rounded-xl border border-zinc-200 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition"
+              className="rounded-xl border border-zinc-200/60 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
             >
               Sign In
             </Link>
@@ -82,9 +82,9 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
       </header>
 
       {/* Hero Editorial Header */}
-      <section className="border-b border-zinc-200 bg-white px-4 py-12 sm:px-6 sm:py-16">
+      <section className="border-b border-zinc-200/60 bg-white px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl text-center space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/60 bg-emerald-50/70 px-3 py-1 text-xs font-semibold text-emerald-800">
             <Sparkles size={13} /> Official JAMBPrep Intelligence & Insights
           </span>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#092E28] sm:text-4xl">
@@ -104,7 +104,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search topics, questions, or updates..."
-                className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 pl-10 pr-4 py-2.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-700 focus:bg-white focus:outline-none transition shadow-xs"
+                className="w-full rounded-2xl border border-zinc-200/60 bg-zinc-50/80 pl-10 pr-4 py-2.5 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-700 focus:bg-white focus:outline-none transition shadow-xs"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
       {/* Main Content Area */}
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 border-b border-zinc-200 pb-6">
+        <div className="flex flex-wrap items-center justify-center gap-2 border-b border-zinc-200/60 pb-6">
           {[
             { id: "all", label: "All Posts" },
             { id: "news", label: "JAMB News" },
@@ -128,7 +128,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
               className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 selectedCategory === cat.id
                   ? "bg-[#092E28] text-white shadow-xs"
-                  : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
+                  : "border border-zinc-200/60 bg-white text-zinc-600 hover:bg-zinc-50 shadow-xs"
               }`}
             >
               {cat.label}
@@ -138,7 +138,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
 
         {/* Featured Post (Hero Card) */}
         {featuredPost && (
-          <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-xs transition hover:border-zinc-300">
+          <div className="overflow-hidden rounded-3xl border border-zinc-200/60 bg-white p-6 sm:p-8 shadow-xs transition hover:border-zinc-300/80 hover:shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <div className="flex items-center gap-2">
@@ -150,7 +150,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                     {CATEGORY_MAP[featuredPost.category]?.label || featuredPost.category}
                   </span>
                   {featuredPost.isPinned && (
-                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                    <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200/60 bg-emerald-50/70 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
                       <Pin size={11} /> Featured Update
                     </span>
                   )}
@@ -160,7 +160,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                   </span>
                 </div>
 
-                <Link href={`/blog/${featuredPost.slug}`}>
+                <Link href={`/blog/${featuredPost.slug}/`}>
                   <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#092E28] hover:text-[#116149] transition">
                     {featuredPost.title}
                   </h2>
@@ -187,7 +187,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
 
               <div>
                 <Link
-                  href={`/blog/${featuredPost.slug}`}
+                  href={`/blog/${featuredPost.slug}/`}
                   className="inline-flex items-center gap-2 rounded-2xl bg-[#092E28] px-5 py-3 text-xs font-bold text-white shadow-xs hover:bg-[#116149] transition"
                 >
                   Read Full Article <ArrowRight size={15} />
@@ -199,7 +199,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
 
         {/* Post Grid */}
         {filteredPosts.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-zinc-200 bg-white p-12 text-center space-y-2">
+          <div className="rounded-3xl border border-dashed border-zinc-200/80 bg-white p-12 text-center space-y-2">
             <h3 className="text-base font-bold text-[#092E28]">No articles found</h3>
             <p className="text-xs text-zinc-500">
               {searchQuery
@@ -212,12 +212,12 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
             {standardPosts.map((post) => {
               const cat = CATEGORY_MAP[post.category] || {
                 label: post.category,
-                badge: "bg-zinc-100 text-zinc-800 border-zinc-200",
+                badge: "bg-zinc-100 text-zinc-800 border-zinc-200/60",
               };
               return (
                 <article
                   key={post.id}
-                  className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition hover:border-zinc-300 hover:shadow-sm"
+                  className="flex flex-col justify-between rounded-2xl border border-zinc-200/60 bg-white p-5 shadow-xs transition hover:border-zinc-300/80 hover:shadow-sm"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -231,7 +231,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                       </span>
                     </div>
 
-                    <Link href={`/blog/${post.slug}`}>
+                    <Link href={`/blog/${post.slug}/`}>
                       <h3 className="text-base font-bold text-[#092E28] hover:text-[#116149] transition line-clamp-2">
                         {post.title}
                       </h3>
@@ -252,7 +252,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
                         : "Recent"}
                     </span>
                     <Link
-                      href={`/blog/${post.slug}`}
+                      href={`/blog/${post.slug}/`}
                       className="inline-flex items-center gap-1 font-semibold text-[#116149] hover:underline"
                     >
                       Read <ArrowRight size={13} />
@@ -266,7 +266,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
       </main>
 
       {/* Bottom Footer */}
-      <footer className="border-t border-zinc-200 bg-white py-10 mt-16 text-center text-xs text-zinc-400">
+      <footer className="border-t border-zinc-200/60 bg-white py-10 mt-16 text-center text-xs text-zinc-400">
         <div className="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} LecternIQ. All rights reserved.</p>
           <div className="flex items-center gap-6">

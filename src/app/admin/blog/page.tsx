@@ -21,10 +21,10 @@ interface BlogPostItem {
 }
 
 const CATEGORY_LABELS: Record<string, { label: string; badge: string }> = {
-  news: { label: "JAMB News", badge: "bg-blue-50 text-blue-700 border-blue-200" },
-  solution: { label: "Question Breakdown", badge: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  tips: { label: "Exam Hack", badge: "bg-amber-50 text-amber-700 border-amber-200" },
-  guide: { label: "University Guide", badge: "bg-purple-50 text-purple-700 border-purple-200" },
+  news: { label: "JAMB News", badge: "bg-blue-50/70 text-blue-700 border-blue-200/60" },
+  solution: { label: "Question Breakdown", badge: "bg-emerald-50/70 text-emerald-700 border-emerald-200/60" },
+  tips: { label: "Exam Hack", badge: "bg-amber-50/70 text-amber-700 border-amber-200/60" },
+  guide: { label: "University Guide", badge: "bg-purple-50/70 text-purple-700 border-purple-200/60" },
 };
 
 export default function AdminBlogPage() {
@@ -102,13 +102,13 @@ export default function AdminBlogPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => void fetchPosts()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 shadow-xs"
           >
             <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh
           </button>
           <Link
             href="/admin/blog/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#116149] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0e523e] transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#116149] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
           >
             <Plus size={16} /> New Article
           </Link>
@@ -117,36 +117,36 @@ export default function AdminBlogPage() {
 
       {/* Metrics Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-zinc-200/60 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Published</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Published</span>
             <span className="size-2 rounded-full bg-emerald-500" />
           </div>
           <div className="mt-2 text-3xl font-extrabold text-[#092E28]">{totalPublished}</div>
-          <p className="mt-1 text-xs text-slate-500">Live & indexable by search engines</p>
+          <p className="mt-1 text-xs text-zinc-500">Live & indexable by search engines</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-zinc-200/60 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Drafts</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Drafts</span>
             <span className="size-2 rounded-full bg-amber-500" />
           </div>
           <div className="mt-2 text-3xl font-extrabold text-[#092E28]">{totalDrafts}</div>
-          <p className="mt-1 text-xs text-slate-500">Pending review or edit</p>
+          <p className="mt-1 text-xs text-zinc-500">Pending review or edit</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-2xl border border-zinc-200/60 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Pinned to Dashboard</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Pinned to Dashboard</span>
             <Pin size={14} className="text-[#116149]" />
           </div>
           <div className="mt-2 text-3xl font-extrabold text-[#092E28]">{totalPinned}</div>
-          <p className="mt-1 text-xs text-slate-500">Active student announcement cards</p>
+          <p className="mt-1 text-xs text-zinc-500">Active student announcement cards</p>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-200/60 pb-4">
         <div className="flex flex-wrap items-center gap-2">
           {["all", "news", "solution", "tips", "guide"].map((cat) => (
             <button
@@ -154,8 +154,8 @@ export default function AdminBlogPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 selectedCategory === cat
-                  ? "bg-[#116149] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-[#116149] text-white shadow-xs"
+                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 border border-zinc-200/50"
               }`}
             >
               {cat === "all" ? "All Categories" : CATEGORY_LABELS[cat]?.label || cat}
@@ -164,11 +164,11 @@ export default function AdminBlogPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-slate-500">Status:</span>
+          <span className="text-xs font-medium text-zinc-500">Status:</span>
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+            className="rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 shadow-xs"
           >
             <option value="all">All Statuses</option>
             <option value="published">Published</option>
@@ -180,22 +180,22 @@ export default function AdminBlogPage() {
 
       {/* Articles Table */}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-xl border border-red-200/60 bg-red-50/70 p-4 text-sm text-red-700">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-zinc-200/60 bg-white p-12 text-center text-sm text-zinc-500">
           Loading articles...
         </div>
       ) : filteredPosts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-          <div className="mx-auto size-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+        <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-12 text-center space-y-3">
+          <div className="mx-auto size-12 rounded-full bg-zinc-100 text-zinc-500 flex items-center justify-center">
             <Newspaper size={24} />
           </div>
           <h3 className="text-base font-semibold text-[#092E28]">No articles found</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <p className="text-xs text-zinc-500 max-w-sm mx-auto">
             {posts.length === 0
               ? "You haven't created any blog posts yet. Start by writing your first article or announcement."
               : "No articles matched your current filter criteria."}
@@ -212,10 +212,10 @@ export default function AdminBlogPage() {
           )}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-zinc-200/60 bg-white shadow-xs">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-600">
-              <thead className="border-b border-slate-100 bg-slate-50/75 text-xs font-semibold uppercase text-slate-400">
+            <table className="w-full text-left text-sm text-zinc-600">
+              <thead className="border-b border-zinc-100 bg-zinc-50/75 text-xs font-semibold uppercase text-zinc-400">
                 <tr>
                   <th className="px-6 py-3.5">Article</th>
                   <th className="px-4 py-3.5">Category</th>
@@ -225,14 +225,14 @@ export default function AdminBlogPage() {
                   <th className="px-6 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-zinc-100">
                 {filteredPosts.map((post) => {
                   const cat = CATEGORY_LABELS[post.category] || {
                     label: post.category,
-                    badge: "bg-slate-100 text-slate-700 border-slate-200",
+                    badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
                   };
                   return (
-                    <tr key={post.id} className="hover:bg-slate-50/50 transition">
+                    <tr key={post.id} className="hover:bg-zinc-50/50 transition">
                       <td className="px-6 py-4">
                         <div className="flex items-start gap-2 max-w-md">
                           {post.isPinned && (
@@ -246,11 +246,11 @@ export default function AdminBlogPage() {
                           <div>
                             <Link
                               href={`/admin/blog/${post.id}/edit`}
-                              className="font-semibold text-slate-900 hover:text-[#116149] transition line-clamp-1"
+                              className="font-semibold text-zinc-900 hover:text-[#116149] transition line-clamp-1"
                             >
                               {post.title}
                             </Link>
-                            <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
+                            <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
                               {post.excerpt}
                             </p>
                           </div>
@@ -269,10 +269,10 @@ export default function AdminBlogPage() {
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             post.status === "published"
-                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              ? "bg-emerald-50/80 text-emerald-800 border border-emerald-200/60"
                               : post.status === "draft"
-                              ? "bg-amber-50 text-amber-800 border border-amber-200"
-                              : "bg-slate-100 text-slate-600 border border-slate-200"
+                              ? "bg-amber-50/80 text-amber-800 border border-amber-200/60"
+                              : "bg-zinc-100 text-zinc-600 border border-zinc-200/60"
                           }`}
                         >
                           <span
@@ -281,21 +281,21 @@ export default function AdminBlogPage() {
                                 ? "bg-emerald-600"
                                 : post.status === "draft"
                                 ? "bg-amber-600"
-                                : "bg-slate-400"
+                                : "bg-zinc-400"
                             }`}
                           />
                           {post.status.toUpperCase()}
                         </span>
                       </td>
 
-                      <td className="px-4 py-4 whitespace-nowrap text-xs text-slate-500">
+                      <td className="px-4 py-4 whitespace-nowrap text-xs text-zinc-500">
                         <span className="inline-flex items-center gap-1">
-                          <Eye size={12} className="text-slate-400" />
+                          <Eye size={12} className="text-zinc-400" />
                           {post.viewsCount.toLocaleString()}
                         </span>
                       </td>
 
-                      <td className="px-4 py-4 whitespace-nowrap text-xs text-slate-400">
+                      <td className="px-4 py-4 whitespace-nowrap text-xs text-zinc-400">
                         {post.publishedAt
                           ? new Date(post.publishedAt).toLocaleDateString("en-NG", {
                               day: "numeric",
@@ -312,10 +312,10 @@ export default function AdminBlogPage() {
                         <div className="flex items-center justify-end gap-2">
                           {post.status === "published" && (
                             <Link
-                              href={`/blog/${post.slug}`}
+                              href={`/blog/${post.slug}/`}
                               target="_blank"
                               title="View live post"
-                              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                              className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
                             >
                               <ExternalLink size={15} />
                             </Link>
@@ -323,7 +323,7 @@ export default function AdminBlogPage() {
                           <Link
                             href={`/admin/blog/${post.id}/edit`}
                             title="Edit article"
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#116149]"
+                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-[#116149]"
                           >
                             <Edit size={15} />
                           </Link>
@@ -331,7 +331,7 @@ export default function AdminBlogPage() {
                             onClick={() => void handleDelete(post.id, post.title)}
                             disabled={deletingId === post.id}
                             title="Delete article"
-                            className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                            className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                           >
                             <Trash2 size={15} />
                           </button>

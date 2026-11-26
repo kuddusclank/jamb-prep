@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getLatestPinnedAnnouncement } from "@/lib/blog/queries";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const announcement = await getLatestPinnedAnnouncement();

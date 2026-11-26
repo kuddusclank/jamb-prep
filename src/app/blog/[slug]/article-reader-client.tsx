@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
-import { MathRenderer } from "@/components/math-renderer";
+import { StudyContentRenderer } from "@/components/study/study-content-renderer";
 import {
   ArrowLeft,
   Calendar,
@@ -17,18 +17,17 @@ import {
 import type { PublicBlogPost } from "@/lib/blog/queries";
 
 const CATEGORY_MAP: Record<string, { label: string; badge: string }> = {
-  news: { label: "JAMB News & Policy", badge: "bg-blue-50 text-blue-800 border-blue-200" },
-  solution: { label: "Question Breakdown", badge: "bg-emerald-50 text-emerald-800 border-emerald-200" },
-  tips: { label: "Exam Hack", badge: "bg-amber-50 text-amber-800 border-amber-200" },
-  guide: { label: "University Guide", badge: "bg-purple-50 text-purple-800 border-purple-200" },
+  news: { label: "JAMB News & Policy", badge: "bg-blue-50/70 text-blue-700 border-blue-200/60" },
+  solution: { label: "Question Breakdown", badge: "bg-emerald-50/70 text-emerald-700 border-emerald-200/60" },
+  tips: { label: "Exam Hack", badge: "bg-amber-50/70 text-amber-700 border-amber-200/60" },
+  guide: { label: "University Guide", badge: "bg-purple-50/70 text-purple-700 border-purple-200/60" },
 };
 
 export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) {
   const [copied, setCopied] = useState(false);
 
-  const articleUrl = typeof window !== "undefined"
-    ? window.location.href
-    : `https://jambprep.lecterniq.com/blog/${post.slug}`;
+  // Always enforce trailing slash to avoid 308 redirect and preserve OG preview cards in social apps
+  const articleUrl = `https://jambprep.lecterniq.com/blog/${post.slug}/`;
 
   const handleCopyLink = async () => {
     try {
@@ -50,13 +49,13 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
 
   const cat = CATEGORY_MAP[post.category] || {
     label: post.category,
-    badge: "bg-zinc-100 text-zinc-800 border-zinc-200",
+    badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
   };
 
   return (
     <div className="min-h-screen bg-[#F6F8F5] text-[#092E28]">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-zinc-200/60 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/blog" className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-[#116149] transition">
             <ArrowLeft size={16} /> Back to Blog
@@ -88,13 +87,13 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
         </nav>
 
         {/* Article Header Card */}
-        <div className="space-y-4 border-b border-zinc-200 pb-8">
+        <div className="space-y-4 border-b border-zinc-200/60 pb-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${cat.badge}`}>
               {cat.label}
             </span>
             {post.isPinned && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200/60 bg-emerald-50/70 px-2 py-0.5 text-xs font-semibold text-emerald-800">
                 <Pin size={11} /> Featured Update
               </span>
             )}
@@ -119,7 +118,7 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
             {post.title}
           </h1>
 
-          <p className="text-sm sm:text-base leading-relaxed text-zinc-600 border-l-2 border-emerald-600 pl-4 py-1 italic bg-white/50 rounded-r-lg">
+          <p className="text-sm sm:text-base leading-relaxed text-zinc-600 border-l-2 border-emerald-600/80 pl-4 py-1.5 italic bg-white/70 border-y border-r border-zinc-200/40 rounded-r-xl shadow-xs">
             {post.excerpt}
           </p>
 
@@ -133,7 +132,7 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
                 href={whatsappShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50 transition"
+                className="rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50/70 transition shadow-xs"
               >
                 WhatsApp
               </a>
@@ -141,14 +140,14 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
                 href={twitterShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition"
+                className="rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
               >
                 X (Twitter)
               </a>
               <button
                 type="button"
                 onClick={() => void handleCopyLink()}
-                className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition inline-flex items-center gap-1"
+                className="rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition inline-flex items-center gap-1 shadow-xs"
               >
                 {copied ? <Check size={12} className="text-emerald-600" /> : <Share2 size={12} />}
                 {copied ? "Copied" : "Copy"}
@@ -157,15 +156,13 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
           </div>
         </div>
 
-        {/* Article Body with LaTeX Math Rendering */}
-        <article className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-10 shadow-xs">
-          <div className="prose prose-zinc max-w-none text-sm sm:text-base leading-relaxed space-y-4">
-            <MathRenderer content={post.content} />
-          </div>
+        {/* Article Body with Markdown + KaTeX Math Rendering */}
+        <article className="rounded-3xl border border-zinc-200/60 bg-white p-6 sm:p-10 shadow-xs">
+          <StudyContentRenderer content={post.content} />
         </article>
 
         {/* High-Yield CBT Practice Conversion Card */}
-        <div className="rounded-3xl border border-zinc-200 bg-[#092E28] p-6 sm:p-8 text-white space-y-4 shadow-sm">
+        <div className="rounded-3xl border border-emerald-950/20 bg-[#092E28] p-6 sm:p-8 text-white space-y-4 shadow-sm">
           <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
             <BookOpen size={16} /> Ready to test your understanding?
           </div>
@@ -194,7 +191,7 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-200 bg-white py-10 mt-16 text-center text-xs text-zinc-400">
+      <footer className="border-t border-zinc-200/60 bg-white py-10 mt-16 text-center text-xs text-zinc-400">
         <div className="mx-auto max-w-5xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} LecternIQ. All rights reserved.</p>
           <div className="flex items-center gap-6">

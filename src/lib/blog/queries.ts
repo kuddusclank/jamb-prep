@@ -58,8 +58,9 @@ export async function getPublishedBlogPosts(category?: string): Promise<PublicBl
   }
 }
 
-export async function getBlogPostBySlug(slug: string): Promise<PublicBlogPost | null> {
+export async function getBlogPostBySlug(rawSlug: string): Promise<PublicBlogPost | null> {
   try {
+    const slug = decodeURIComponent(rawSlug).replace(/\/+$/, "").trim();
     const [row] = await db
       .select({
         id: blogPosts.id,

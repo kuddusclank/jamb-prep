@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getBlogPostBySlug, getPublishedBlogPosts, incrementBlogPostViews } from "@/lib/blog/queries";
+import { getBlogPostBySlug, incrementBlogPostViews } from "@/lib/blog/queries";
 import ArticleReaderClient from "./article-reader-client";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://jambprep.lecterniq.com";
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-export async function generateStaticParams() {
-  try {
-    const posts = await getPublishedBlogPosts();
-    if (posts.length > 0) {
-      return posts.map((post) => ({
-        slug: post.slug,
-      }));
-    }
-  } catch {
-    // fallback
-  }
-  return [{ slug: "welcome-to-jambprep" }];
-}
+const SITE_URL = "https://jambprep.lecterniq.com";
 
 export async function generateMetadata({
   params,
@@ -34,11 +23,12 @@ export async function generateMetadata({
     };
   }
 
-  const canonicalUrl = `${SITE_URL || "https://jambprep.lecterniq.com"}/blog/${slug}/`;
-  const ogImage = post.featuredImage || `${SITE_URL || "https://jambprep.lecterniq.com"}/og-image.png`;
+  const cleanSlug = post.slug;
+  const canonicalUrl = `${SITE_URL}/blog/${cleanSlug}/`;
+  const ogImage = post.featuredImage || `${SITE_URL}/og-image.png`;
 
   return {
-    title: `${post.title} | JAMBPrep Blog`,
+    title: `${post.title} | JAMBPrep`,
     description: post.excerpt,
     alternates: {
       canonical: canonicalUrl,
@@ -48,14 +38,17 @@ export async function generateMetadata({
       description: post.excerpt,
       url: canonicalUrl,
       siteName: "JAMBPrep by LecternIQ",
+      locale: "en_NG",
       type: "article",
       publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
       images: [
         {
           url: ogImage,
+          secureUrl: ogImage,
           width: 1200,
           height: 630,
           alt: post.title,
+          type: "image/png",
         },
       ],
     },
@@ -68,6 +61,19 @@ export async function generateMetadata({
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    other: {
+      "og:image": ogImage,
+      "og:image:secure_url": ogImage,
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
     },
   };
 }
