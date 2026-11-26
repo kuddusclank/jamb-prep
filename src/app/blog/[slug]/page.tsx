@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getBlogPostBySlug, getPublishedBlogPosts, incrementBlogPostViews } from "@/lib/blog/queries";
+import ArticleReaderClient from "./article-reader-client";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://jambprep.lecterniq.com";
+
+export async function generateStaticParams() {
+  try {
+    const posts = await getPublishedBlogPosts();
+    if (posts.length > 0) {
+      return posts.map((post) => ({
+        slug: post.slug,
+      }));
+    }
+  } catch {
+    // fallback
+  }
+  return [{ slug: "welcome-to-jambprep" }];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: "Article Not Found | JAMBPrep Blog",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const canonicalUrl = `${SITE_URL || "https://jambprep.lecterniq.com"}/blog/${slug}/`;
+  const ogImage = post.featuredImage || `${SITE_URL || "https://jambprep.lecterniq.com"}/og-image.png`;
+
+  return {
+    title: `${post.title} | JAMBPrep Blog`,
+    description: post.excerpt,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: canonicalUrl,
+      siteName: "JAMBPrep by LecternIQ",
+      type: "article",
+      publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImage],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  // Increment view count in background (non-blocking)
+  void incrementBlogPostViews(post.id);
+
+  // Generate Google NewsArticle / BlogPosting JSON-LD Schema
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : new Date(post.createdAt).toISOString(),
+    dateModified: new Date(post.createdAt).toISOString(),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://jambprep.lecterniq.com/blog/${post.slug}/`,
+    },
+    author: {
+      "@type": "Organization",
+      name: post.authorName || "JAMBPrep Academic Editorial Team",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "JAMBPrep by LecternIQ",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://jambprep.lecterniq.com/icon-512.png",
+      },
+    },
+    image: post.featuredImage || "https://jambprep.lecterniq.com/og-image.png",
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ArticleReaderClient post={post} />
+    </>
+  );
+}

@@ -67,6 +67,7 @@ import { OfflineGatedNotice } from "./offline-gated-notice";
 import { getOfflineProfile, isOfflineAccessValid, saveOfflineProfile } from "@/lib/offline/offline-profile-cache";
 import { useNetworkStatus, isNetworkOrTimeoutError } from "@/lib/offline/network-state";
 import { MorningReminderPrompt } from "@/components/morning-reminder-prompt";
+import { StudentNewsCard } from "@/components/dashboard/student-news-card";
 
 export default function DashboardPage() {
   const resource = useApiResource<DashboardData>('/api/v1/dashboard');
@@ -211,6 +212,9 @@ export default function DashboardPage() {
       {/* Main Content Area */}
       <main className="shell section-space">
         <div className="max-w-5xl mx-auto space-y-8">
+
+          {/* Dismissible Student Announcement / News Card */}
+          <StudentNewsCard />
 
           {/* Welcome & Target Strip */}
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 border-b border-slate-200 pb-6">

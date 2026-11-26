@@ -23,6 +23,7 @@ export function AdminNav() {
 
   const navLinks = [
     { label: "Overview", href: "/admin/" },
+    { label: "Blog & Editorial", href: "/admin/blog/" },
     { label: "Question Library", href: "/admin/questions/" },
     { label: "New Question", href: "/admin/questions/edit/" },
     { label: "CSV Import", href: "/admin/import/" },
