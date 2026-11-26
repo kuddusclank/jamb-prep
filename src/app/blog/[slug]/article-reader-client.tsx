@@ -62,13 +62,7 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
     ? "/schools/dashboard"
     : "/dashboard";
 
-  const homeLabel = !isAuthenticated
-    ? "Home"
-    : role === "admin"
-    ? "Admin Studio"
-    : role === "school_admin"
-    ? "School Portal"
-    : "Dashboard";
+  const homeLabel = isAuthenticated ? "Dashboard" : "Home";
 
   // Always enforce trailing slash to avoid 308 redirect and preserve OG preview cards in social apps
   const articleUrl = `https://jambprep.lecterniq.com/blog/${post.slug}/`;
@@ -167,8 +161,8 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:py-10 sm:px-6 space-y-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400 overflow-x-auto whitespace-nowrap scrollbar-none py-0.5">
-          <Link href={homeHref} className="hover:text-zinc-600 font-medium shrink-0">
-            {homeLabel}
+          <Link href="/" className="hover:text-zinc-600 font-medium shrink-0">
+            Home
           </Link>
           <span className="shrink-0">/</span>
           <Link href="/blog" className="hover:text-zinc-600 shrink-0">Blog</Link>
@@ -211,44 +205,6 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
           <p className="text-sm sm:text-base leading-relaxed text-zinc-600 border-l-2 border-emerald-600/80 pl-4 py-1.5 italic bg-white/70 border-y border-r border-zinc-200/40 rounded-r-xl shadow-xs">
             {post.excerpt}
           </p>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 text-xs text-zinc-500">
-            <span>By <strong className="text-zinc-800 font-medium">{post.authorName || "JAMBPrep Academic Team"}</strong></span>
-
-            {/* Social Share Controls */}
-            <div className="flex items-center gap-2">
-              <span className="text-zinc-400 font-medium">Share:</span>
-              <a
-                href={whatsappShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50/70 hover:border-emerald-300 transition shadow-xs"
-                title="Share on WhatsApp"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5 fill-emerald-600 shrink-0" />
-                <span>WhatsApp</span>
-              </a>
-              <a
-                href={twitterShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 hover:text-black transition shadow-xs"
-                title="Share on X (Twitter)"
-              >
-                <XTwitterIcon className="h-3 w-3 fill-zinc-800 shrink-0" />
-                <span>X (Twitter)</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => void handleCopyLink()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/60 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
-                title="Copy article link"
-              >
-                {copied ? <Check size={12} className="text-emerald-600 shrink-0" /> : <Copy size={12} className="text-zinc-500 shrink-0" />}
-                <span>{copied ? "Copied" : "Copy"}</span>
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Article Body with Markdown + KaTeX Math Rendering */}

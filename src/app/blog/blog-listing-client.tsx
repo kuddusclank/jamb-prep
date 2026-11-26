@@ -44,13 +44,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
     ? "/schools/dashboard"
     : "/dashboard";
 
-  const homeLabel = !isAuthenticated
-    ? "Home"
-    : role === "admin"
-    ? "Admin Studio"
-    : role === "school_admin"
-    ? "School Portal"
-    : "Dashboard";
+  const homeLabel = isAuthenticated ? "Dashboard" : "Home";
 
   const displayName = identity?.user?.fullName || identity?.user?.email?.split("@")[0] || "Student";
 
