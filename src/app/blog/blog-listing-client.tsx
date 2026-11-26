@@ -1,9 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
-import { ArrowRight, Clock, Calendar, Search, Sparkles, Pin } from "lucide-react";
+import { useBrowserAccount } from "@/components/browser-account-boundary";
+import {
+  ArrowRight,
+  Clock,
+  Calendar,
+  Search,
+  Sparkles,
+  Pin,
+  LayoutDashboard,
+  Layers,
+  BookOpen,
+} from "lucide-react";
 import type { PublicBlogPost } from "@/lib/blog/queries";
 
 const CATEGORY_MAP: Record<string, { label: string; badge: string }> = {
@@ -16,6 +27,32 @@ const CATEGORY_MAP: Record<string, { label: string; badge: string }> = {
 export default function BlogListingClient({ initialPosts }: { initialPosts: PublicBlogPost[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [isMounted, setIsMounted] = useState(false);
+  const { session, identity } = useBrowserAccount();
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const isAuthenticated = isMounted && session.status === "authenticated" && Boolean(session.user);
+  const role = identity?.user?.role;
+  const homeHref = !isAuthenticated
+    ? "/"
+    : role === "admin"
+    ? "/admin"
+    : role === "school_admin"
+    ? "/schools/dashboard"
+    : "/dashboard";
+
+  const homeLabel = !isAuthenticated
+    ? "Home"
+    : role === "admin"
+    ? "Admin Studio"
+    : role === "school_admin"
+    ? "School Portal"
+    : "Dashboard";
+
+  const displayName = identity?.user?.fullName || identity?.user?.email?.split("@")[0] || "Student";
 
   const filteredPosts = initialPosts.filter((post) => {
     if (selectedCategory !== "all" && post.category !== selectedCategory) return false;
@@ -41,7 +78,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
       {/* Top Header */}
       <header className="sticky top-0 z-40 border-b border-zinc-200/60 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href={homeHref} className="flex items-center gap-2.5" title={homeLabel}>
             <BrandMark size={28} />
             <span className="text-lg font-bold tracking-tight text-[#092E28]">JAMBPrep</span>
             <span className="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-600">
@@ -50,33 +87,73 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
           </Link>
 
           <nav className="hidden items-center gap-6 text-xs font-semibold text-zinc-600 md:flex">
-            <Link href="/combinations" className="hover:text-[#116149] transition">
-              Check Combination
-            </Link>
-            <Link href="/mock" className="hover:text-[#116149] transition">
-              CBT Mock
-            </Link>
-            <Link href="/pricing" className="hover:text-[#116149] transition">
-              Pricing
-            </Link>
-            <Link href="/schools" className="hover:text-[#116149] transition">
-              For Schools
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <Link href="/dashboard" className="flex items-center gap-1.5 hover:text-[#116149] transition">
+                  <LayoutDashboard size={13} className="text-[#116149]" /> Dashboard
+                </Link>
+                <Link href="/practice" className="flex items-center gap-1.5 hover:text-[#116149] transition">
+                  <Layers size={13} className="text-[#116149]" /> CBT Practice
+                </Link>
+                <Link href="/mock" className="hover:text-[#116149] transition">
+                  Full Mock
+                </Link>
+                <Link href="/study" className="hover:text-[#116149] transition">
+                  Study Notes
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/combinations" className="hover:text-[#116149] transition">
+                  Check Combination
+                </Link>
+                <Link href="/mock" className="hover:text-[#116149] transition">
+                  CBT Mock
+                </Link>
+                <Link href="/pricing" className="hover:text-[#116149] transition">
+                  Pricing
+                </Link>
+                <Link href="/schools" className="hover:text-[#116149] transition">
+                  For Schools
+                </Link>
+              </>
+            )}
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/login"
-              className="rounded-xl border border-zinc-200/60 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
-            >
-              Start Free
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <Link
+                  href="/practice"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                >
+                  <Layers size={13} className="text-[#116149]" />
+                  Practice
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                >
+                  <LayoutDashboard size={13} />
+                  <span>Dashboard</span>
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-xl border border-zinc-200/60 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/register"
+                  className="rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                >
+                  Start Free
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -94,6 +171,23 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
             Verified updates on UTME registration, step-by-step past question breakdowns, 
             prescribed text guides, and high-yield strategies to score 300+ in your exam.
           </p>
+
+          {/* Logged-in Fast Return Banner */}
+          {isAuthenticated && (
+            <div className="pt-2 flex justify-center">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-4 py-1.5 text-xs font-medium text-emerald-900 hover:bg-emerald-100/80 transition shadow-xs"
+              >
+                <LayoutDashboard size={13} className="text-emerald-700" />
+                <span>Signed in as <strong className="font-semibold text-[#116149]">{displayName}</strong></span>
+                <span className="text-emerald-400">•</span>
+                <span className="font-semibold text-[#116149] flex items-center gap-1">
+                  Back to Dashboard <ArrowRight size={12} />
+                </span>
+              </Link>
+            </div>
+          )}
 
           {/* Real-time Search */}
           <div className="mx-auto max-w-md pt-4">
@@ -266,7 +360,7 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
         <div className="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} LecternIQ. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-zinc-600">Home</Link>
+            <Link href={homeHref} className="hover:text-zinc-600">{homeLabel}</Link>
             <Link href="/blog" className="hover:text-zinc-600 font-semibold text-zinc-800">Blog</Link>
             <Link href="/combinations" className="hover:text-zinc-600">Combinations</Link>
             <Link href="/pricing" className="hover:text-zinc-600">Pricing</Link>

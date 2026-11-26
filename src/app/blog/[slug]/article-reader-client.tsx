@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { StudyContentRenderer } from "@/components/study/study-content-renderer";
+import { useBrowserAccount } from "@/components/browser-account-boundary";
 import {
   ArrowLeft,
   Calendar,
@@ -13,6 +14,9 @@ import {
   BookOpen,
   ArrowRight,
   Pin,
+  LayoutDashboard,
+  Layers,
+  Sparkles,
 } from "lucide-react";
 import type { PublicBlogPost } from "@/lib/blog/queries";
 
@@ -41,6 +45,30 @@ function XTwitterIcon({ className = "w-3 h-3" }: { className?: string }) {
 
 export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) {
   const [copied, setCopied] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const { session, identity } = useBrowserAccount();
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const isAuthenticated = isMounted && session.status === "authenticated" && Boolean(session.user);
+  const role = identity?.user?.role;
+  const homeHref = !isAuthenticated
+    ? "/"
+    : role === "admin"
+    ? "/admin"
+    : role === "school_admin"
+    ? "/schools/dashboard"
+    : "/dashboard";
+
+  const homeLabel = !isAuthenticated
+    ? "Home"
+    : role === "admin"
+    ? "Admin Studio"
+    : role === "school_admin"
+    ? "School Portal"
+    : "Dashboard";
 
   // Always enforce trailing slash to avoid 308 redirect and preserve OG preview cards in social apps
   const articleUrl = `https://jambprep.lecterniq.com/blog/${post.slug}/`;
@@ -72,22 +100,65 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
     <div className="min-h-screen bg-[#F6F8F5] text-[#092E28]">
       {/* Top Header */}
       <header className="sticky top-0 z-40 border-b border-zinc-200/60 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-[#116149] transition">
-            <ArrowLeft size={16} /> Back to Blog
-          </Link>
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-2">
+            {isAuthenticated && (
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 hover:text-[#116149] transition shadow-xs"
+              >
+                <LayoutDashboard size={14} className="text-[#116149]" />
+                <span className="hidden sm:inline">Back to</span> Dashboard
+              </Link>
+            )}
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 hover:text-[#116149] transition"
+            >
+              <ArrowLeft size={15} /> All Articles
+            </Link>
+          </div>
 
-          <Link href="/" className="flex items-center gap-2">
+          <Link href={homeHref} className="flex items-center gap-2" title={homeLabel}>
             <BrandMark size={24} />
             <span className="text-base font-bold text-[#092E28]">JAMBPrep</span>
           </Link>
 
-          <Link
-            href="/register"
-            className="rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
-          >
-            Practice CBT
-          </Link>
+          <div className="flex items-center gap-2">
+            {isAuthenticated ? (
+              <>
+                <Link
+                  href="/practice"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                >
+                  <Layers size={13} className="text-[#116149]" />
+                  Practice
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                >
+                  <LayoutDashboard size={13} />
+                  <span>Dashboard</span>
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/register"
+                  className="rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+                >
+                  Start Free
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
@@ -95,7 +166,9 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 space-y-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400">
-          <Link href="/" className="hover:text-zinc-600">Home</Link>
+          <Link href={homeHref} className="hover:text-zinc-600 font-medium">
+            {homeLabel}
+          </Link>
           <span>/</span>
           <Link href="/blog" className="hover:text-zinc-600">Blog</Link>
           <span>/</span>
@@ -221,28 +294,52 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
         {/* High-Yield CBT Practice Conversion Card */}
         <div className="rounded-3xl border border-emerald-950/20 bg-[#092E28] p-6 sm:p-8 text-white space-y-4 shadow-sm">
           <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
-            <BookOpen size={16} /> Ready to test your understanding?
+            <BookOpen size={16} /> {isAuthenticated ? "Ready for exam practice?" : "Ready to test your understanding?"}
           </div>
           <h3 className="text-xl sm:text-2xl font-bold">
-            Practice 8,400+ Past Questions Under Real Exam Timers
+            {isAuthenticated
+              ? "Put Your Knowledge Into Practice With Realistic CBT Drills"
+              : "Practice 8,400+ Past Questions Under Real Exam Timers"}
           </h3>
           <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-xl">
-            Don’t stop at reading notes. Sit for full 4-subject CBT mocks, get instant AI explanations, 
-            and drill specific topics completely offline with JAMBPrep Pro for just ₦1,000/month.
+            {isAuthenticated
+              ? "Don’t stop at reading articles. Sit for full 4-subject CBT mocks, test your speed on the 8-key system, or drill past questions with instant step-by-step explanations."
+              : "Don’t stop at reading notes. Sit for full 4-subject CBT mocks, get instant AI explanations, and drill specific topics completely offline with JAMBPrep Pro for just ₦1,000/month."}
           </p>
           <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-bold text-[#092E28] shadow-xs hover:bg-zinc-100 transition"
-            >
-              Start Free CBT Practice <ArrowRight size={15} />
-            </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-xs font-semibold text-white hover:bg-white/10 transition"
-            >
-              View Pro Plans (₦1,000/mo)
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <Link
+                  href="/practice"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-bold text-[#092E28] shadow-xs hover:bg-zinc-100 transition"
+                >
+                  <Layers size={14} className="text-[#116149]" />
+                  Launch CBT Practice <ArrowRight size={15} />
+                </Link>
+                <Link
+                  href="/mock"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-xs font-semibold text-white hover:bg-white/10 transition"
+                >
+                  <Clock size={14} />
+                  Take Full CBT Mock
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-bold text-[#092E28] shadow-xs hover:bg-zinc-100 transition"
+                >
+                  Start Free CBT Practice <ArrowRight size={15} />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-xs font-semibold text-white hover:bg-white/10 transition"
+                >
+                  View Pro Plans (₦1,000/mo)
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </main>
@@ -252,7 +349,7 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
         <div className="mx-auto max-w-5xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} LecternIQ. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/" className="hover:text-zinc-600">Home</Link>
+            <Link href={homeHref} className="hover:text-zinc-600">{homeLabel}</Link>
             <Link href="/blog" className="hover:text-zinc-600 font-semibold text-zinc-800">Blog</Link>
             <Link href="/combinations" className="hover:text-zinc-600">Combinations</Link>
             <Link href="/pricing" className="hover:text-zinc-600">Pricing</Link>
