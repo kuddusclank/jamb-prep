@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { profiles, blogPosts, subjects } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 function slugify(text: string): string {
   return text

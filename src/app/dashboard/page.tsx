@@ -452,7 +452,7 @@ export default function DashboardPage() {
 
                       <div className="mt-4 pt-3 border-t border-slate-100">
                         <Link
-                          href={`/practice?subject=${item.subjectCode}&topic=${item.topicSlug}`}
+                          href={`/practice?subject=${item.subjectCode}&topic=${item.topicSlug}&autostart=true&count=5&returnUrl=/dashboard`}
                           className="text-xs font-semibold text-[#116149] hover:text-[#0b4936] flex items-center justify-between group"
                         >
                           <span>Practice this topic</span>

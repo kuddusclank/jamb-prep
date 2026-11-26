@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getBlogPostBySlug, incrementBlogPostViews } from "@/lib/blog/queries";
+import { getBlogPostBySlug, getPublishedBlogPosts, incrementBlogPostViews } from "@/lib/blog/queries";
 import ArticleReaderClient from "./article-reader-client";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 60;
+export async function generateStaticParams() {
+  const posts = await getPublishedBlogPosts().catch(() => []);
+  if (!posts || posts.length === 0) {
+    return [{ slug: "placeholder" }];
+  }
+  return posts.map((p) => ({ slug: p.slug }));
+}
 
 const SITE_URL = "https://jambprep.lecterniq.com";
 

@@ -91,17 +91,27 @@ function PracticePageContent() {
 
   const initialSubjectCode = searchParams.get("subject") || undefined;
   const initialTopicSlug = searchParams.get("topic") || undefined;
+  const autoStart = searchParams.get("autostart") === "true" || searchParams.get("autostart") === "1";
+  const initialCount = Number(searchParams.get("count")) || 5;
+  const returnUrl = searchParams.get("returnUrl") || undefined;
+  const studySubject = searchParams.get("studySubject") || undefined;
+  const studyTopic = searchParams.get("studyTopic") || undefined;
 
   return (
     <PracticeClient
-      enrolledSubjects={catalogue.data.subjects}
-      dailySessionUsed={catalogue.data.dailySessionUsed}
-      activeSessionId={catalogue.data.activeSessionId}
+      enrolledSubjects={catalogue.data.subjects || []}
+      dailySessionUsed={catalogue.data.dailySessionUsed ?? false}
+      activeSessionId={catalogue.data.activeSessionId ?? null}
       initialSessionId={searchParams.get("session") ?? undefined}
       refreshCatalogue={catalogue.retry}
       initialSubjectCode={initialSubjectCode}
       initialTopicSlug={initialTopicSlug}
-      isPremium={catalogue.data.isPremium}
+      isPremium={catalogue.data.isPremium ?? false}
+      autoStart={autoStart}
+      initialCount={initialCount}
+      returnUrl={returnUrl}
+      studySubject={studySubject}
+      studyTopic={studyTopic}
     />
   );
 }

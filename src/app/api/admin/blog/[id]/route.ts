@@ -4,7 +4,11 @@ import { db } from "@/db";
 import { profiles, blogPosts, subjects } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return [{ id: "placeholder" }];
+}
 
 function slugify(text: string): string {
   return text

@@ -3,8 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getPublishedBlogPosts } from "@/lib/blog/queries";
 import BlogListingClient from "./blog-listing-client";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 60;
+
 
 export const metadata: Metadata = {
   ...pageMetadata(
