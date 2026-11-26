@@ -1,6 +1,10 @@
 import EditArticleClient from "./edit-article-client";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return [{ id: "placeholder" }];
+}
 
 export default async function EditArticlePage({
   params,
