@@ -26,6 +26,7 @@ import Link from "@/components/pending-link";
 import { ScheduleSection } from "./schedule-section";
 import { forcePwaReload } from "@/lib/pwa/force-refresh";
 import type { SchoolAffiliation } from "@/lib/api/app-dtos";
+import { NigerianInstitutionCombobox } from "@/components/nigerian-institution-combobox";
 
 interface SubjectSummary {
   name: string;
@@ -269,14 +270,12 @@ export function ProfileClient({
               <label htmlFor="targetInstitution" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Target Institution
               </label>
-              <input
+              <NigerianInstitutionCombobox
                 id="targetInstitution"
                 name="targetInstitution"
-                type="text"
                 value={targetInstitution}
-                onChange={(e) => setTargetInstitution(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-[#092E28] focus:border-[#116149] focus:outline-hidden focus:ring-1 focus:ring-[#116149]"
-                placeholder="e.g. University of Lagos (UNILAG)"
+                onChange={setTargetInstitution}
+                placeholder="Search university or polytechnic..."
               />
             </div>
 

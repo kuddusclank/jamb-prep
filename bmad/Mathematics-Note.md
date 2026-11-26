@@ -24,7 +24,57 @@ In the UTME, Mathematics is tested via **40 multiple-choice questions** spanning
 
 # SECTION 1: NUMBER AND NUMERATION
 
-## 1. Number Bases
+## 1. Fractions, Decimals, Percentages & Approximations
+
+### A. Operations with Fractions & Order of Operations (BODMAS)
+- **Classification of Fractions:**
+  - Proper Fraction: $\frac{a}{b}$ where $a < b$ (e.g. $\frac{3}{7}$).
+  - Improper Fraction: $\frac{a}{b}$ where $a \ge b$ (e.g. $\frac{11}{4}$).
+  - Mixed Fraction: $w \frac{a}{b}$ where $w \in \mathbb{Z}$ (e.g. $2 \frac{3}{4} = \frac{11}{4}$).
+- **BODMAS Priority Hierarchy:**
+  1. **B**rackets: Evaluate innermost terms first $[( ) \rightarrow \{ \} \rightarrow [ ]]$.
+  2. **O**f: Implies multiplication with higher precedence than standard $\times$ ($A \text{ of } B = A \times B$).
+  3. **D**ivision and **M**ultiplication: Left-to-right evaluation.
+  4. **A**ddition and **S**ubtraction: Left-to-right evaluation.
+- **Complex Fraction Simplification:**
+  $$\frac{\frac{2}{3} + \frac{1}{4}}{\frac{5}{6} - \frac{1}{2}} = \frac{\frac{8+3}{12}}{\frac{5-3}{6}} = \frac{\frac{11}{12}}{\frac{2}{6}} = \frac{11}{12} \times \frac{6}{2} = \frac{11}{4} = 2 \frac{3}{4}$$
+
+### B. Decimals and Converting Recurring Decimals to Fractions
+- **Terminating Decimals:** Fractions whose reduced denominators have only prime factors of $2$ or $5$ (e.g. $\frac{7}{20} = \frac{7}{2^2 \times 5} = 0.35$).
+- **Converting Recurring Decimals to Rational Fractions ($\frac{p}{q}$):**
+  - *Example 1 ($0.\dot{4}\dot{5}$):*
+    Let $x = 0.454545\dots$
+    $$100x = 45.454545\dots$$
+    $$100x - x = 45 \implies 99x = 45 \implies x = \frac{45}{99} = \frac{5}{11}$$
+  - *Example 2 ($0.1\dot{6}$):*
+    Let $x = 0.1666\dots \implies 10x = 1.666\dots \implies 100x = 16.666\dots$
+    $$100x - 10x = 15 \implies 90x = 15 \implies x = \frac{15}{90} = \frac{1}{6}$$
+
+### C. Significant Figures, Decimal Places, and Standard Form
+- **Significant Figures (s.f.) Rules:**
+  1. All non-zero digits are significant ($4,821 \rightarrow 4 \text{ s.f.}$).
+  2. Zeros between non-zero digits are significant ($5,004 \rightarrow 4 \text{ s.f.}$).
+  3. Leading zeros before the first non-zero digit are **never** significant ($0.0034 \rightarrow 2 \text{ s.f.}$).
+  4. Trailing zeros after a decimal point are significant ($4.500 \rightarrow 4 \text{ s.f.}$).
+  5. Trailing zeros in an integer without a decimal point are place-holders ($2,400 \rightarrow 2 \text{ s.f.}$, written unambiguously as $2.4 \times 10^3$).
+- **Standard Form (Scientific Notation):**
+  $$A \times 10^n \quad \text{where } 1 \le A < 10 \text{ and } n \in \mathbb{Z}$$
+  - $0.000407 = 4.07 \times 10^{-4}$
+  - $85,400,000 = 8.54 \times 10^7$
+
+### D. Absolute Error, Relative Error, and Percentage Error
+- **Key Formulas:**
+  - $\text{Absolute Error} = |\text{Estimated Value} - \text{True (Actual) Value}|$
+  - $\text{Relative Error} = \frac{\text{Absolute Error}}{\text{True (Actual) Value}}$
+  - $\text{Percentage Error} = \frac{|\text{Estimated} - \text{Actual}|}{\text{Actual}} \times 100\%$
+- > [!IMPORTANT]
+  > **The Classic JAMB Error Trap:** The denominator of percentage error is **ALWAYS the True (Actual) Value**, not the measured or estimated value!
+  > If a candidate measures a rod as $1.25\text{ m}$ instead of the actual length $1.20\text{ m}$:
+  > $$\text{Percentage Error} = \frac{|1.25 - 1.20|}{1.20} \times 100\% = \frac{0.05}{1.20} \times 100\% = 4.17\% \quad (\text{NOT } \frac{0.05}{1.25} = 4.00\%)$$
+
+---
+
+## 2. Number Bases
 - **Conversion to Base 10:** Multiply each digit by the base raised to its positional power ($0, 1, 2, \dots$ from right to left).
   $$\text{Example: } 1011_2 = (1 \times 2^3) + (0 \times 2^2) + (1 \times 2^1) + (1 \times 2^0) = 8 + 0 + 2 + 1 = 11_{10}$$
 - **Conversion from Base 10 to Base $n$:** Successive division by $n$, recording remainders from bottom to top.

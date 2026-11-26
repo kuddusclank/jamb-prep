@@ -173,6 +173,22 @@ In the UTME, Literature in English is tested via **40 multiple-choice questions*
 - **"Black Woman" ("Femme Noire") — Léopold Sédar Senghor:**
   - *Theme:* Celebration of African beauty, womanhood, and culture (classic **Négritude** movement).
   - *Imagery:* Compares the black woman's skin to dark ripe fruit, savannah plains, and drum beats, elevating her to a cosmic archetype of Mother Africa.
+- **"The Panic of Growing Older" — Lenrie Peters:**
+  - *Theme:* The relentless, terrifying passage of time, biological aging, unfulfilled youthful ambitions, and human mortality.
+  - *Stanza-by-Stanza Progression:*
+    - *Stanza 1:* Opens with the physiological realization of aging — the panic spreading flutteringly like a wing fluttering in the chest.
+    - *Stanza 2 (Age 20):* Youthful idealism and infinite hopes; the belief that one can achieve great world-changing feats.
+    - *Stanza 3 (Age 30):* The sudden realization of missed milestones, compromises, and the initial sting of unfulfilled expectations; the curve begins to turn downward.
+    - *Stanza 4 (Age 40):* Resignation replaces fiery ambition; the individual accepts domestic stability, children, and moderate compromises ("buries hope in children").
+    - *Stanzas 5–8 (Age 50 and beyond):* The final decay and physical decline; hope shrinks to preserving the remaining years.
+  - *Poetic Devices & Tone:* Somber, melancholic, reflective, philosophical; medical and biological imagery (reflecting Lenrie Peters' background as a Gambian surgeon); stark free verse and enjambment.
+- **"The Dining Table" — Gbanabam Hallowell:**
+  - *Theme:* The horrors, brutality, trauma, and moral desolation of the Sierra Leonean Civil War.
+  - *Extended Conceit (The Dinner Metaphor):*
+    - The domestic dining table — traditionally an altar of family nourishment, peaceful fellowship, and communion — is inverted into a grotesque theater of war, cannibalism, and bloodletting.
+    - Eating becomes an agonizing exercise in survival: dinner guests must hold their breath, chew cautiously, and swallow gunfire, severed limbs, and terror.
+  - *Imagery & Diction:* Grisly sensory imagery ("scorched earth", "chopped hands", "empty bowls", "scorpions in soup"), chilling silence, visceral dread.
+  - *Tone & Mood:* Bitter, harrowing, mournful, condemnatory; evokes shock and existential pity at the destruction of human dignity by conflict.
 
 ## 10. Key Prescribed Non-African Poems
 - **"The Pulley" — George Herbert:**

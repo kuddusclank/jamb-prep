@@ -439,7 +439,7 @@
     "isCompulsory": false,
     "questionCount": 40,
     "timeTargetMinutes": 25,
-    "totalTopics": 18,
+    "totalTopics": 19,
     "overview": "**Subject Code:** `MTH`  \n**Total Questions in UTME:** 40 Questions  \n**Time Target:** 25 – 27 Minutes  \n**Maximum Scaled Score:** 100 Marks  \n**Authoritative Reference:** Official JAMB IBASS Syllabus for Mathematics  \n\n---\n\n## Overview & How JAMB Tests Mathematics\n\nIn the UTME, Mathematics is tested via **40 multiple-choice questions** spanning five primary branches:\n1. **Number and Numeration (~8 Questions):** Bases, modular arithmetic, indices, logarithms, surds, and sets.\n2. **Algebra (~12 Questions):** Polynomials, quadratics, simultaneous equations, variations, AP/GP, binary operations, matrices.\n3. **Geometry and Trigonometry (~10 Questions):** Euclidean plane geometry, circle theorems, mensuration, coordinate geometry, trigonometry, bearings.\n4. **Calculus (~5 Questions):** Limits, differentiation (product, quotient, chain rule), turning points, and integration (definite & area under curves).\n5. **Statistics and Probability (~5 Questions):** Frequency measures, mean/median/mode, standard deviation, permutations, combinations, and probability.\n\n> [!IMPORTANT]\n> **No Scientific Calculators in Exam Hall:** Candidates are provided solely with a simple 4-function digital calculator (addition, subtraction, multiplication, division). Success depends on mental math, recognizing standard algebraic identities, simplifying surds/logs, and memorizing special angle values ($30^\\circ, 45^\\circ, 60^\\circ$).\n\n---\n\n# SECTION 1: NUMBER AND NUMERATION",
     "strategies": [
       {
@@ -495,10 +495,24 @@
     ],
     "topics": [
       {
+        "id": "mth-00-fractions-decimals-and-approximations",
+        "slug": "fractions-decimals-and-approximations",
+        "title": "Fractions, Decimals, Percentages & Approximations",
+        "order": 1,
+        "readingTimeMinutes": 5,
+        "subtopics": [
+          "Fractions and Recurring Decimals",
+          "Percentages, Profit and Loss",
+          "Standard Form and Scientific Notation",
+          "Significant Figures and Decimal Approximations"
+        ],
+        "content": "- **Types of Fractions & Operations:**\n  - *Proper Fraction:* Numerator $<$ Denominator (e.g., $\\frac{3}{7}$).\n  - *Improper Fraction:* Numerator $\\ge$ Denominator (e.g., $\\frac{9}{4} = 2\\frac{1}{4}$).\n  - *Multiplication & Division Rule:* $\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c} = \\frac{ad}{bc}$.\n- **Converting Recurring Decimals to Rational Fractions ($p/q$):**\n  - Let $x = 0.\\overline{36} = 0.363636\\dots$\n  - Multiply by $10^2 = 100$: $100x = 36.363636\\dots$\n  - Subtract: $100x - x = 36 \\implies 99x = 36 \\implies x = \\frac{36}{99} = \\frac{4}{11}$.\n- **Standard Form (Scientific Notation):**\n  - Written as $A \\times 10^n$ where $1 \\le A < 10$ and $n$ is an integer.\n  - Example: $0.000458 = 4.58 \\times 10^{-4}$; $3,450,000 = 3.45 \\times 10^6$.\n- **Significant Figures (s.f.) & Decimal Places (d.p.):**\n  - Non-zero digits are always significant.\n  - Leading zeros are NEVER significant: $0.00405$ has $3$ s.f. ($4, 0, 5$).\n  - Trailing zeros after a decimal point ARE significant: $2.500$ has $4$ s.f.\n  - *Rounding Rule:* If the next digit is $\\ge 5$, round up (+1); if $< 5$, round down (leave unchanged).\n- **Percentages, Profit, Loss & Error Calculations:**\n  - *Percentage Profit / Loss:* $\\frac{\\text{Profit or Loss}}{\\text{Cost Price (CP)}} \\times 100\\%$.\n  - *Percentage Error:* $\\frac{|\\text{Recorded Value} - \\text{True Value}|}{\\text{True Value}} \\times 100\\%$.\n  - *Simple Interest:* $I = \\frac{P \\times R \\times T}{100}$, where $A = P + I$."
+      },
+      {
         "id": "mth-01-number-bases",
         "slug": "number-bases",
         "title": "Number Bases",
-        "order": 1,
+        "order": 2,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Conversion to Base 10:** Multiply each digit by the base raised to its positional power ($0, 1, 2, \\dots$ from right to left).\n  $$\\text{Example: } 1011_2 = (1 \\times 2^3) + (0 \\times 2^2) + (1 \\times 2^1) + (1 \\times 2^0) = 8 + 0 + 2 + 1 = 11_{10}$$\n- **Conversion from Base 10 to Base $n$:** Successive division by $n$, recording remainders from bottom to top.\n- **Solving Base Equations:** Express both sides in base 10 and solve for the unknown base:\n  $$\\text{If } 23_x = 17_{10} \\implies 2x + 3 = 17 \\implies 2x = 14 \\implies x = 7$$\n- **Biconditional Conversions (Base 2 $\\leftrightarrow$ Base 8 $\\leftrightarrow$ Base 16):**\n  - Group binary bits into sets of 3 for Octal (Base 8).\n  - Group binary bits into sets of 4 for Hexadecimal (Base 16).\n\n---"
@@ -507,7 +521,7 @@
         "id": "mth-02-modular-arithmetic",
         "slug": "modular-arithmetic",
         "title": "Modular Arithmetic",
-        "order": 2,
+        "order": 3,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "Modular arithmetic deals with integers where numbers \"wrap around\" after reaching a fixed modulus $n$.\n- $a \\equiv b \\pmod n$ means $a - b$ is an exact multiple of $n$, or $a$ and $b$ leave the same remainder when divided by $n$.\n- **Addition & Multiplication in Modulo:** Always divide the normal result by $n$ and write down the **remainder**.\n  - $(7 + 9) \\pmod 5 = 16 \\pmod 5 = 1$\n  - $(4 \\times 6) \\pmod 7 = 24 \\pmod 7 = 3$\n- **Finding Multiplicative Inverses in Modulo:** The inverse of $x$ modulo $n$ is a number $y$ such that $(x \\times y) \\equiv 1 \\pmod n$.\n  - In modulo 7, what is the inverse of 3? $3 \\times 5 = 15 = (2 \\times 7) + 1 \\equiv 1 \\pmod 7$. Thus, $3^{-1} \\equiv 5 \\pmod 7$.\n\n---"
@@ -516,7 +530,7 @@
         "id": "mth-03-indices-logarithms-and-surds",
         "slug": "indices-logarithms-and-surds",
         "title": "Indices, Logarithms, and Surds",
-        "order": 3,
+        "order": 4,
         "readingTimeMinutes": 3,
         "subtopics": [
           ". Laws of Logarithms",
@@ -528,7 +542,7 @@
         "id": "mth-04-sets-and-venn-diagrams",
         "slug": "sets-and-venn-diagrams",
         "title": "Sets and Venn Diagrams",
-        "order": 4,
+        "order": 5,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Definitions:** Universal set ($\\mathcal{U}$), Empty set ($\\emptyset$ or $\\{\\}$), Complement ($A'$), Subset ($A \\subseteq B$).\n- **Number of Subsets:** A set with $n$ elements has $2^n$ total subsets and $2^n - 1$ proper subsets.\n- **Two-Set Formula:**\n  $$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$$\n- **Three-Set Formula:**\n  $$n(A \\cup B \\cup C) = n(A) + n(B) + n(C) - n(A \\cap B) - n(A \\cap C) - n(B \\cap C) + n(A \\cap B \\cap C)$$\n- **Exam Shortcut:** In 3-set word problems, always draw the Venn diagram and fill from the innermost triple intersection $n(A \\cap B \\cap C)$ outward.\n\n---\n\n# SECTION 2: ALGEBRA"
@@ -537,7 +551,7 @@
         "id": "mth-05-polynomials-remainder-factor-theorems",
         "slug": "polynomials-remainder-factor-theorems",
         "title": "Polynomials & Remainder / Factor Theorems",
-        "order": 5,
+        "order": 6,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Remainder Theorem:** If a polynomial $P(x)$ is divided by $(x - a)$, the remainder is $R = P(a)$.\n  - If divided by $(ax + b)$, the remainder is $P\\left(-\\frac{b}{a}\\right)$.\n- **Factor Theorem:** $(x - a)$ is a factor of $P(x)$ if and only if $P(a) = 0$ (the remainder is zero).\n\n---"
@@ -546,7 +560,7 @@
         "id": "mth-06-quadratic-equations-inequalities",
         "slug": "quadratic-equations-inequalities",
         "title": "Quadratic Equations & Inequalities",
-        "order": 6,
+        "order": 7,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Standard Form:** $ax^2 + bx + c = 0$\n- **Quadratic Formula:**\n  $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$\n- **The Discriminant ($\\Delta = b^2 - 4ac$):**\n  - If $\\Delta > 0$ and a perfect square $\\rightarrow$ Roots are real, rational, and unequal.\n  - If $\\Delta > 0$ and not a perfect square $\\rightarrow$ Roots are real, irrational, and unequal.\n  - If $\\Delta = 0 \\rightarrow$ Roots are real and equal (coincident).\n  - If $\\Delta < 0 \\rightarrow$ Roots are non-real / complex / imaginary.\n- **Sum and Product of Roots ($\\alpha, \\beta$):**\n  $$\\alpha + \\beta = -\\frac{b}{a}, \\quad \\alpha \\beta = \\frac{c}{a}$$\n- **Forming a Quadratic from Roots:**\n  $$x^2 - (\\text{Sum of Roots})x + (\\text{Product of Roots}) = 0$$\n- **High-Yield Algebraic Identities:**\n  - $\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta$\n  - $\\frac{1}{\\alpha} + \\frac{1}{\\beta} = \\frac{\\alpha + \\beta}{\\alpha\\beta}$\n  - $(\\alpha - \\beta)^2 = (\\alpha + \\beta)^2 - 4\\alpha\\beta$\n\n---"
@@ -555,7 +569,7 @@
         "id": "mth-07-variation",
         "slug": "variation",
         "title": "Variation",
-        "order": 7,
+        "order": 8,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "1. **Direct Variation:** $y \\propto x \\implies y = kx$\n2. **Inverse Variation:** $y \\propto \\frac{1}{x} \\implies y = \\frac{k}{x}$\n3. **Joint Variation:** $y \\propto xz \\implies y = kxz$\n4. **Partial Variation:** $y$ is partly constant and partly varies with $x$:\n   $$y = a + bx \\quad (a, b \\text{ are constants found via simultaneous equations})$$\n\n---"
@@ -564,7 +578,7 @@
         "id": "mth-08-progressions-ap-and-gp",
         "slug": "progressions-ap-and-gp",
         "title": "Progressions (AP and GP)",
-        "order": 8,
+        "order": 9,
         "readingTimeMinutes": 3,
         "subtopics": [
           ". Geometric Progression (GP)"
@@ -575,7 +589,7 @@
         "id": "mth-09-binary-operations",
         "slug": "binary-operations",
         "title": "Binary Operations",
-        "order": 9,
+        "order": 10,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "A binary operation $*$ combines two elements of a set to yield a single element.\n- **Closure:** $a * b \\in S$ for all $a, b \\in S$.\n- **Commutativity:** $a * b = b * a$.\n- **Associativity:** $(a * b) * c = a * (b * c)$.\n- **Identity Element ($e$):** $a * e = e * a = a$.\n- **Inverse Element ($a^{-1}$):** $a * a^{-1} = a^{-1} * a = e$.\n\n---"
@@ -584,7 +598,7 @@
         "id": "mth-10-matrices-and-determinants",
         "slug": "matrices-and-determinants",
         "title": "Matrices and Determinants",
-        "order": 10,
+        "order": 11,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Determinant of a $2 \\times 2$ Matrix:**\n  $$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\implies \\det(A) = |A| = ad - bc$$\n- **Singular Matrix:** A matrix whose determinant is zero ($\\det(A) = 0$). It has no inverse.\n- **Inverse of a $2 \\times 2$ Matrix:**\n  $$A^{-1} = \\frac{1}{\\det(A)} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$\n- **Matrix Multiplication Condition:** Matrix $A_{m \\times n}$ can multiply $B_{p \\times q}$ only if $n = p$. The resulting matrix has order $m \\times q$.\n\n---\n\n# SECTION 3: GEOMETRY AND TRIGONOMETRY"
@@ -593,7 +607,7 @@
         "id": "mth-11-euclidean-plane-geometry-circle-theorems",
         "slug": "euclidean-plane-geometry-circle-theorems",
         "title": "Euclidean Plane Geometry & Circle Theorems",
-        "order": 11,
+        "order": 12,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Angles on a Straight Line:** Sum $= 180^\\circ$.\n- **Angles at a Point:** Sum $= 360^\\circ$.\n- **Polygons:**\n  - Sum of interior angles of an $n$-sided polygon: $(n - 2) \\times 180^\\circ$ or $(2n - 4) \\times 90^\\circ$.\n  - Each interior angle of a regular polygon: $\\frac{(n - 2) \\times 180^\\circ}{n}$.\n  - Sum of exterior angles of ANY polygon: $360^\\circ$.\n- **The 6 Critical Circle Theorems for UTME:**\n  1. The angle subtended by an arc at the center is **twice** the angle subtended at the circumference: $\\angle \\text{center} = 2 \\times \\angle \\text{circumference}$.\n  2. The angle in a semicircle is a **right angle ($90^\\circ$)**.\n  3. Angles in the **same segment** of a circle are equal.\n  4. Opposite angles of a **cyclic quadrilateral** sum to $180^\\circ$ (supplementary).\n  5. The angle between a tangent and a chord through the point of contact equals the angle in the **alternate segment**.\n  6. Tangents drawn from an external point to a circle are **equal in length**.\n\n---"
@@ -602,7 +616,7 @@
         "id": "mth-12-mensuration-of-plane-and-solid-shapes",
         "slug": "mensuration-of-plane-and-solid-shapes",
         "title": "Mensuration of Plane and Solid Shapes",
-        "order": 12,
+        "order": 13,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Arc Length of a Sector:** $L = \\frac{\\theta}{360} \\times 2\\pi r$\n- **Area of a Sector:** $A = \\frac{\\theta}{360} \\times \\pi r^2 = \\frac{1}{2}Lr$\n- **Perimeter of a Sector:** $P = 2r + L$\n- **Cylinder:**\n  - Curved Surface Area $= 2\\pi rh$\n  - Total Surface Area (closed) $= 2\\pi r(h + r)$\n  - Volume $= \\pi r^2 h$\n- **Cone:**\n  - Curved Surface Area $= \\pi r l$ (where slant height $l = \\sqrt{r^2 + h^2}$)\n  - Volume $= \\frac{1}{3}\\pi r^2 h$\n- **Sphere:**\n  - Surface Area $= 4\\pi r^2$\n  - Volume $= \\frac{4}{3}\\pi r^3$\n- **Frustum of a Cone/Pyramid:**\n  $$\\text{Volume} = \\text{Volume of Big Cone} - \\text{Volume of Small Cut-off Cone}$$\n\n---"
@@ -611,7 +625,7 @@
         "id": "mth-13-coordinate-geometry",
         "slug": "coordinate-geometry",
         "title": "Coordinate Geometry",
-        "order": 13,
+        "order": 14,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Distance between $(x_1, y_1)$ and $(x_2, y_2)$:**\n  $$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$\n- **Midpoint:**\n  $$\\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right)$$\n- **Gradient / Slope ($m$):**\n  $$m = \\frac{y_2 - y_1}{x_2 - x_1} = \\tan \\theta$$\n- **Equation of a Straight Line:**\n  - Slope-intercept form: $y = mx + c$\n  - Point-slope form: $y - y_1 = m(x - x_1)$\n- **Parallel Lines:** $m_1 = m_2$\n- **Perpendicular Lines:** $m_1 \\times m_2 = -1 \\implies m_2 = -\\frac{1}{m_1}$\n\n---"
@@ -620,7 +634,7 @@
         "id": "mth-14-trigonometry-and-bearings",
         "slug": "trigonometry-and-bearings",
         "title": "Trigonometry and Bearings",
-        "order": 14,
+        "order": 15,
         "readingTimeMinutes": 3,
         "subtopics": [
           ". Triangle Rules",
@@ -632,7 +646,7 @@
         "id": "mth-15-differentiation",
         "slug": "differentiation",
         "title": "Differentiation",
-        "order": 15,
+        "order": 16,
         "readingTimeMinutes": 3,
         "subtopics": [
           ". Turning Points (Maxima and Minima)"
@@ -643,7 +657,7 @@
         "id": "mth-16-integration",
         "slug": "integration",
         "title": "Integration",
-        "order": 16,
+        "order": 17,
         "readingTimeMinutes": 3,
         "subtopics": [
           ". Indefinite Integrals",
@@ -655,7 +669,7 @@
         "id": "mth-17-measures-of-central-tendency-dispersion",
         "slug": "measures-of-central-tendency-dispersion",
         "title": "Measures of Central Tendency & Dispersion",
-        "order": 17,
+        "order": 18,
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Mean ($\\bar{x}$):** $\\frac{\\sum x}{n}$ (ungrouped) or $\\frac{\\sum fx}{\\sum f}$ (grouped).\n- **Median:** The middle value when arranged in ascending order.\n- **Mode:** The most frequently occurring value.\n- **Range:** Highest Value $-$ Lowest Value.\n- **Variance ($\\sigma^2$):**\n  $$\\sigma^2 = \\frac{\\sum (x - \\bar{x})^2}{n} = \\frac{\\sum x^2}{n} - (\\bar{x})^2$$\n- **Standard Deviation ($\\sigma$):** $\\sigma = \\sqrt{\\text{Variance}}$\n\n---"
@@ -664,7 +678,7 @@
         "id": "mth-18-permutations-combinations-probability",
         "slug": "permutations-combinations-probability",
         "title": "Permutations, Combinations & Probability",
-        "order": 18,
+        "order": 19,
         "readingTimeMinutes": 3,
         "subtopics": [
           ". Combinations (Selections — Order Does NOT Matter!)",
@@ -1836,8 +1850,14 @@
         "title": "Key Prescribed African Poems",
         "order": 9,
         "readingTimeMinutes": 3,
-        "subtopics": [],
-        "content": "- **\"Piano and Drums\" — Gabriel Okara:**\n  - *Theme:* Cultural conflict and the post-colonial African identity crisis.\n  - *Structure:* The rustic raw rhythm of the **African drum** (symbolizing ancestral heritage, vitality, warmth, and pastoral simplicity) contrasts sharply with the intricate, labyrinthine melody of the **Western piano** (symbolizing complex, cold, mechanized European technology). The poet-speaker ends in perplexity, wandering between two conflicting civilizations.\n- **\"The Leader and the Led\" — Niyi Osundare:**\n  - *Theme:* The search for balanced, ethical political leadership in Africa.\n  - *Allegory:* Uses an animal fable where different beasts demand leadership based on flawed, extreme traits: the Lion (too ferocious), the Antelope (too timid), the Giraffe (eyes too far above the ground), the Elephant (too heavy/destructive), the Warthog (too ugly), the Rhinoceros (too riotous). Concludes that true leadership requires a blend of complementary virtues: *\"A little bit of a lion / A little bit of a lamb\"*.\n- **\"Black Woman\" (\"Femme Noire\") — Léopold Sédar Senghor:**\n  - *Theme:* Celebration of African beauty, womanhood, and culture (classic **Négritude** movement).\n  - *Imagery:* Compares the black woman's skin to dark ripe fruit, savannah plains, and drum beats, elevating her to a cosmic archetype of Mother Africa."
+        "subtopics": [
+          "Piano and Drums (Okara)",
+          "The Leader and the Led (Osundare)",
+          "Black Woman (Senghor)",
+          "The Panic of Growing Older (Peters)",
+          "The Dining Table (Hallowell)"
+        ],
+        "content": "- **\"Piano and Drums\" — Gabriel Okara:**\n  - *Theme:* Cultural conflict and the post-colonial African identity crisis.\n  - *Structure:* The rustic raw rhythm of the **African drum** (symbolizing ancestral heritage, vitality, warmth, and pastoral simplicity) contrasts sharply with the intricate, labyrinthine melody of the **Western piano** (symbolizing complex, cold, mechanized European technology). The poet-speaker ends in perplexity, wandering between two conflicting civilizations.\n- **\"The Leader and the Led\" — Niyi Osundare:**\n  - *Theme:* The search for balanced, ethical political leadership in Africa.\n  - *Allegory:* Uses an animal fable where different beasts demand leadership based on flawed, extreme traits: the Lion (too ferocious), the Antelope (too timid), the Giraffe (eyes too far above the ground), the Elephant (too heavy/destructive), the Warthog (too ugly), the Rhinoceros (too riotous). Concludes that true leadership requires a blend of complementary virtues: *\"A little bit of a lion / A little bit of a lamb\"*.\n- **\"Black Woman\" (\"Femme Noire\") — Léopold Sédar Senghor:**\n  - *Theme:* Celebration of African beauty, womanhood, and culture (classic **Négritude** movement).\n  - *Imagery:* Compares the black woman's skin to dark ripe fruit, savannah plains, and drum beats, elevating her to a cosmic archetype of Mother Africa.\n- **\"The Panic of Growing Older\" — Lenrie Peters:**\n  - *Theme:* Biological aging, the rapid flight of time, unfulfilled youthful ambitions, and human mortality.\n  - *Progression of the Ages:*\n    - Age 20: Peak youthful hopes, dreams of conquest, and limitless possibilities.\n    - Age 30: Reality sets in; first sharp recognition of compromises and missed potential.\n    - Age 40: Acceptance and resignation; burying personal ambitions in children and domestic stability.\n    - Age 50 and beyond: Physical decline, emotional decay, and resignation to mortality.\n  - *Tone & Diction:* Melancholic, surgical, stark, reflective; free verse using sharp medical imagery.\n- **\"The Dining Table\" — Gbanabam Hallowell:**\n  - *Theme:* The horrors, psychological mutilation, and dehumanization of the Sierra Leonean Civil War.\n  - *The Grotesque Extended Metaphor:*\n    - The dining table — an emblem of domestic fellowship, nourishment, and peaceful family life — is inverted into a bloody battlefield and morgue.\n    - Dining guests chew bullets, drink blood, and swallow silent terror under the specter of amputations and scorched-earth violence.\n  - *Tone & Mood:* Macabre, harrowing, bitter, traumatic; invokes searing pity and condemnation of war."
       },
       {
         "id": "lit-10-key-prescribed-non-african-poems",
@@ -1856,7 +1876,7 @@
     "isCompulsory": false,
     "questionCount": 40,
     "timeTargetMinutes": 25,
-    "totalTopics": 9,
+    "totalTopics": 10,
     "overview": "**Subject Code:** `COM`  \n**Total Questions in UTME:** 40 Questions  \n**Time Target:** 25 – 27 Minutes  \n**Maximum Scaled Score:** 100 Marks  \n**Authoritative Reference:** Official JAMB IBASS Syllabus for Commerce  \n\n---\n\n## Overview & How JAMB Tests Commerce\n\nIn the UTME, Commerce is tested via **40 multiple-choice questions** grouped into five main domains:\n1. **Foundations of Commerce & Production (~6 Questions):** Nature, scope, and evolution of commerce, the barter system, divisions of production (primary, secondary, tertiary), and division of labour.\n2. **Trade (~10 Questions):** Home trade (retail, wholesale, middleman functions, trade documents, terms of payment, and discounts) and Foreign trade (import, export, entrepôt, tariffs, trade restrictions, and balance of trade/payments).\n3. **Aids to Trade (~12 Questions):** Banking and financial instruments, transport modes, warehousing, fundamental principles and types of insurance, communication, and advertising.\n4. **Business Units and Business Finance (~8 Questions):** Sole proprietorships, partnerships, joint-stock companies (Private Ltd vs. Public Plc), public corporations, cooperatives, capital structure, stock exchange operations (bulls, bears, stags), shares, and debentures.\n5. **Commercial Law, Consumer Protection & ICT (~4 Questions):** Law of contract, Sale of Goods Act, regulatory agencies (NAFDAC, SON, FCCPC), and e-commerce/electronic banking.\n\n> [!IMPORTANT]\n> **Key Exam Distinctions in Commerce:**\n> - Insurance principles: The principle of **indemnity** (restoring the insured to the exact financial position before the loss) applies strictly to property and fire insurance; it **NEVER applies to Life Assurance** (human life cannot be financially quantified).\n> - Capital definitions: Working Capital $= \\text{Current Assets} - \\text{Current Liabilities}$; Liquid Capital (Quick Ratio) $= (\\text{Current Assets} - \\text{Stock}) / \\text{Current Liabilities}$.\n> - Stock exchange speculators: **Bulls** buy expecting prices to rise; **Bears** sell expecting prices to fall; **Stags** apply for new share issues hoping to sell at a quick premium.\n\n---\n\n# SECTION 1: NATURE OF COMMERCE, PRODUCTION & TRADE",
     "strategies": [
       {
@@ -1991,6 +2011,20 @@
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **Essential Elements of a Valid Contract:**\n  1. *Offer:* Clear, definite proposal by one party (offeror) to another (offeree).\n  2. *Acceptance:* Unconditional agreement to all terms of the offer.\n  3. *Consideration:* The price, value, or detriment exchanged between the parties (must be sufficient, but need not be adequate).\n  4. *Intention to Create Legal Relations:* Commercial agreements presume legal intent; social/domestic agreements do not.\n  5. *Capacity to Contract:* Parties must be of legal age (18+), sound mind, and not under duress or disqualification.\n  6. *Legality of Object:* The purpose of the contract must not violate statutory laws or public policy.\n- **Sale of Goods Act & Consumer Protection:**\n  - *Caveat Emptor:* Traditional common law doctrine meaning **\"Let the buyer beware\"** (buyer inspects goods before purchase).\n  - Modern statutory protections imply that goods sold must:\n    - Match their description.\n    - Be of merchantable quality.\n    - Be fit for the specific purpose for which they were purchased.\n  - *Consumer Regulatory Agencies in Nigeria:*\n    - **FCCPC (Federal Competition and Consumer Protection Commission):** Prevents monopolies, investigates consumer complaints, and eliminates unfair trade practices.\n    - **NAFDAC:** Regulates and controls the manufacture, importation, advertisement, distribution, and sale of food, drugs, cosmetics, medical devices, and packaged water.\n    - **SON (Standards Organisation of Nigeria):** Formulates and enforces quality standards for industrial, manufactured, and imported goods (awards the NIS mark of quality).\n\n---"
+      },
+      {
+        "id": "com-10-marketing-and-sales-promotion",
+        "slug": "marketing-and-sales-promotion",
+        "title": "Marketing Mix, Advertising and Sales Promotion",
+        "order": 10,
+        "readingTimeMinutes": 6,
+        "subtopics": [
+          "The 4 Ps of Marketing Mix",
+          "Product Life Cycle and Pricing Strategies",
+          "Types of Advertising and Media Channels",
+          "Sales Promotion Tactics and Market Segmentation"
+        ],
+        "content": "- **Marketing vs. Selling:**\n  - *Selling:* Focuses on seller needs; converting goods into cash.\n  - *Marketing:* Customer-centric; identifying, anticipating, and satisfying consumer requirements profitably through research, product development, pricing, distribution, and promotion.\n- **The 4 Ps of Marketing Mix:**\n  1. **Product:** Design, branding, packaging, trademarks, quality, warranties, and after-sales service.\n     - *Product Life Cycle (PLC):* Introduction $\\to$ Growth $\\to$ Maturity $\\to$ Decline.\n  2. **Price:** Monetary valuation placed on a good or service.\n     - *Strategies:* Market Skimming (initial high price for early adopters), Penetration Pricing (low entry price to capture market share), Cost-Plus (unit cost + markup), Psychological Pricing (₦4,999 vs ₦5,000).\n  3. **Place (Distribution):** Moving goods from producer to final consumer (direct vs. indirect channels with wholesalers and retailers).\n  4. **Promotion:** Communication mix: Advertising, Sales Promotion, Personal Selling, and Public Relations (PR).\n- **Advertising:**\n  - Non-personal, paid promotion by an identified sponsor.\n  - *Types:* Informative (educating the market), Persuasive / Competitive (brand superiority), Reminder (maintaining brand awareness), Institutional / Corporate (promoting company goodwill and trust).\n  - *Media:* Newspapers, trade magazines, television (audio-visual impact), radio (widest rural penetration), billboards, digital/social media.\n- **Sales Promotion:**\n  - Short-term incentives to stimulate immediate buying (free samples, coupons, BOGOF, trade discounts, competitions, point-of-sale displays).\n  - *Key Exam Distinction:* Advertising builds **long-term brand equity and reputation**, while sales promotion triggers a **short-term sales surge**.\n- **Personal Selling & Public Relations:**\n  - *Personal Selling:* Direct oral presentation to prospects; high cost per contact, instant feedback.\n  - *Public Relations (PR):* Building and sustaining positive mutual goodwill between a firm and its various publics."
       }
     ]
   },
@@ -2306,7 +2340,7 @@
     "isCompulsory": false,
     "questionCount": 40,
     "timeTargetMinutes": 25,
-    "totalTopics": 8,
+    "totalTopics": 12,
     "overview": "**Subject Code:** `GEO`  \n**Total Questions in UTME:** 40 Questions  \n**Time Target:** 25 – 27 Minutes  \n**Maximum Scaled Score:** 100 Marks  \n**Authoritative Reference:** Official JAMB IBASS Syllabus for Geography  \n\n---\n\n## Overview & How JAMB Tests Geography\n\nIn the UTME, Geography is tested via **40 multiple-choice questions** grouped into four major areas:\n1. **Practical Geography & Cartography (~8 Questions):** Map scales, scale reduction and enlargement, distance and area measurement, bearing, contour interpretation, slope and gradient calculation, cross-sections, intervisibility, and drainage patterns.\n2. **Physical Geography & Geomorphology (~16 Questions):** Earth's rotation and revolution, longitudinal local time calculations, earth's interior structure, rock classification, landform development (fluvial, desert, karst, coastal, glacial), vulcanicity, planetary winds, and climatic zones.\n3. **Human & Economic Geography (~8 Questions):** Population distribution, demographic factors, rural/urban settlements, world agricultural systems, mineral and energy resources, transportation, and industrialization.\n4. **Regional Geography of Nigeria (~8 Questions):** Physical background (relief, drainage, river systems), climate (monsoon vs. harmattan air masses), vegetation zones, agriculture, mineral distribution (petroleum, coal, tin, iron ore), and major environmental hazards.\n\n> [!IMPORTANT]\n> **Guaranteed Calculations in JAMB Geography:**\n> - Local Time & Longitude: The earth rotates $360^\\circ$ in 24 hours $\\implies 15^\\circ = 1\\text{ hour} \\implies 1^\\circ = 4\\text{ minutes}$. Moving East $\\to$ **Add time (+)**; Moving West $\\to$ **Subtract time (-)**.\n> - Scale Reduction/Enlargement: When a map is reduced by half, the Representative Fraction (RF) denominator is **doubled** ($1:50,000 \\to 1:100,000$). When enlarged by 2, the denominator is **halved** ($1:50,000 \\to 1:25,000$).\n> - Gradient Calculation: $\\text{Gradient} = \\frac{\\text{Vertical Interval (VI)}}{\\text{Horizontal Equivalent (HE)}}$.\n\n---\n\n# SECTION 1: PRACTICAL GEOGRAPHY AND MAPWORK",
     "strategies": [
       {
@@ -2432,6 +2466,62 @@
         "readingTimeMinutes": 3,
         "subtopics": [],
         "content": "- **The Two Air Masses Influencing Nigerian Weather:**\n  1. **Tropical Maritime Air Mass (mT / South-West Monsoon Wind):** Originates over the South Atlantic Ocean; warm and moisture-laden; brings the **Rainy Season** across Nigeria (heavy rainfall in the south, decreasing northward).\n  2. **Tropical Continental Air Mass (cT / North-East Trade Wind):** Originates over the Sahara Desert; dry, cold, and dust-laden; brings the **Harmattan / Dry Season** across Nigeria (peaks from November to February).\n- **Vegetation Belts of Nigeria (South to North):**\n  1. *Mangrove Swamp Forest:* Tidal coastal creeks, brackish water; red mangrove (*Rhizophora*) with stilt roots and white mangrove (*Avicennia*) with breathing roots (pneumatophores).\n  2. *Freshwater Swamp Forest:* Permanent freshwater swamps in the delta; raffia palms.\n  3. *Tropical Rainforest:* High rainfall ($>2,000\\text{ mm}$), tall hardwood timber trees with layered canopies, buttress roots, lianas, and epiphytes (Iroko, Mahogany, Obeche).\n  4. *Southern Guinea Savanna:* Tall grasses, fire-resistant trees; broad transition zone.\n  5. *Northern Guinea Savanna:* Moderately tall grasses, open woodland (Isoberlinia).\n  6. *Sudan Savanna:* Short feathery grasses, thorny acacia, baobab trees with bulbous water-storing trunks.\n  7. *Sahel Savanna:* Semi-arid desert border, sparse drought-resistant tussock grasses and date palms.\n- **Mineral Resources Distribution in Nigeria:**\n  - **Petroleum & Natural Gas:** Niger Delta (Rivers, Bayelsa, Delta, Akwa Ibom, Ondo, Imo, Abia).\n  - **Coal:** Sub-bituminous coal at **Enugu** (Udi hills) and Kogi.\n  - **Tin & Columbite:** Alluvial deposits on the **Jos Plateau** (Bukuru).\n  - **Iron Ore:** **Itakpe** and Agbaja in Kogi State (supplies Ajaokuta and Aladja steel complexes).\n  - **Limestone:** Used for cement manufacturing in **Ewekoro/Sagamu** (Ogun), **Gboko** (Benue), **Nkalagu** (Ebonyi), **Ashaka** (Gombe), **Sokoto**.\n  - **Lead and Zinc:** Found together at **Abakaliki** (Ebonyi) and Zurak (Plateau).\n\n---"
+      },
+      {
+        "id": "geo-09-surveying-and-map-techniques",
+        "slug": "surveying-and-map-techniques",
+        "title": "Surveying Instruments and Map Making Techniques",
+        "order": 9,
+        "readingTimeMinutes": 5,
+        "subtopics": [
+          "Principles of Land Surveying",
+          "Survey Instruments (Gunter Chain, Theodolite, Compass)",
+          "Traversing, Leveling and Benchmarks",
+          "Aerial Photogrammetry and Remote Sensing / GIS"
+        ],
+        "content": "- **Fundamentals of Land Surveying:**\n  - The measurement of dimensions, positions, and elevations of surface features on Earth.\n  - *Main Methods:*\n    - **Chain Surveying:** Simple linear measurement using steel tape or Gunter's chain ($66\\text{ ft} = 100\\text{ links}$); suitable for small, open flat land without angular measurement.\n    - **Prismatic Compass Surveying:** Measures magnetic bearings and angles of traverse legs.\n    - **Plane Table Surveying:** Field observation and map plotting executed concurrently in the field.\n    - **Leveling:** Determination of relative heights and vertical benchmark differences.\n- **Key Surveying Instruments & Functions:**\n  - **Gunter's Chain / Steel Tape:** Measures linear ground distances.\n  - **Prismatic Compass:** Reads magnetic bearings and azimuth angles.\n  - **Ranging Poles / Rods:** Wooden or steel rods painted in alternating red and white bands to mark stations and sight straight survey lines.\n  - **Arrows / Pins:** Steel pins used to record the count of completed chain lengths on the ground.\n  - **Optical Square / Cross Staff:** Lays out perpendicular ($90^\\circ$) offsets from a baseline.\n  - **Abney Level / Clinometer:** Measures slope gradient and elevation angles of topographic features.\n  - **Theodolite:** High-precision optical instrument for measuring both horizontal and vertical angles.\n  - **Dumpy Level & Leveling Staff:** Measures precise differential ground levels.\n  - **Plumb Bob:** Suspends a weighted point to center instruments vertically over ground stations.\n- **Remote Sensing and Geographic Information Systems (GIS):**\n  - *Photogrammetry:* Aerial photography with stereoscopic overlap enabling 3D relief contouring.\n  - *Satellite Imagery & GIS:* Captures, stores, manipulates, and displays georeferenced spatial data."
+      },
+      {
+        "id": "geo-10-soils-and-soil-properties",
+        "slug": "soils-and-soil-properties",
+        "title": "Soils, Soil Formation & Conservation",
+        "order": 10,
+        "readingTimeMinutes": 5,
+        "subtopics": [
+          "Soil Composition & Jenny Equation",
+          "Soil Horizons (O, A, B, C, R)",
+          "Soil Texture and Ferralitic Laterites",
+          "Erosion Control and Conservation Methods"
+        ],
+        "content": "- **Soil Composition:** Mineral matter ($45\\%$), Organic matter / Humus ($5\\%$), Soil water ($25\\%$), Soil air ($25\\%$).\n- **Factors of Soil Formation ($S = f(P, C, O, R, T)$):**\n  - **Parent Material (P):** Governs initial mineral composition and texture.\n  - **Climate (C):** Temperature and rainfall regulate weathering rates and biological decomposition.\n  - **Organisms (O):** Plants and microbes supply organic humus.\n  - **Relief (R):** Steep slopes produce thin eroded soils; valleys collect deep fertile alluvium.\n  - **Time (T):** Maturity of pedogenic horizon development over centuries.\n- **The Soil Profile:**\n  - **Horizon O:** Fresh and decaying leaf litter.\n  - **Horizon A (Topsoil / Zone of Eluviation):** Humus-rich; leached of soluble minerals.\n  - **Horizon B (Subsoil / Zone of Illuviation):** Accumulation of leached clay, iron, and aluminum oxides.\n  - **Horizon C:** Partially weathered parent bedrock fragments.\n  - **Horizon R:** Unaltered solid bedrock.\n- **Soil Types & Properties:**\n  - *Sand:* Large particles ($>0.02\\text{ mm}$), high porosity and drainage, low nutrient retention.\n  - *Clay:* Microscopic particles ($<0.002\\text{ mm}$), high water-holding capacity, poorly aerated, prone to waterlogging.\n  - *Loam:* Balanced sand, silt, and clay; ideal agricultural soil.\n  - *Laterites:* Deeply leached reddish tropical soils rich in iron and aluminum sesquioxides; harden into brick-like crusts on exposure.\n- **Soil Conservation:**\n  - Contour plowing, terracing, strip cropping, crop rotation with nitrogen-fixing legumes, shelterbelts (windbreaks in northern Nigeria), mulching, and afforestation."
+      },
+      {
+        "id": "geo-11-ecosystems-and-biomes",
+        "slug": "ecosystems-and-biomes",
+        "title": "Ecosystems, Biomes & Environmental Interdependence",
+        "order": 11,
+        "readingTimeMinutes": 5,
+        "subtopics": [
+          "Abiotic and Biotic Components",
+          "Food Chains, Trophic Levels and 10% Rule",
+          "Major World Biomes (Rainforest, Savanna, Desert, Tundra)",
+          "Desertification and Global Warming"
+        ],
+        "content": "- **Ecosystem Components:**\n  - *Abiotic:* Sunlight, temperature, water, atmospheric gases, soil minerals, and pH.\n  - *Biotic:* Producers (green plants performing photosynthesis), Consumers (herbivores, carnivores, omnivores), and Decomposers (bacteria and fungi recycling nutrients).\n- **Trophic Dynamics & Energy Flow:**\n  - *Food Chain:* Linear energy sequence (Grass $\\to$ Grasshopper $\\to$ Frog $\\to$ Snake $\\to$ Hawk).\n  - *Food Web:* Interconnected network of multiple food chains in a biological community.\n  - *Energy Pyramid & 10% Rule:* Only approx. $10\\%$ of energy transfers to the next trophic level; $90\\%$ is dissipated as metabolic heat.\n- **Major Terrestrial Biomes:**\n  - *Tropical Rainforest (Selva):* Multi-layered dense canopy, high rainfall ($>2,000\\text{ mm}$), buttress roots, lianas, highest biodiversity.\n  - *Savanna Grassland:* Wet and dry seasons; tall grasses, drought-resistant baobab and acacia; home to large grazing herbivores.\n  - *Hot Desert:* Extreme temperatures, $<250\\text{ mm}$ rain, xerophytic vegetation (succulents, spines).\n  - *Temperate Grasslands:* Steppes, Prairies, Pampas, Veld.\n  - *Tundra & Taiga:* Sub-arctic boreal conifer forests (Taiga) and frozen permafrost lichens/mosses (Tundra).\n- **Environmental Concerns:**\n  - *Desertification:* Encroaching arid conditions in the Sahel due to overgrazing, deforestation, and climate shifts.\n  - *Global Warming & Climate Change:* Anthropogenic emissions of greenhouse gases ($\\text{CO}_2, \\text{CH}_4$) trapping thermal radiation."
+      },
+      {
+        "id": "geo-12-agriculture-and-pastoral-farming",
+        "slug": "agriculture-and-pastoral-farming",
+        "title": "Agriculture and Pastoral Farming Systems",
+        "order": 12,
+        "readingTimeMinutes": 6,
+        "subtopics": [
+          "Agricultural Systems in West Africa",
+          "Crop Ecological Zones of Nigeria",
+          "Nomadic Pastoralism and Transhumance",
+          "The Tsetse Fly Belt Limit and Livestock"
+        ],
+        "content": "- **Farming Systems in West Africa:**\n  - *Subsistence Farming:* Small acreage, traditional hoes and cutlasses, family consumption.\n  - *Shifting Cultivation / Bush Fallow:* Rotational farming allowing abandoned plots to regain natural fertility over fallow periods.\n  - *Plantation Agriculture:* Monoculture of export cash crops (oil palm, rubber, cocoa); capital-intensive.\n  - *Terrace Agriculture:* Mountain slope farming (Kofyar, Mambilla) to prevent erosion.\n  - *Irrigation Farming:* Dry-season river basin schemes (Bakolori, Kano River, Chad Basin).\n- **Ecological Crop Belts in Nigeria:**\n  - *Southern Forest Belt:* Cocoa (Ondo, Osun), Oil Palm (Imo, Edo), Rubber (Edo, Delta), Timber, Cassava, Yam.\n  - *Middle Belt (Food Basket):* Yams (Benue/Kogi), Benniseed, Soya beans, Sorghum, Cassava.\n  - *Northern Savanna Belt:* Groundnuts (Kano pyramids), Cotton, Sorghum (Guinea corn), Millet, Cowpeas, Onions, Rice.\n- **Livestock & Pastoralism:**\n  - *Nomadic Pastoralism:* Seasonal movement of herds in search of pasture and water.\n  - *Transhumance:* Seasonal movement between highland pastures (wet season) and river valleys (dry season).\n  - *The Tsetse Fly Belt Factor:* Cattle rearing is restricted to northern latitudes ($>9^\\circ\\text{N}$) because humid southern forests harbor the **Tsetse fly (*Glossina*)**, vector of fatal bovine trypanosomiasis (nagana). Dwarf Muturu and Ndama cattle possess natural trypanotolerance in the south.\n  - *Commercial Ranching:* Modern dairy/beef cattle operations (Obudu and Mambilla highlands)."
       }
     ]
   },
@@ -3872,7 +3962,7 @@
     "isCompulsory": false,
     "questionCount": 40,
     "timeTargetMinutes": 25,
-    "totalTopics": 3,
+    "totalTopics": 4,
     "overview": "**Subject Code:** `IGB`  \n**Total Questions in UTME:** 40 Questions  \n**Time Target:** 25 – 27 Minutes  \n**Maximum Scaled Score:** 100 Marks  \n**Authoritative Reference:** Official JAMB IBASS Syllabus for Igbo (*Igbo Izugbe*)  \n\n---\n\n## Overview & How JAMB Tests Igbo\n\nIn the UTME, Igbo is tested via **40 multiple-choice questions** based on standard central Igbo (*Igbo Izugbe*). The paper evaluates linguistic proficiency, literary appreciation, and cultural understanding across three core domains:\n1. **Asusu na Fonoloji (Language, Phonology & Grammar — ~16 Questions):**\n   - Reading comprehension (*Aghọta Ederede*), essay structure, standard Igbo orthography (*Usoro Nsụpe Igbo Ọnwụ*), 36-letter alphabet, vowels (*Udaume*) and vowel harmony (*M̀dàkọrịta/Ǹdàkọrị Udaume*), sub-dots (*Akara Okpuru*), consonants (*Mgbochiume*) including digraphs, syllabic nasals (*Myiriudaume*), tone marking (*Akara Uda* — high, low, downstep), parts of speech (*Nkejiasụsụ*), verbal affixes (*Mgbakwunye*), sentence structure (*Ahịrịokwu*), and translation (*Ntụgharị*).\n2. **Agụmagụ (Oral & Written Literature — ~14 Questions):**\n   - Traditional oral literature (*Agụmagụ Odinala/Ọnụ*): folktales (*Akụkọ Ifo*), folksongs (*Abu Odinala*), proverbs (*Ilu*), riddles (*Agwụgwa*), incantations/chants (*Ọfọ na Ogu*).\n   - Written literature (*Agụmagụ Ederede*): in-depth critical analysis of prescribed texts in drama (*Ejije*), prose/novels (*Akwụkwọ Akụkọ Kọrọ*), and poetry (*Abụ*), focusing on plot (*Atụmatụ*), themes (*Isi Okwu*), characterization (*Agwa na Ndị Nwere Agwa*), and literary devices (*Atụmatụ Okwu*).\n3. **Omenala na Ekoloji (Culture, Institutions & Worldview — ~10 Questions):**\n   - Rites of passage: birth rites (*Ọmụmụ Nwa na Iku Nwa*), naming ceremony (*Igu Aha*), marriage customs (*Alụmdị na Nwunye*), title-taking ceremonies (*Ọzọ / Nze / Ogbuefi*), funeral and burial rites (*Olili Ozu na Ikwa Ozu*).\n   - Social & political organization: Age grades (*Otu Ọgbọ*), village democracy (*Ụmụnna, Umuada, Amala*).\n   - Belief system: God (*Chukwu / Chineke*), earth goddess (*Ala / Ani*), minor deities (*Arụsị*), ancestral veneration (*Ndị Ichie*), personal chi (*Chi*), moral taboos (*Nsọ Ala*), and festivals like the New Yam Festival (*Iri Ji Ọhụrụ*).\n\n> [!IMPORTANT]\n> **Key Exam Distinction in JAMB Igbo:**\n> - Standard Igbo orthography (*Usoro Nsụpe Igbo*) is based on the 1961 **Ọnwụ Orthography Committee** recommendations (36 letters).\n> - **Vowel Harmony (*Ǹdàkọrị Udaume*):** Standard Igbo has 8 vowels divided into two distinct groups of 4:\n>   - **Udaume Mfe / Udansị (Light / Upper / Undotted vowels):** `A, E, O, U`\n>   - **Udaume Arọ / Udansi (Heavy / Lower / Dotted vowels with sub-dots):** `Ị, Ọ, Ụ, Ị` (Note: `ị, ọ, ụ` and `a` — in many classifications: Group 1: `a, e, o, u`; Group 2: `ị, ọ, ụ` plus `a` or `e` depending on the harmony class. Specifically: Group A (*Udafe*): `a, i, o, u` vs Group B (*Udaaro*): `ẹ, ị, ọ, ụ` or the standard Ọnwụ pairs: `[a, e, o, u]` vs `[ị, ọ, ụ]`). A root verb and its affixes or vowels within a simple disyllabic noun root must agree in vowel harmony class!\n\n---",
     "strategies": [
       {
@@ -3963,6 +4053,20 @@
           ". Okpukpe na Nkwenkwe (Religion & Worldview)"
         ],
         "content": "#### A. Igbese Ndụ Eniyan (Rites of Passage)\n- **Ọmụmụ Nwa (Childbirth & Naming):** The birth of a child brings joy to the lineage (*Ụmụnna*). Circumcision (*Ibi Ugwu*) is performed around the 8th day. Naming ceremony (*Igu Aha*) establishes kinship and identity; names reflect circumstances of birth, market days (*Eke, Orie, Afọ, Nkwọ*), and reverence for God (*Chukwudi, Ngozi, Obinna*).\n- **Alụmdị na Nwunye (Marriage):** Traditional Igbo marriage involves:\n  1. *Ịkụ Aka n’Ọnụ Ụzọ* (Inquiry / knocking on the door).\n  2. Investigation of lineage (*Iju Ese*) to ensure no hereditary diseases, mental illness, or *Osu/Ume* caste ties.\n  3. Presentation of wine and gifts (*Mmanya Ajụjụ*).\n  4. Bride price negotiation (*Ime Ego Isi Nwanyi*).\n  5. The grand wine-carrying ceremony (*Igba Nkwụ Nwanyi*), where the bride searches for her groom among the crowd and hands him a cup of palm wine to sip.\n- **Olili Ozu na Ikwa Ozu (Death and Funeral Rites):**\n  - Natural death in old age (*Ọnwụ Chi*) is celebrated with celebratory funeral rites (*Ikwa Ozu*).\n  - Unnatural or bad death (*Ọnwụ Ọjọọ* — e.g., suicide, leprosy, swollen stomach) receives no funeral; the body is cast into the evil forest (*Ajọ Ọhịa*).\n\n#### B. Ọchịchị Ọdịnala (Traditional Political & Social Systems)\n- **Ụmụnna:** Patrilineal family assembly forming the bedrock of village governance.\n- **Ụmụada / Ụmụọkpu:** The association of daughters married outside the village; wields immense judicial and peacemaking authority in resolving lineage disputes.\n- **Age Grades (*Otu Ọgbọ*):** Peer groups formed by individuals born within a 3- to 5-year bracket; responsible for village security, public works (cleaning streams and paths), and initiating community development projects.\n- **Ichi Echichi (Title Taking):** High social and spiritual honors like **Ọzọ**, **Nze**, and **Ogbuefi**. Initiates must have upright character, wealth, and moral purity; they wear ankle threads (*Ọdụ/Akpa Ukwu*) and carry eagle feathers (*Ugo*) and *Ọfọ*.\n\n#### C. Okpukpe na Nkwenkwe (Religion & Worldview)\n- **Chukwu / Chineke:** The Supreme Being, Creator of all things, infinite, benevolent, and reached directly or through intermediary deities.\n- **Arụsị / Agbara (Minor Deities):**\n  - *Ala / Ani:* Earth goddess and custodian of morality, law, and agricultural fertility. Offenses against her are called **Nsọ Ala** (abominations).\n  - *Amadịọha / Kamalu:* God of thunder and lightning, associated with divine justice.\n  - *Igwe:* Sky god.\n  - *Ikenga:* Personal god of strength, achievement, and right-hand success.\n- **Ndị Ichie (Ancestors):** Deceased forebears venerated by their descendants; they receive libations (*Ibu Mmanya*) and kola nut pieces (*Iwa Ọjị*).\n- **Oji (The Kola Nut):** Centerpiece of Igbo hospitality and communion: *\"Onye wetara ọjị wetara ndụ\"* (He who brings kola brings life). Only men break kola (*Iwa Ọjị*), and it is preceded by prayers and blessings (*Igo Ọjị*).\n- **Iri Ji Ọhụrụ (New Yam Festival):** Annual thanksgiving festival celebrating the harvest of yam (the king of crops) before any newly harvested yams can be consumed.\n\n---"
+      },
+      {
+        "id": "igb-04-onugugu-na-mkpuruogugu-numeration-counting",
+        "slug": "igbo-numeration-and-counting",
+        "title": "Ọnụọgụgụ na Mkpụrụọgụgụ (Igbo Numeration & Counting)",
+        "order": 4,
+        "readingTimeMinutes": 5,
+        "subtopics": [
+          "Sistem Ọdịnala na nke Ugbu A",
+          "Mkpụrụọgụgụ Ndị Isi (1 ruo 10)",
+          "Ọnụọgụgụ Ndị Ọzọ (Iri, Narị, Puku, Nde, Ijeri)",
+          "Ọnụọgụgụ Nhazi na Mkpirisi"
+        ],
+        "content": "- **Sistem Ọgụgụ Ọdịnala na nke Ugbu A:**\n  - *Sistem Ọdịnala (Vigesimal — Base 20):* Na-agụ site n'ọgụ (iri abụọ). Ọmụmaatụ: $40 =$ ọgụ abụọ, $60 =$ ọgụ atọ.\n  - *Sistem nke Ugbu A (Decimal — Base 10):* Ọgụgụ ụkpụrụ SPILC maka mgbakọ na mwepụ.\n- **Mkpụrụọgụgụ Ndị Isi (1 ruo 10):**\n  - $1 =$ Otu, $2 =$ Abụọ, $3 =$ Atọ, $4 =$ Anọ, $5 =$ Ise, $6 =$ Isii, $7 =$ Asaa, $8 =$ Asatọ, $9 =$ Itoolu (Iteghete), $10 =$ Iri.\n- **Ọnụọgụgụ Ndị Ọzọ:**\n  - $11 =$ Iri na otu, $12 =$ Iri na abụọ, $15 =$ Iri na ise, $19 =$ Iri na itoolu.\n  - $20 =$ Iri abụọ, $30 =$ Iri atọ, $40 =$ Iri anọ, $50 =$ Iri ise, $90 =$ Iri itoolu.\n  - $100 =$ Narị (otu narị), $200 =$ Narị abụọ, $500 =$ Narị ise.\n  - $1,000 =$ Puku (otu puku), $2,000 =$ Puku abụọ, $10,000 =$ Puku iri.\n  - $1,000,000 =$ Nde (otu nde), $1,000,000,000 =$ Ijeri (otu ijeri).\n- **Ọnụọgụgụ Nhazi (Ordinal Numbers):**\n  - Ejiri mkpụrụokwu **\"nke\"** wee na-amalite:\n    - *Nke mbụ / nke izizi (1st)*, *Nke abụọ (2nd)*, *Nke atọ (3rd)*, *Nke iri (10th)*.\n- **Nkebi / Mkpirisi (Fractions):**\n  - $\\frac{1}{2} =$ Ọkara, $\\frac{1}{4} =$ Otu ụzọ n'ụzọ anọ, $\\frac{3}{4} =$ Ụzọ atọ n'ụzọ anọ.\n- **Mgbakọ na Mwepụ (Arithmetic):**\n  - *Mgbakọ (+):* Tụkwasị / Gbakọọ ($5 + 3 = 8 \\implies \\text{Ise gbakwunyere atọ na-enye asatọ}$).\n  - *Mwepụ (-):* Wepụ ($10 - 4 = 6 \\implies \\text{Wepụ anọ n'ime iri, ọ fọdụ isii}$).\n  - *Mmụba ($\\times$):* Mụbaa ($4 \\times 3 = 12 \\implies \\text{Anọ n'ụzọ atọ na-enye iri na abụọ}$).\n  - *Nkewa ($\\div$):* Kere / Kewa ($20 \\div 5 = 4 \\implies \\text{Kewa iri abụọ ụzọ ise, ọ bụrụ anọ}$)."
       }
     ]
   },

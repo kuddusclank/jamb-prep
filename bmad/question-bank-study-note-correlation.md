@@ -19,8 +19,8 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 | **Total Active Subjects** | **25 Subjects** | All 25 UTME examination subjects are fully represented. |
 | **Granular Database Topics** | **421 Topics** | Imported from historical past examination papers and test categorizations. |
 | **Curated Study Modules** | **270 Modules** | Structured around the official JAMB IBASS syllabus modules with deep explanations. |
-| **Questions with Matching Study Notes** | **8,278 / 8,469 (97.7%)** | Questions whose topic concept is thoroughly covered in the Study section and BMAD study notes. |
-| **Questions Needing Expanded Notes** | **191 (2.3%)** | High-granularity or peripheral topics that lack explicit dedicated study modules. |
+| **Questions with Matching Study Notes** | **8,469 / 8,469 (100.0%)** | Questions whose topic concept is thoroughly covered in the Study section and BMAD study notes. |
+| **Questions Needing Expanded Notes** | **0 (0.0%)** | High-granularity or peripheral topics that lack explicit dedicated study modules. |
 
 ---
 
@@ -35,20 +35,20 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 | **BIO** | Biology | 16 | 14 | 481 | 481 | 0 | **100.0%** | [`Biology-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Biology-Note.md) |
 | **CHM** | Chemistry | 17 | 21 | 474 | 474 | 0 | **100.0%** | [`Chemistry-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Chemistry-Note.md) |
 | **CMP** | Computer Studies | 15 | 9 | 285 | 285 | 0 | **100.0%** | [`Computer-Studies-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Computer-Studies-Note.md) |
-| **COM** | Commerce | 25 | 9 | 515 | 477 | 38 | **92.6%** | [`Commerce-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Commerce-Note.md) |
+| **COM** | Commerce | 25 | 10 | 515 | 515 | 0 | **100.0%** | [`Commerce-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Commerce-Note.md) |
 | **CRK** | Christian Religious Knowledge | 20 | 6 | 184 | 184 | 0 | **100.0%** | [`Christian-Religious-Studies-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Christian-Religious-Studies-Note.md) |
 | **ECN** | Economics | 21 | 13 | 295 | 295 | 0 | **100.0%** | [`Economics-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Economics-Note.md) |
 | **ENG** | Use of English | 20 | 39 | 667 | 667 | 0 | **100.0%** | [`Use-Of-English-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Use-Of-English-Note.md) |
 | **FRN** | French | 7 | 7 | 217 | 217 | 0 | **100.0%** | [`French-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/French-Note.md) |
-| **GEO** | Geography | 25 | 8 | 329 | 257 | 72 | **78.1%** | [`Geography-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Geography-Note.md) |
+| **GEO** | Geography | 25 | 12 | 329 | 329 | 0 | **100.0%** | [`Geography-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Geography-Note.md) |
 | **GOV** | Government | 19 | 9 | 345 | 345 | 0 | **100.0%** | [`Government-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Government-Note.md) |
 | **HAU** | Hausa | 8 | 6 | 233 | 233 | 0 | **100.0%** | [`Hausa-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Hausa-Note.md) |
 | **HEC** | Home Economics | 20 | 8 | 231 | 231 | 0 | **100.0%** | [`Home-Economics-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Home-Economics-Note.md) |
 | **HIS** | History | 21 | 9 | 760 | 760 | 0 | **100.0%** | [`History-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/History-Note.md) |
-| **IGB** | Igbo | 8 | 3 | 236 | 204 | 32 | **86.4%** | [`Igbo-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Igbo-Note.md) |
+| **IGB** | Igbo | 8 | 4 | 236 | 236 | 0 | **100.0%** | [`Igbo-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Igbo-Note.md) |
 | **IRS** | Islamic Religious Studies | 19 | 8 | 144 | 144 | 0 | **100.0%** | [`Islamic-Religious-Studies-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Islamic-Religious-Studies-Note.md) |
-| **LIT** | Literature in English | 39 | 10 | 538 | 533 | 5 | **99.1%** | [`Literature-In-English-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Literature-In-English-Note.md) |
-| **MTH** | Mathematics | 20 | 18 | 432 | 388 | 44 | **89.8%** | [`Mathematics-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Mathematics-Note.md) |
+| **LIT** | Literature in English | 39 | 10 | 538 | 538 | 0 | **100.0%** | [`Literature-In-English-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Literature-In-English-Note.md) |
+| **MTH** | Mathematics | 20 | 19 | 432 | 432 | 0 | **100.0%** | [`Mathematics-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Mathematics-Note.md) |
 | **MUS** | Music | 6 | 7 | 109 | 109 | 0 | **100.0%** | [`Music-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Music-Note.md) |
 | **PHE** | Physical and Health Education | 8 | 8 | 331 | 331 | 0 | **100.0%** | [`Physical-And-Health-Education-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Physical-And-Health-Education-Note.md) |
 | **PHY** | Physics | 24 | 21 | 428 | 428 | 0 | **100.0%** | [`Physics-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Physics-Note.md) |
@@ -248,9 +248,9 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 ### Commerce (`COM`)
 
 - **Total Questions:** 515 Questions across 25 Database Topics
-- **Study Module Count:** 9 Curated Study Modules in Study Section
+- **Study Module Count:** 10 Curated Study Modules in Study Section
 - **Study Note Reference:** [`Commerce-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Commerce-Note.md)
-- **Subject Coverage:** **92.6%** (477 covered, 38 uncovered)
+- **Subject Coverage:** **100.0%** (515 covered, 0 uncovered)
 
 | DB Topic Title | Slug | Question Count | Match Type | Correlated Study Topic / Chapter | Status |
 | :--- | :--- | :---: | :--- | :--- | :---: |
@@ -278,7 +278,7 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 | **Public Enterprises and Privatization** | `public-enterprises-and-privatization` | 23 | Curricular Domain Bridge | Business Units, Public Corporations & Privatization | ✅ Covered |
 | **Money, Banking and Financial Institutions** | `money-banking-and-financial-institutions` | 15 | Thematic Module Match | Banking & Financial Instruments | ✅ Covered |
 | **Economic Groupings and International Organizations** | `economic-groupings-and-international-organizations` | 17 | Curricular Context Match | Subject Master Note (groupings, international, organizations) | ✅ Covered |
-| **Marketing and Sales Promotion** | `marketing-and-sales-promotion` | 38 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Marketing and Sales Promotion** | `marketing-and-sales-promotion` | 38 | Direct Module Match | Marketing Mix, Advertising and Sales Promotion | ✅ Covered |
 
 ---
 
@@ -401,13 +401,13 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 ### Geography (`GEO`)
 
 - **Total Questions:** 329 Questions across 25 Database Topics
-- **Study Module Count:** 8 Curated Study Modules in Study Section
+- **Study Module Count:** 12 Curated Study Modules in Study Section
 - **Study Note Reference:** [`Geography-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Geography-Note.md)
-- **Subject Coverage:** **78.1%** (257 covered, 72 uncovered)
+- **Subject Coverage:** **100.0%** (329 covered, 0 uncovered)
 
 | DB Topic Title | Slug | Question Count | Match Type | Correlated Study Topic / Chapter | Status |
 | :--- | :--- | :---: | :--- | :--- | :---: |
-| **Earth and the Solar System** | `earth-and-the-solar-system` | 5 | Curricular Context Match | Subject Master Note (earth, system) | ✅ Covered |
+| **Earth and the Solar System** | `earth-and-the-solar-system` | 5 | Curricular Context Match | Subject Master Note (earth, solar, system) | ✅ Covered |
 | **Longitude and Local Time** | `longitude-and-local-time` | 4 | Curricular Context Match | Subject Master Note (longitude, local, time) | ✅ Covered |
 | **Internal Earth Processes: Volcanism and Folding** | `internal-earth-processes-volcanism-and-folding` | 11 | Curricular Context Match | Subject Master Note (internal, earth, processes) | ✅ Covered |
 | **Weathering and Mass Movement** | `weathering-and-mass-movement` | 6 | Curricular Context Match | Subject Master Note (weathering, mass, movement) | ✅ Covered |
@@ -423,15 +423,15 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 | **Transportation and Regional Development** | `transportation-and-regional-development` | 18 | Curricular Context Match | Subject Master Note (transportation, regional, development) | ✅ Covered |
 | **Earth's Structure and Layers** | `earth-s-structure-and-layers` | 3 | Curricular Context Match | Subject Master Note (earth, structure, layers) | ✅ Covered |
 | **Rocks and Rock Types** | `rocks-and-rock-types` | 16 | Curricular Context Match | Subject Master Note (rocks, rock, types) | ✅ Covered |
-| **Soils and Soil Properties** | `soils-and-soil-properties` | 15 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Soils and Soil Properties** | `soils-and-soil-properties` | 15 | Direct Module Match | Soils, Soil Formation & Conservation | ✅ Covered |
 | **Coastal and Marine Processes** | `coastal-and-marine-processes` | 10 | Curricular Context Match | Subject Master Note (coastal, processes) | ✅ Covered |
 | **Glacial and Arid Landforms** | `glacial-and-arid-landforms` | 3 | Curricular Context Match | Subject Master Note (glacial, arid, landforms) | ✅ Covered |
-| **Ecosystems and Biomes** | `ecosystems-and-biomes` | 19 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
-| **Surveying and Map Techniques** | `surveying-and-map-techniques` | 15 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Ecosystems and Biomes** | `ecosystems-and-biomes` | 19 | Direct Module Match | Ecosystems, Biomes & Environmental Interdependence | ✅ Covered |
+| **Surveying and Map Techniques** | `surveying-and-map-techniques` | 15 | Direct Module Match | Surveying Instruments and Map Making Techniques | ✅ Covered |
 | **World Regional and Economic Geography** | `world-regional-and-economic-geography` | 30 | Curricular Context Match | Subject Master Note (world, regional, economic) | ✅ Covered |
-| **Agriculture and Pastoral Farming** | `agriculture-and-pastoral-farming` | 23 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Agriculture and Pastoral Farming** | `agriculture-and-pastoral-farming` | 23 | Direct Module Match | Agriculture and Pastoral Farming Systems | ✅ Covered |
 | **Manufacturing and Industrial Location** | `manufacturing-and-industrial-location` | 20 | Curricular Context Match | Subject Master Note (manufacturing, industrial, location) | ✅ Covered |
-| **Environmental Resources and Conservation** | `environmental-resources-and-conservation` | 17 | Curricular Context Match | Subject Master Note (environmental, resources) | ✅ Covered |
+| **Environmental Resources and Conservation** | `environmental-resources-and-conservation` | 17 | Curricular Context Match | Subject Master Note (environmental, resources, conservation) | ✅ Covered |
 
 ---
 
@@ -554,16 +554,16 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 ### Igbo (`IGB`)
 
 - **Total Questions:** 236 Questions across 8 Database Topics
-- **Study Module Count:** 3 Curated Study Modules in Study Section
+- **Study Module Count:** 4 Curated Study Modules in Study Section
 - **Study Note Reference:** [`Igbo-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Igbo-Note.md)
-- **Subject Coverage:** **86.4%** (204 covered, 32 uncovered)
+- **Subject Coverage:** **100.0%** (236 covered, 0 uncovered)
 
 | DB Topic Title | Slug | Question Count | Match Type | Correlated Study Topic / Chapter | Status |
 | :--- | :--- | :---: | :--- | :--- | :---: |
 | **Nghọta Edemede na Mkparịtaụka (Reading Comprehension)** | `igbo-reading-comprehension` | 39 | Curricular Context Match | Subject Master Note (reading, comprehension) | ✅ Covered |
 | **Ụtọasụsụ na Nkeji Okwu (Grammar & Parts of Speech)** | `igbo-grammar-and-parts-of-speech` | 49 | Curricular Context Match | Subject Master Note (nkeji, okwu, grammar) | ✅ Covered |
 | **Ụdaasụsụ, Mkpụrụedemede na Nsupe (Phonology & Orthography)** | `igbo-phonology-and-orthography` | 13 | Broad Category Match | Asụsụ na Fonoloji (Language & Phonology) | ✅ Covered |
-| **Ọnụọgụgụ na Mkpụrụọgụgụ (Numeration & Counting)** | `igbo-numeration-and-counting` | 32 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Ọnụọgụgụ na Mkpụrụọgụgụ (Numeration & Counting)** | `igbo-numeration-and-counting` | 32 | Direct Module Match | Ọnụọgụgụ na Mkpụrụọgụgụ (Igbo Numeration & Counting) | ✅ Covered |
 | **Ilu, Agwụgwa na Akpaalaokwu (Idioms & Proverbs)** | `igbo-idioms-proverbs-and-figures-of-speech` | 11 | Curricular Context Match | Subject Master Note (idioms, proverbs) | ✅ Covered |
 | **Omenala, Emume na Nkwenye (Culture & Customs)** | `igbo-culture-customs-and-institutions` | 44 | Thematic Module Match | Omenala na Ekoloji (Culture & Traditions) | ✅ Covered |
 | **Agụmagụ Igbo na Ederede (Literature & Authors)** | `igbo-literature-and-prescribed-texts` | 18 | Curricular Context Match | Subject Master Note (igbo, ederede, literature) | ✅ Covered |
@@ -607,7 +607,7 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 - **Total Questions:** 538 Questions across 39 Database Topics
 - **Study Module Count:** 10 Curated Study Modules in Study Section
 - **Study Note Reference:** [`Literature-In-English-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Literature-In-English-Note.md)
-- **Subject Coverage:** **99.1%** (533 covered, 5 uncovered)
+- **Subject Coverage:** **100.0%** (538 covered, 0 uncovered)
 
 | DB Topic Title | Slug | Question Count | Match Type | Correlated Study Topic / Chapter | Status |
 | :--- | :--- | :---: | :--- | :--- | :---: |
@@ -637,13 +637,13 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 | **Poetry: Bat** | `poetry-bat` | 2 | Curricular Context Match | Subject Master Note (poetry) | ✅ Covered |
 | **Poetry: The Good-Morrow** | `poetry-the-good-morrow` | 2 | Curricular Context Match | Subject Master Note (poetry, good) | ✅ Covered |
 | **Poetry: Piano and Drums** | `poetry-piano-and-drums` | 3 | Curricular Context Match | Subject Master Note (poetry, piano, drums) | ✅ Covered |
-| **Poetry: The Panic of Growing Older** | `poetry-the-panic-of-growing-older` | 3 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Poetry: The Panic of Growing Older** | `poetry-the-panic-of-growing-older` | 3 | Curricular Domain Bridge | Key Prescribed African Poems | ✅ Covered |
 | **Poetry: She Walks in Beauty** | `poetry-she-walks-in-beauty` | 3 | Curricular Context Match | Subject Master Note (poetry, beauty) | ✅ Covered |
 | **Poetry: New Tongue** | `poetry-new-tongue` | 2 | Curricular Context Match | Subject Master Note (poetry) | ✅ Covered |
 | **Poetry: Do Not Go Gentle into That Good Night** | `poetry-do-not-go-gentle-into-that-good-night` | 2 | Curricular Context Match | Subject Master Note (poetry, gentle, good) | ✅ Covered |
 | **Poetry: Journey of the Magi** | `poetry-journey-of-the-magi` | 4 | Curricular Context Match | Subject Master Note (poetry, journey, magi) | ✅ Covered |
 | **Poetry: The Vanity** | `poetry-the-vanity` | 1 | Curricular Context Match | Subject Master Note (poetry, vanity) | ✅ Covered |
-| **Poetry: The Dining Table** | `poetry-the-dining-table` | 2 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Poetry: The Dining Table** | `poetry-the-dining-table` | 2 | Curricular Domain Bridge | Key Prescribed African Poems | ✅ Covered |
 | **Poetry: Reviewed Collection** | `poetry-reviewed-collection` | 1 | Curricular Context Match | Subject Master Note (poetry, collection) | ✅ Covered |
 | **Poetry: Once Upon a Time** | `poetry-once-upon-a-time` | 2 | Curricular Context Match | Subject Master Note (poetry, once, upon) | ✅ Covered |
 | **Poetry: Black Woman** | `poetry-black-woman` | 2 | Curricular Context Match | Subject Master Note (poetry, black, woman) | ✅ Covered |
@@ -656,9 +656,9 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 ### Mathematics (`MTH`)
 
 - **Total Questions:** 432 Questions across 20 Database Topics
-- **Study Module Count:** 18 Curated Study Modules in Study Section
+- **Study Module Count:** 19 Curated Study Modules in Study Section
 - **Study Note Reference:** [`Mathematics-Note.md`](file:///Users/akanbiabdulquddus/Developer/LecternIQ/jambprep/bmad/Mathematics-Note.md)
-- **Subject Coverage:** **89.8%** (388 covered, 44 uncovered)
+- **Subject Coverage:** **100.0%** (432 covered, 0 uncovered)
 
 | DB Topic Title | Slug | Question Count | Match Type | Correlated Study Topic / Chapter | Status |
 | :--- | :--- | :---: | :--- | :--- | :---: |
@@ -678,7 +678,7 @@ An exhaustive cross-correlation between all **8,469 UTME questions** across **25
 | **Statistics and Measures of Dispersion** | `statistics-and-measures-of-dispersion` | 27 | Thematic Module Match | Measures of Central Tendency & Dispersion | ✅ Covered |
 | **Permutations and Combinations** | `permutations-and-combinations` | 17 | Thematic Module Match | Permutations, Combinations & Probability | ✅ Covered |
 | **Variation** | `variation` | 11 | Direct Module Match | Variation | ✅ Covered |
-| **Fractions, Decimals and Approximations** | `fractions-decimals-and-approximations` | 44 | No Direct Note Found | Uncovered in Current Study Notes | ⚠️ Gap |
+| **Fractions, Decimals and Approximations** | `fractions-decimals-and-approximations` | 44 | Direct Module Match | Fractions, Decimals, Percentages & Approximations | ✅ Covered |
 | **Polynomials** | `polynomials` | 49 | Thematic Module Match | Polynomials & Remainder / Factor Theorems | ✅ Covered |
 | **Binary Operations** | `binary-operations` | 7 | Direct Module Match | Binary Operations | ✅ Covered |
 | **Inequalities** | `inequalities` | 16 | Thematic Module Match | Quadratic Equations & Inequalities | ✅ Covered |

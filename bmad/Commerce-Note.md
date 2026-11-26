@@ -143,6 +143,45 @@ In the UTME, Commerce is tested via **40 multiple-choice questions** grouped int
 
 ---
 
+## 6B. Marketing Mix, Advertising and Sales Promotion
+- **Marketing vs. Selling:**
+  - *Selling:* Product-oriented; focuses on convincing customers to buy existing products already manufactured.
+  - *Marketing:* Customer-oriented; comprehensive process of identifying, anticipating, and satisfying consumer requirements profitably through research, product development, pricing, distribution, and promotion.
+- **The 4 Ps of Marketing Mix:**
+  1. **Product:** Design, branding, packaging, trademarks, quality, warranties, and after-sales service.
+     - *Product Life Cycle (PLC):* **Introduction** (high launch costs, low sales), **Growth** (rapid market acceptance and profit surge), **Maturity** (peak sales, fierce competition, saturation), and **Decline** (falling sales, product obsolescence or replacement).
+  2. **Price:** Monetary valuation placed on a good or service.
+     - *Pricing Strategies:*
+       - **Market Skimming:** Setting an initially very high price for a novel, premium product to capture high-margin early adopters before lowering it later.
+       - **Penetration Pricing:** Setting an artificially low introductory price to quickly capture substantial market share and discourage competitors.
+       - **Cost-Plus / Mark-up Pricing:** Adding a predetermined profit percentage on top of unit production cost.
+       - **Psychological Pricing:** Setting prices just below whole figures (e.g., ₦4,999 instead of ₦5,000) to influence consumer perception.
+       - **Competitive / Going-Rate Pricing:** Setting prices in line with prevailing market competitors.
+  3. **Place (Distribution):** Channels used to move goods from manufacturer to final consumer.
+     - Direct channel: Manufacturer $\to$ Consumer.
+     - Indirect channels: Manufacturer $\to$ Wholesaler $\to$ Retailer $\to$ Consumer.
+  4. **Promotion:** Methods of communicating and stimulating demand. Includes Advertising, Sales Promotion, Personal Selling, and Public Relations.
+- **Advertising:**
+  - Non-personal, paid presentation and promotion of ideas, goods, or services by an identified sponsor.
+  - *Types of Advertising:*
+    - **Informative Advertising:** Announces and explains new products, technical uses, or price changes to educate the market.
+    - **Persuasive / Competitive Advertising:** Persuades consumers that a specific brand is superior to rival brands (e.g., brand battles between soft drinks or detergents).
+    - **Reminder Advertising:** Keeps brand names fresh in the consumer's memory during the maturity stage of the PLC.
+    - **Institutional / Corporate Advertising:** Promotes the company's overall public image, integrity, and social responsibility rather than specific merchandise.
+  - *Advertising Media:* Print (Newspapers, Trade Journals), Broadcast (Radio, Television — high visual and auditory impact), Outdoor (Billboards, Hoardings, Transit posters), Digital / Social Media.
+- **Sales Promotion:**
+  - Short-term incentives, activities, and non-routine schemes designed to encourage swift, immediate purchase or trial.
+  - *Tactics:* Free product samples, coupons, "Buy One, Get One Free" (BOGOF), trade discounts, loyalty cards, contests/raffles, trade fairs, exhibitions, and point-of-sale display stands.
+  - *Distinction:* Advertising creates **long-term brand awareness**, whereas sales promotion triggers an **immediate short-term surge in sales volume**.
+- **Personal Selling & Public Relations (PR):**
+  - *Personal Selling:* Oral, face-to-face communication between sales representatives and prospective buyers. Provides immediate feedback and demonstration, but has a high cost per contact.
+  - *Public Relations (PR):* Deliberate, planned effort to establish and sustain mutual goodwill, trust, and understanding between an organization and its stakeholders/publics (press releases, event sponsorships, community CSR projects).
+- **Market Segmentation & Market Research:**
+  - *Market Segmentation:* Subdividing a heterogeneous total market into distinct, homogeneous groups of consumers sharing similar needs, purchasing behaviors, or demographics (Age, Gender, Income, Geography, Lifestyle).
+  - *Market Research:* Systematic gathering, recording, and analyzing of qualitative and quantitative data regarding target customer needs, competitor activities, and market trends.
+
+---
+
 # SECTION 3: BUSINESS ORGANIZATIONS & BUSINESS FINANCE
 
 ## 7. Forms of Business Ownership

@@ -72,6 +72,34 @@ Igbo is a tonal language where pitch variation changes word meaning (*Nkọwa Ok
 - Basic word order: **SVO (Isiokwu + Ngwaa + Mbuaha/Mmechaaha — Subject + Verb + Object)**.
 - Types: *Ahịrịokwu Mfe* (simple), *Ahịrịokwu Mkpị* (compound), and *Ahịrịokwu Ukwu / Nghọta* (complex).
 
+#### F. Ọnụọgụgụ na Mkpụrụọgụgụ (Igbo Numeration & Counting System)
+- **Sistem Ọgụgụ Ọdịnala na nke Ugbu A:**
+  - *Sistem Ọdịnala (Traditional Vigesimal System — Base 20):* Built on units of twenties (**ọgụ**). E.g., $40 =$ ọgụ abụọ, $60 =$ ọgụ atọ.
+  - *Sistem nke Ugbu A (Standard Decimal System — Base 10):* Recommended by the SPILC (Society for Promoting Igbo Language and Culture) for standard modern counting and mathematical operations.
+- **Mkpụrụọgụgụ Ndị Isi (Cardinal Numbers 1 to 10):**
+  - $1 =$ Otu, $2 =$ Abụọ, $3 =$ Atọ, $4 =$ Anọ, $5 =$ Ise, $6 =$ Isii, $7 =$ Asaa, $8 =$ Asatọ, $9 =$ Itoolu (ma ọ bụ Iteghete), $10 =$ Iri.
+- **Ọnụọgụgụ Ndị Ọzọ (Compound Numbers & Higher Units):**
+  - $11 =$ Iri na otu, $12 =$ Iri na abụọ, $15 =$ Iri na ise, $19 =$ Iri na itoolu.
+  - $20 =$ Iri abụọ, $30 =$ Iri atọ, $40 =$ Iri anọ, $50 =$ Iri ise, $90 =$ Iri itoolu.
+  - $100 =$ Narị (otu narị), $200 =$ Narị abụọ, $500 =$ Narị ise.
+  - $1,000 =$ Puku (otu puku), $2,000 =$ Puku abụọ, $10,000 =$ Puku iri.
+  - $1,000,000 =$ Nde (otu nde), $1,000,000,000 =$ Ijeri (otu ijeri).
+- **Ọnụọgụgụ Nhazi (Ordinal Numbers):**
+  - Formed by prefixing **"nke"** before the cardinal root:
+    - *First:* Nke mbụ (ma ọ bụ nke izizi).
+    - *Second:* Nke abụọ.
+    - *Third:* Nke atọ.
+    - *Tenth:* Nke iri.
+- **Nkebi / Mkpirisi (Fractions & Division):**
+  - *Half ($\frac{1}{2}$):* Ọkara.
+  - *Quarter ($\frac{1}{4}$):* Otu ụzọ n'ụzọ anọ.
+  - *Three-quarters ($\frac{3}{4}$):* Ụzọ atọ n'ụzọ anọ.
+- **Mgbakọ, Mwepụ na Mmụba na Mgbasa (Basic Arithmetic Terminology in Igbo):**
+  - *Mgbakọ (Addition):* $+ \implies$ Tụkwasị / Gbakọọ (E.g., $5 + 3 = 8 \implies \text{Ise gbakwunyere atọ na-enye asatọ}$).
+  - *Mwepụ (Subtraction):* $- \implies$ Wepụ / Wepụta (E.g., $10 - 4 = 6 \implies \text{Wepụ anọ n'ime iri, ọ fọdụ isii}$).
+  - *Mmụba (Multiplication):* $\times \implies$ Mụbaa / Mụba (E.g., $4 \times 3 = 12 \implies \text{Anọ n'ụzọ atọ na-enye iri na abụọ}$).
+  - *Nkewa (Division):* $\div \implies$ Kewa / Kere (E.g., $20 \div 5 = 4 \implies \text{Kewa iri abụọ ụzọ ise, ọ bụrụ anọ}$).
+
 ---
 
 ### 2. Agụmagụ (Oral & Written Literature)

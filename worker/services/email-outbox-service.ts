@@ -20,7 +20,7 @@ import {
   type FridayWeekendStudyEmailData,
   type MondayMotivationEmailData,
 } from './lifecycle-email-templates';
-import { getCampaignVariation } from './campaign-variations.ts';
+import { getCampaignVariation } from './campaign-variations';
 
 export type SqlClient = SqlTagExecutor;
 

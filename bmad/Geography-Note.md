@@ -71,6 +71,30 @@ In the UTME, Geography is tested via **40 multiple-choice questions** grouped in
 
 ---
 
+## 2B. Surveying Instruments and Map Making Techniques
+- **Fundamentals of Land Surveying:**
+  - The science and art of determining the relative positions of points on, above, or beneath the Earth's surface by direct or indirect measurements of distance, direction, and elevation.
+  - *Types of Surveying:*
+    - **Chain Surveying:** Simplest method; based on triangulation (measuring straight linear boundaries with chains or steel tapes without angular measurements).
+    - **Prismatic Compass Surveying:** Measures magnetic bearings and angles of traverse lines.
+    - **Plane Table Surveying:** Field plotting method where surveying and cartographic drafting are done simultaneously in the field.
+    - **Leveling:** Determining the vertical heights and elevation differences of various ground points using a leveling instrument (Dumpy level) and graduated leveling staff.
+- **Key Surveying Instruments & Their Functions:**
+  - **Gunter's Chain / Steel Band Tape:** Measures linear ground distances (1 Gunter's chain $= 66\text{ ft} = 100\text{ links}$).
+  - **Prismatic Compass:** Measures magnetic azimuths / bearings with a prism and sighting hair.
+  - **Ranging Poles / Rods:** Wooden or metal poles painted in alternating red and white bands (usually $2\text{ m}$ long) used to mark station points and sight straight lines over distances.
+  - **Arrows / Pins:** Steel skewers used to pin chain ends and record the number of completed chain lengths.
+  - **Optical Square / Cross Staff:** Sets out perpendicular ($90^\circ$) offset lines from a survey baseline.
+  - **Abney Level / Clinometer:** Measures slope angles, gradient, and vertical elevation/height of hills or trees.
+  - **Theodolite:** High-precision optical instrument for measuring both horizontal and vertical angles.
+  - **Dumpy Level & Leveling Staff:** Measures precise differential ground levels and relative benchmarks.
+  - **Plumb Bob:** Suspends a pointed weight on a string to locate an exact vertical center point directly over a ground survey station.
+- **Photogrammetry & Modern Remote Sensing:**
+  - *Aerial Photography:* Capturing vertical or oblique photographs from aircraft with stereoscopic overlap for relief modeling.
+  - *Satellite Remote Sensing & GIS (Geographic Information Systems):* Digital capture, storage, analysis, and thematic mapping of geospatial data using Earth observation satellites.
+
+---
+
 # SECTION 2: PHYSICAL GEOGRAPHY AND GEOMORPHOLOGY
 
 ## 3. Earth Movements, Longitudes and Time
@@ -145,6 +169,59 @@ In the UTME, Geography is tested via **40 multiple-choice questions** grouped in
 
 ---
 
+## 6B. Soils, Soil Formation, Profiles and Conservation
+- **Soil Composition:** Mineral matter ($45\%$), Organic matter / Humus ($5\%$), Soil water ($25\%$), and Soil air ($25\%$).
+- **Factors of Soil Formation (Dokuchaev / Jenny Equation: $S = f(P, C, O, R, T)$):**
+  - **Parent Material (P):** Determines mineral composition, color, and initial texture (sandstone produces sandy soil; shale/basalt produces clay).
+  - **Climate (C):** Most active factor; temperature and precipitation govern weathering rates, leaching, and biological activity.
+  - **Organisms / Biota (O):** Vegetation, burrowing animals, and microorganisms decompose into humus, aerating and enriching soil.
+  - **Relief / Topography (R):** Steep slopes experience heavy runoff and thin immature soils; flat valley floors accumulate deep, fertile, moisture-retentive soils (catena relationship).
+  - **Time (T):** Soil development is a gradual pedogenic process taking centuries to form distinct horizons.
+- **Soil Profile & Horizons:**
+  - **Horizon O (Organic Layer):** Fresh and decaying plant debris and leaf litter.
+  - **Horizon A (Topsoil / Zone of Eluviation):** Dark, rich in humus; subject to downward leaching of soluble minerals.
+  - **Horizon B (Subsoil / Zone of Illuviation):** Accumulation layer where leached clay, iron oxides, and minerals settle.
+  - **Horizon C (Weathered Parent Material):** Partially disintegrated bedrock fragments.
+  - **Horizon R / D (Bedrock):** Solid unweathered underlying parent rock.
+- **Soil Texture & Classification:**
+  - *Sandy Soil:* Large particles ($>0.02\text{ mm}$), large pore spaces, well-aerated, high permeability, rapid drainage, low nutrient retention.
+  - *Clay Soil:* Microscopic particles ($<0.002\text{ mm}$), tiny pore spaces, heavy, poorly aerated, high water-holding capacity, prone to waterlogging.
+  - *Loamy Soil:* Optimal mixture of sand, silt, clay, and organic matter; ideal agricultural soil with balanced aeration and drainage.
+  - *Laterite / Ferralitic Soil:* Typical of tropical rainforests and savannas; intensely leached of silica by heavy rainfall, leaving iron and aluminum sesquioxides that form reddish, hard, brick-like crusts upon exposure.
+- **Soil Erosion & Conservation Techniques:**
+  - *Causes of Degradation:* Deforestation, overgrazing, bush burning, improper tillage, monoculture, and sheet/gully erosion.
+  - *Conservation Practices:*
+    - **Contour Plowing:** Plowing across hillslope contours to impede runoff velocity.
+    - **Terracing:** Carving flat steplike benches on steep mountain slopes.
+    - **Strip Cropping & Crop Rotation:** Alternating soil-depleting crops with leguminous cover crops (e.g., cowpea, groundnut) to fix atmospheric nitrogen.
+    - **Shelterbelts / Windbreaks:** Planting dense tree barriers perpendicular to prevailing winds to mitigate wind erosion (widely deployed in arid northern Nigeria).
+    - **Mulching & Afforestation:** Covering topsoil with crop residues and planting new trees.
+
+---
+
+## 6C. Ecosystems, Biomes, Food Chains and Environmental Interdependence
+- **Ecological Components:**
+  - *Abiotic Factors:* Non-living environmental components (Sunlight, temperature, water, atmospheric gases, soil pH, wind).
+  - *Biotic Factors:* Living organisms interacting within a community.
+    - **Producers (Autotrophs):** Green plants and phytoplankton converting radiant solar energy into chemical energy via photosynthesis.
+    - **Consumers (Heterotrophs):** Primary consumers (herbivores eating plants), Secondary consumers (carnivores eating herbivores), Tertiary consumers (apex predators).
+    - **Decomposers (Saprotrophs):** Fungi and bacteria breaking down dead organic matter into mineral nutrients returned to the soil.
+- **Trophic Dynamics & Energy Flow:**
+  - *Food Chain:* Linear sequence of energy transfer from producer to apex predator (e.g., Grass $\to$ Grasshopper $\to$ Frog $\to$ Snake $\to$ Hawk).
+  - *Food Web:* Interconnected complex of interlocking food chains within an ecosystem.
+  - *Pyramids of Biomass & Energy:* Energy decreases progressively at each successive trophic stage (approx. **$10\%$ rule** of ecological efficiency; $90\%$ of energy is lost as metabolic heat).
+- **Major Terrestrial Biomes of the World:**
+  - *Tropical Rainforest Biome (Amazon, Congo Basin):* Evergreen, multi-layered emergent canopies, highest biodiversity, no dry season.
+  - *Savanna Biome (African grasslands):* Continuous grass cover interrupted by scattered drought-resistant deciduous trees (acacia, baobab); pronounced wet and dry seasons; supports world's largest herbivore migrations.
+  - *Hot Desert Biome (Sahara, Kalahari):* Extreme diurnal temperature range ($>40^\circ\text{C}$ day, near freezing night); $<250\text{ mm}$ annual rainfall; xerophytic vegetation (cacti with succulent stems and spines replacing leaves).
+  - *Temperate Grassland Biome (Steppes of Eurasia, Prairies of North America, Pampas of South America, Veld of South Africa).*
+  - *Tundra & Taiga Biome:* Sub-arctic coniferous boreal forests (Taiga) and treeless permafrost plains with lichens and mosses (Tundra).
+- **Environmental Problems & Sustainability:**
+  - *Desertification:* Encroachment of desert conditions into semi-arid fringes due to prolonged drought and anthropogenic pressure (e.g., the southern advance of the Sahara in the Sahel).
+  - *Greenhouse Effect & Global Warming:* Trapping of infrared radiation by elevated concentrations of atmospheric gases ($\text{CO}_2, \text{CH}_4, \text{CFCs}$), accelerating global sea-level rise and climatic extremes.
+
+---
+
 # SECTION 3: REGIONAL GEOGRAPHY OF NIGERIA
 
 ## 7. Physical Geography of Nigeria
@@ -181,6 +258,30 @@ In the UTME, Geography is tested via **40 multiple-choice questions** grouped in
   - **Iron Ore:** **Itakpe** and Agbaja in Kogi State (supplies Ajaokuta and Aladja steel complexes).
   - **Limestone:** Used for cement manufacturing in **Ewekoro/Sagamu** (Ogun), **Gboko** (Benue), **Nkalagu** (Ebonyi), **Ashaka** (Gombe), **Sokoto**.
   - **Lead and Zinc:** Found together at **Abakaliki** (Ebonyi) and Zurak (Plateau).
+
+---
+
+## 8B. Agriculture and Pastoral Farming Systems in Nigeria and West Africa
+- **Agricultural Systems in West Africa:**
+  - *Subsistence Farming:* Smallholdings ($<2\text{ hectares}$), rudimentary tools (hoes, cutlasses), family labor, production primarily consumed by household with little or no commercial surplus.
+  - *Shifting Cultivation / Bush Fallowing:* Clearing forest plots, farming for $2\text{--}4\text{ years}$ until soil fertility depletes, then abandoning the plot to natural fallow to regenerate while clearing a new site (rotational bush fallow).
+  - *Plantation Agriculture:* Large-scale monoculture of perennial cash crops (Rubber in Edo/Delta, Oil Palm in Imo/Cross River/Edo, Cocoa in Ondo/Osun/Oyo); foreign or corporate ownership, highly capital-intensive, processed for export.
+  - *Terrace Farming:* Practiced on steep hillslopes (e.g., Kofyar on the Jos Plateau, Mambilla) to prevent soil erosion and conserve moisture.
+  - *Irrigation Agriculture:* In arid northern zones (e.g., Bakolori, Kano River, Chad Basin projects) producing wheat, rice, and vegetables during the dry season.
+- **Crop Ecological Zones of Nigeria:**
+  - *Southern Forest / Root-Crop & Tree-Crop Belt:*
+    - **Cash Crops:** Cocoa (Ondo, Osun, Ogun, Oyo), Oil Palm (Imo, Abia, Edo, Delta), Rubber (Edo, Delta), Timber/Hardwood (Cross River, Edo, Ondo).
+    - **Food Crops:** Cassava, Yams, Cocoyams, Plantains, Maize.
+  - *Middle Belt (Food Basket of Nigeria — Benue, Niger, Kogi, Plateau):*
+    - Massive producer of Yams (Gboko/Zaki-Biam), Benniseed (Sesame), Soya beans, Cassava, and Guinea corn.
+  - *Northern Savanna / Grain & Cash Crop Belt:*
+    - **Cash Crops:** Groundnuts / Peanuts (Kano, Sokoto, Katsina — famous groundnut pyramids), Cotton (Zaria, Katsina, Zamfara).
+    - **Food Crops:** Sorghum / Guinea Corn, Millet, Cowpeas / Beans, Onions, Tomatoes, Rice (Kebbi, Niger).
+- **Livestock Production & Pastoral Farming:**
+  - **Nomadic Pastoralism:** Practiced by the Fulani pastoralists across the Sudan and Sahel savannas; seasonal migration in search of fresh pasture and water.
+  - **Transhumance:** Regular seasonal movement of herds between high mountain pastures in the wet season (e.g., Mambilla / Jos Plateaus) and low river valleys in the dry season.
+  - **The Tsetse Fly Belt Limit:** Cattle rearing is predominantly concentrated north of latitude $9^\circ\text{N}$ because the southern rainforest and humid savannas harbor the **Tsetse fly (*Glossina*)**, which transmits bovine trypanosomiasis (nagana) fatal to zebu humped cattle. Dwarf muturu and ndama cattle show trypanotolerance in the south.
+  - **Commercial Dairy & Ranching:** Modern fenced ranching operations on tsetse-free highlands (e.g., Obudu Cattle Ranch in Cross River, Mambilla Ranch in Taraba).
 
 ---
 

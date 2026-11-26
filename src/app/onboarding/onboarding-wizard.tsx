@@ -18,6 +18,7 @@ import {
   Target,
   X,
 } from "lucide-react";
+import { NigerianInstitutionCombobox } from "@/components/nigerian-institution-combobox";
 import { ResourceStatus } from "@/lib/api/use-api-resource";
 import {
   clearLockedCombination,
@@ -41,18 +42,6 @@ const TARGET_PRESETS = [
   { score: 250, label: "Competitive Target", description: "Broad university cut-offs" },
   { score: 280, label: "High Demand Faculty", description: "Engineering, Pharmacy, Finance" },
   { score: 320, label: "Merit Distinction", description: "Medicine, Law, Dentistry, CompSci" },
-];
-
-const POPULAR_INSTITUTIONS = [
-  "University of Lagos (UNILAG)",
-  "University of Ibadan (UI)",
-  "Obafemi Awolowo University (OAU)",
-  "Ahmadu Bello University (ABU)",
-  "University of Nigeria, Nsukka (UNN)",
-  "University of Ilorin (UNILORIN)",
-  "Federal University of Technology, Akure (FUTA)",
-  "Lagos State University (LASU)",
-  "Covenant University",
 ];
 
 const QUICK_COURSE_PRESETS = [
@@ -638,42 +627,18 @@ function OnboardingWizardInner() {
           {/* Section: First Choice Higher Institution */}
           <div className="space-y-2 pt-2">
             <label htmlFor="targetInstitution" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-              2. Target University or Polytechnic
+              2. Target Higher Institution (University, Polytechnic, Academy)
             </label>
-            <div className="relative">
-              <input
-                id="targetInstitution"
-                name="targetInstitution"
-                value={targetInstitution}
-                onChange={(e) => setTargetInstitution(e.target.value)}
-                type="text"
-                placeholder="e.g. University of Lagos (UNILAG)"
-                className="w-full min-h-12 rounded-xl border border-slate-300 bg-white px-4 text-sm text-[#092E28] placeholder:text-slate-400 focus:border-[#116149] focus:outline-hidden transition-colors"
-              />
-            </div>
-
-            {/* Quick Suggestion Chips for Nigerian Universities */}
-            <div className="pt-1.5">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
-                Popular Institutions (Tap to choose):
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {POPULAR_INSTITUTIONS.slice(0, 6).map((inst) => (
-                  <button
-                    key={inst}
-                    type="button"
-                    onClick={() => setTargetInstitution(inst)}
-                    className={`px-2.5 py-1 rounded-lg border text-[11px] transition cursor-pointer ${
-                      targetInstitution === inst
-                        ? "border-[#116149] bg-emerald-50 text-[#116149] font-semibold"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
-                    }`}
-                  >
-                    {inst.split("(")[1]?.replace(")", "") || inst}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className="text-xs text-slate-500">
+              Search all 300+ NUC-accredited Federal, State, and Private universities in Nigeria.
+            </p>
+            <NigerianInstitutionCombobox
+              id="targetInstitution"
+              name="targetInstitution"
+              value={targetInstitution}
+              onChange={setTargetInstitution}
+              placeholder="Search by university name, state, or acronym (e.g. UNILORIN, UNILAG, OAU, KWASU)"
+            />
           </div>
 
           {/* Section: Target UTME Score */}

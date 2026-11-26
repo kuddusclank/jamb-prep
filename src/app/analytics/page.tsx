@@ -138,10 +138,69 @@ export default function AnalyticsPage() {
           )}
 
           {/* Metric Overview Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          {/* Mobile Master Card: Unified, non-clustered 2x2 layout */}
+          <div className="sm:hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+              <span>Performance Summary</span>
+              <span className="text-[#116149] font-semibold">{totalMocksCompleted} Mocks Taken</span>
+            </div>
+            
+            <div className="grid grid-cols-2 divide-x divide-slate-100 pb-3">
+              <div className="pr-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Target Score</span>
+                <div className="text-xl font-bold text-slate-900 mt-0.5">
+                  {targetScore} <span className="text-[10px] font-normal text-slate-400">/ 400</span>
+                </div>
+                <p className="text-[10px] text-slate-500 mt-0.5 truncate">
+                  {gapToTarget === 0 ? "Goal Met! 🎉" : `${gapToTarget} pts to target`}
+                </p>
+              </div>
+
+              <div className="pl-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Latest Score</span>
+                <div className="text-xl font-bold text-slate-900 mt-0.5">
+                  {latestScore !== null ? (
+                    <>
+                      {latestScore} <span className="text-[10px] font-normal text-slate-400">/ 400</span>
+                    </>
+                  ) : (
+                    <span className="text-sm font-semibold text-slate-400">No mock yet</span>
+                  )}
+                </div>
+                <p className="text-[10px] text-slate-500 mt-0.5 truncate">
+                  {bestScore ? `Best: ${bestScore} pts` : "Take 1st simulation"}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 divide-x divide-slate-100 border-t border-slate-100 pt-3">
+              <div className="pr-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Mastered Topics</span>
+                <div className="text-xl font-bold text-emerald-700 mt-0.5">
+                  {masteredTopics.length}
+                </div>
+                <p className="text-[10px] text-slate-500 mt-0.5">
+                  Accuracy &ge; 75%
+                </p>
+              </div>
+
+              <div className="pl-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Topics to Review</span>
+                <div className="text-xl font-bold text-amber-700 mt-0.5">
+                  {weakestTopics.length}
+                </div>
+                <p className="text-[10px] text-slate-500 mt-0.5">
+                  Revisit weak areas
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop/Tablet Metric Grid */}
+          <div className="hidden sm:grid sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Target Score</span>
-              <div className="text-2xl font-bold text-[#092E28] mt-1">
+              <div className="text-2xl font-bold text-slate-900 mt-1">
                 {targetScore} <span className="text-xs font-normal text-slate-400">/ 400</span>
               </div>
               <p className="text-[11px] text-slate-500 mt-1">
@@ -151,7 +210,7 @@ export default function AnalyticsPage() {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Latest Score</span>
-              <div className="text-2xl font-bold text-[#092E28] mt-1">
+              <div className="text-2xl font-bold text-slate-900 mt-1">
                 {latestScore !== null ? (
                   <>
                     {latestScore} <span className="text-xs font-normal text-slate-400">/ 400</span>
@@ -296,63 +355,126 @@ export default function AnalyticsPage() {
             </div>
 
             {weakestTopics.length > 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 font-semibold uppercase text-[10px] tracking-wider">
-                      <tr>
-                        <th className="py-3 px-4">Subject</th>
-                        <th className="py-3 px-4">Topic</th>
-                        <th className="py-3 px-4">Accuracy</th>
-                        <th className="py-3 px-4">Score / Attempted</th>
-                        <th className="py-3 px-4">Status</th>
-                        <th className="py-3 px-4 text-right">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {weakestTopics.map((topic) => (
-                        <tr key={topic.topicId} className="hover:bg-slate-50/60 transition-colors">
-                          <td className="py-3.5 px-4 font-mono font-bold text-[#116149]">
-                            {topic.subjectCode}
-                          </td>
-                          <td className="py-3.5 px-4 font-semibold text-[#092E28]">
-                            {topic.topicTitle}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <div className="flex items-center gap-2">
-                              <span className="font-bold w-9">{topic.accuracyPercent}%</span>
-                              <div className="h-1.5 w-16 bg-slate-100 rounded-full overflow-hidden">
-                                <div
-                                  className={`h-full rounded-full ${topic.priority === 'critical' ? 'bg-red-500' : 'bg-amber-500'}`}
-                                  style={{ width: `${topic.accuracyPercent}%` }}
-                                />
-                              </div>
-                            </div>
-                          </td>
-                          <td className="py-3.5 px-4 text-slate-500">
-                            {topic.totalCorrect} / {topic.totalAttempted}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                              topic.priority === 'critical' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
-                            }`}>
-                              {topic.priority === 'critical' ? 'Critical' : 'Needs Review'}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-4 text-right">
-                            <Link
-                              href={`/practice?subject=${topic.subjectCode}&topic=${topic.topicSlug}`}
-                              className="inline-flex items-center gap-1 font-semibold text-[#116149] hover:underline"
-                            >
-                              Practice <ArrowRight size={11} />
-                            </Link>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              <>
+                {/* Mobile Topic Diagnostics (Clean responsive cards, no column squashing) */}
+                <div className="sm:hidden space-y-3">
+                  {weakestTopics.map((topic) => (
+                    <div
+                      key={topic.topicId}
+                      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-bold text-[#116149] bg-emerald-50 px-2 py-0.5 rounded">
+                          {topic.subjectCode}
+                        </span>
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                            topic.priority === 'critical'
+                              ? "bg-red-100 text-red-800"
+                              : "bg-amber-100 text-amber-800"
+                          }`}
+                        >
+                          {topic.priority === 'critical' ? "Critical Focus" : "Needs Review"}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-semibold text-slate-900 leading-snug">
+                          {topic.topicTitle}
+                        </h4>
+                      </div>
+
+                      <div className="space-y-1.5 pt-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-slate-500 font-medium">Accuracy</span>
+                          <span className="font-bold text-slate-800">
+                            {topic.accuracyPercent}% ({topic.totalCorrect}/{topic.totalAttempted} Qs)
+                          </span>
+                        </div>
+                        <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${
+                              topic.priority === 'critical' ? "bg-red-500" : "bg-amber-500"
+                            }`}
+                            style={{ width: `${topic.accuracyPercent}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span className="text-[11px] text-slate-400">
+                          {topic.priority === 'critical' ? "High error frequency" : "Topic below benchmark"}
+                        </span>
+                        <Link
+                          href={`/practice?subject=${topic.subjectCode}&topic=${topic.topicSlug}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-[#116149] hover:bg-emerald-100 transition"
+                        >
+                          Practice Topic <ArrowRight size={12} />
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
+
+                {/* Desktop & Tablet Topic Diagnostic Table */}
+                <div className="hidden sm:block rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[640px] text-left text-xs">
+                      <thead className="bg-slate-50 border-b border-slate-100 text-slate-500 font-semibold uppercase text-[10px] tracking-wider whitespace-nowrap">
+                        <tr>
+                          <th className="py-3 px-4">Subject</th>
+                          <th className="py-3 px-4">Topic</th>
+                          <th className="py-3 px-4">Accuracy</th>
+                          <th className="py-3 px-4">Score / Attempted</th>
+                          <th className="py-3 px-4">Status</th>
+                          <th className="py-3 px-4 text-right">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 whitespace-nowrap">
+                        {weakestTopics.map((topic) => (
+                          <tr key={topic.topicId} className="hover:bg-slate-50/60 transition-colors">
+                            <td className="py-3.5 px-4 font-mono font-bold text-[#116149]">
+                              {topic.subjectCode}
+                            </td>
+                            <td className="py-3.5 px-4 font-semibold text-slate-900">
+                              {topic.topicTitle}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <div className="flex items-center gap-2">
+                                <span className="font-bold w-9">{topic.accuracyPercent}%</span>
+                                <div className="h-1.5 w-16 bg-slate-100 rounded-full overflow-hidden">
+                                  <div
+                                    className={`h-full rounded-full ${topic.priority === 'critical' ? 'bg-red-500' : 'bg-amber-500'}`}
+                                    style={{ width: `${topic.accuracyPercent}%` }}
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className="py-3.5 px-4 text-slate-500">
+                              {topic.totalCorrect} / {topic.totalAttempted}
+                            </td>
+                            <td className="py-3.5 px-4">
+                              <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                                topic.priority === 'critical' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
+                              }`}>
+                                {topic.priority === 'critical' ? 'Critical' : 'Needs Review'}
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-4 text-right">
+                              <Link
+                                href={`/practice?subject=${topic.subjectCode}&topic=${topic.topicSlug}`}
+                                className="inline-flex items-center gap-1 font-semibold text-[#116149] hover:underline"
+                              >
+                                Practice <ArrowRight size={11} />
+                              </Link>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </>
             ) : (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
                 <p className="text-sm text-slate-600">

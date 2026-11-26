@@ -14,7 +14,7 @@ import {
   FRIDAY_CAMPAIGN_VARIATIONS,
   MONDAY_CAMPAIGN_VARIATIONS,
   getCampaignVariation,
-} from './campaign-variations.ts';
+} from './campaign-variations';
 
 export function wrapBase64(str: string): string {
   const b64 = Buffer.from(str, 'utf8').toString('base64');
