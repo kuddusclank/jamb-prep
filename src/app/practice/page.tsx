@@ -18,8 +18,8 @@ import { useNetworkStatus, isNetworkOrTimeoutError } from "@/lib/offline/network
 function PracticePageContent() {
   const searchParams = useSearchParams();
   const account = useBrowserAccount();
-  const offlineProfile = getOfflineProfile(account.identity?.user?.id || account.session.user?.id);
-  const userId = account.identity?.user?.id || account.session.user?.id || offlineProfile?.userId || "";
+  const offlineProfile = getOfflineProfile(account?.identity?.user?.id || account?.session?.user?.id);
+  const userId = account?.identity?.user?.id || account?.session?.user?.id || offlineProfile?.userId || "";
   const { isOffline, isOnline } = useNetworkStatus();
   const [hasCachedPack, setHasCachedPack] = useState(false);
   const [checkedCache, setCheckedCache] = useState(false);
