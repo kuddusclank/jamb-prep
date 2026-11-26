@@ -87,6 +87,12 @@ export default function GlobalError({
               ? "A network request was interrupted. Check your internet connection and tap Reload to refresh your session."
               : "We ran into an unexpected problem loading this screen. Tap Reload to restore your session."}
           </p>
+          {error?.message && !isChunkError && !isNetworkError && (
+            <div className="mt-3 p-3 bg-red-50/80 border border-red-200/80 rounded-xl text-left text-xs font-mono text-red-800 break-all">
+              <span className="font-semibold block text-[11px] uppercase tracking-wider text-red-950 mb-0.5">Diagnostic Details</span>
+              {error.message}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">

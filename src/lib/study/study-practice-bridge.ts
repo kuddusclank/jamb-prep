@@ -1490,5 +1490,5 @@ export function buildPracticeUrl(
     params.set("autostart", "true");
   }
 
-  return "/practice?" + params.toString();
+  return "/practice/?" + params.toString();
 }

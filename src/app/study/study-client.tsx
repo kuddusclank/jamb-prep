@@ -25,11 +25,11 @@ import { StudyPageHeader } from "@/components/study/study-page-header";
 import { StudyContentRenderer } from "@/components/study/study-content-renderer";
 import { MathRenderer } from "@/components/math-renderer";
 import StudySkeleton from "@/components/study-skeleton";
+import { buildPracticeUrl } from "@/lib/study/study-practice-bridge";
 import {
   getAllStudySubjects,
   getStudySubject,
   getStudyTopic,
-  searchStudyTopics,
 } from "@/lib/study/study-registry";
 import { useApiResource } from "@/lib/api/use-api-resource";
 import type { PracticeCatalogue } from "@/lib/api/practice-dtos";
@@ -139,33 +139,40 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
     !offlineValidity.valid &&
     !isOffline;
 
-  // Enrolled subjects from practice catalogue or offline cache
+  // Enrolled subjects from practice catalogue or offline cache (strictly 4 courses, ENG always first)
   const enrolledSubjectCodes = useMemo(() => {
-    const codes: string[] = [];
+    const rawCodes: string[] = [];
     if (catalogue.data?.subjects && Array.isArray(catalogue.data.subjects)) {
       for (const s of catalogue.data.subjects) {
         if (typeof s === "string") {
-          codes.push((s as string).toUpperCase());
+          rawCodes.push((s as string).toUpperCase());
         } else if (s && typeof s === "object" && "code" in s && typeof s.code === "string") {
-          codes.push(s.code.toUpperCase());
+          rawCodes.push(s.code.toUpperCase());
         }
       }
     }
-    if (codes.length === 0 && offlineProfile?.enrolledSubjects && Array.isArray(offlineProfile.enrolledSubjects)) {
+    if (rawCodes.length === 0 && offlineProfile?.enrolledSubjects && Array.isArray(offlineProfile.enrolledSubjects)) {
       for (const s of offlineProfile.enrolledSubjects) {
         if (typeof s === "string") {
-          codes.push((s as string).toUpperCase());
+          rawCodes.push((s as string).toUpperCase());
         } else if (s && typeof s === "object" && "code" in s && typeof s.code === "string") {
-          codes.push(s.code.toUpperCase());
+          rawCodes.push(s.code.toUpperCase());
         }
       }
     }
-    return codes.length > 0 ? codes : ["ENG", "MTH", "PHY", "CHM"];
+
+    const uniqueCodes = Array.from(new Set(rawCodes));
+    const fallbackCodes = ["ENG", "MTH", "PHY", "CHM"];
+    const baseCodes = uniqueCodes.length > 0 ? uniqueCodes : fallbackCodes;
+
+    // Enforce constraint: English Language is always the first subject
+    const nonEnglish = baseCodes.filter((c) => c !== "ENG");
+    const ordered = ["ENG", ...nonEnglish];
+
+    // Constrain strictly to the registered courses (4)
+    return ordered.slice(0, 4);
   }, [catalogue.data?.subjects, offlineProfile?.enrolledSubjects]);
 
-  // Tab: "enrolled" vs "all"
-  const [activeTab, setActiveTab] = useState<"enrolled" | "all">("enrolled");
-  const [searchQuery, setSearchQuery] = useState("");
   const [topicSearchQuery, setTopicSearchQuery] = useState("");
   const [isStrategiesOpen, setIsStrategiesOpen] = useState(false);
 
@@ -239,21 +246,18 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
 
   const allSubjects = useMemo(() => getAllStudySubjects(), []);
 
+  // Strictly the registered courses (4), with English Language always first
   const displayedSubjects = useMemo(() => {
-    if (activeTab === "enrolled") {
-      const enrolled = allSubjects.filter((s) =>
-        enrolledSubjectCodes.includes(s.code.toUpperCase())
-      );
-      return enrolled.length > 0 ? enrolled : allSubjects.slice(0, 4);
-    }
-    return allSubjects;
-  }, [activeTab, allSubjects, enrolledSubjectCodes]);
+    const map = new Map(allSubjects.map((s) => [s.code.toUpperCase(), s]));
+    const list = enrolledSubjectCodes
+      .map((code) => map.get(code))
+      .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  // Global search results across topics
-  const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    return searchStudyTopics(searchQuery);
-  }, [searchQuery]);
+    if (list.length > 0) {
+      return list.slice(0, 4);
+    }
+    return allSubjects.filter((s) => ["ENG", "MTH", "PHY", "CHM"].includes(s.code.toUpperCase())).slice(0, 4);
+  }, [allSubjects, enrolledSubjectCodes]);
 
   // Filtered topics within active subject
   const filteredTopics = useMemo(() => {
@@ -376,7 +380,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
               <Sparkles size={13} className="text-amber-800" /> PRO FEATURE
             </span>
 
-            <h1 className="text-2xl sm:text-3xl sm:leading-tight font-extrabold text-[#092E28] pt-1">
+            <h1 className="text-2xl sm:text-3xl sm:leading-tight font-extrabold text-slate-900 pt-1">
               UTME Study & Subject Revision Coach
             </h1>
 
@@ -388,7 +392,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
           {/* 4 Feature Highlights Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left pt-2 max-w-2xl mx-auto">
             <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-[#092E28] flex items-center gap-1.5">
+              <span className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
                 <CheckCircle2 size={16} className="text-[#116149] shrink-0" />
                 All 25 Official UTME Subjects
               </span>
@@ -398,7 +402,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
             </div>
 
             <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-[#092E28] flex items-center gap-1.5">
+              <span className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
                 <CheckCircle2 size={16} className="text-[#116149] shrink-0" />
                 250+ High-Yield Syllabus Topics
               </span>
@@ -408,7 +412,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
             </div>
 
             <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-[#092E28] flex items-center gap-1.5">
+              <span className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
                 <CheckCircle2 size={16} className="text-[#116149] shrink-0" />
                 10 Golden Strategies Per Subject
               </span>
@@ -418,7 +422,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
             </div>
 
             <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-1">
-              <span className="font-bold text-xs sm:text-sm text-[#092E28] flex items-center gap-1.5">
+              <span className="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
                 <CheckCircle2 size={16} className="text-[#116149] shrink-0" />
                 Direct CBT Practice Integration
               </span>
@@ -432,7 +436,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
             <Link
               href="/pricing"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#116149] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#0c4a37] transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#116149] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-[#0e523e] transition cursor-pointer"
             >
               {isSchoolAttached ? (
                 <>
@@ -475,7 +479,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
               <button
                 type="button"
                 onClick={handleBackToSubjects}
-                className="hover:text-[#092E28] transition-colors cursor-pointer"
+                className="hover:text-[#116149] transition-colors cursor-pointer"
               >
                 Study
               </button>
@@ -483,7 +487,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
               <button
                 type="button"
                 onClick={handleBackToTopics}
-                className="hover:text-[#092E28] transition-colors cursor-pointer"
+                className="hover:text-[#116149] transition-colors cursor-pointer"
               >
                 {activeSubject.name}
               </button>
@@ -509,11 +513,11 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
           subtitle={`${activeSubject.name} (${activeSubject.code}) • ~${activeTopic.readingTimeMinutes} min read • Comprehensive UTME Study Note`}
           rightElement={
             <Link
-              href={`/practice?subject=${encodeURIComponent(activeSubject.code)}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#092E28] text-white hover:bg-[#116149] text-xs sm:text-sm font-semibold transition shadow-xs"
+              href={buildPracticeUrl(activeSubject.code, activeTopic.slug, { count: 5, autoStart: true })}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#116149] text-white hover:bg-[#0e523e] text-xs sm:text-sm font-semibold transition shadow-xs"
             >
               <Layers size={15} />
-              <span>Practice CBT</span>
+              <span>Practice Questions (5 Qs)</span>
             </Link>
           }
         />
@@ -546,7 +550,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
         <div
           className={`p-4 sm:p-5 rounded-2xl border transition-all ${
             isCurrentTopicRead
-              ? "bg-emerald-50/70 border-emerald-200 text-emerald-950"
+              ? "bg-emerald-50/70 border-emerald-200 text-slate-900"
               : "bg-white border-slate-200 text-slate-800"
           } shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
         >
@@ -574,14 +578,21 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 self-end sm:self-auto shrink-0">
+            <Link
+              href={buildPracticeUrl(activeSubject.code, activeTopic.slug, { count: 5, autoStart: true })}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#116149] text-white hover:bg-[#0e523e] text-xs sm:text-sm font-bold transition shadow-xs"
+            >
+              <Layers size={16} />
+              <span>Practice Questions (5 Qs)</span>
+            </Link>
             <button
               type="button"
               onClick={() => toggleTopicReadStatus(activeSubject.code, activeTopic.slug)}
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer ${
                 isCurrentTopicRead
-                  ? "bg-emerald-700 text-white hover:bg-emerald-800"
-                  : "bg-[#092E28] text-white hover:bg-[#116149]"
+                  ? "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+                  : "bg-emerald-50 text-[#116149] hover:bg-emerald-100 border border-emerald-200"
               }`}
             >
               <CheckCircle2 size={16} />
@@ -652,7 +663,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
               <button
                 type="button"
                 onClick={handleBackToSubjects}
-                className="hover:text-[#092E28] transition-colors cursor-pointer"
+                className="hover:text-[#116149] transition-colors cursor-pointer"
               >
                 Study
               </button>
@@ -668,11 +679,11 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
           subtitle={`Master all ${activeSubject.totalTopics} syllabus topics for ${activeSubject.name}. Includes key formulas, definitions, and high-yield exam distinction notes.`}
           rightElement={
             <Link
-              href={`/practice?subject=${encodeURIComponent(activeSubject.code)}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#092E28] text-white hover:bg-[#116149] text-xs sm:text-sm font-semibold transition shadow-xs"
+              href={buildPracticeUrl(activeSubject.code, undefined, { count: 5, autoStart: true })}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#116149] text-white hover:bg-[#0e523e] text-xs sm:text-sm font-semibold transition shadow-xs"
             >
               <Layers size={15} />
-              <span>Practice CBT Mode</span>
+              <span>Practice Subject (5 Qs)</span>
             </Link>
           }
         />
@@ -845,7 +856,7 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-3 self-end sm:self-auto shrink-0 pl-8 sm:pl-0">
+                  <div className="flex items-center gap-2.5 self-end sm:self-auto shrink-0 pl-8 sm:pl-0">
                     <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
                       <Clock size={13} />
                       <span>~{topic.readingTimeMinutes} min</span>
@@ -862,6 +873,16 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
                         <span>Unread</span>
                       </span>
                     )}
+
+                    <Link
+                      href={buildPracticeUrl(activeSubject.code, topic.slug, { count: 5, autoStart: true })}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-[#116149] hover:bg-[#116149] hover:text-white border border-emerald-200 text-xs font-bold transition shadow-2xs"
+                      title="Practice 5 questions on this topic"
+                    >
+                      <Layers size={12} />
+                      <span>Practice (5 Qs)</span>
+                    </Link>
 
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
                       <ChevronRight size={14} />
@@ -889,212 +910,107 @@ export function StudyClient({ initialEntitlement }: StudyClientProps = {}) {
 
   // ==========================================
   // VIEW 1: REGISTERED SUBJECT CARDS (TIER 1)
+  // Strictly the candidate's 4 registered courses, English Language always first
   // ==========================================
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-16">
       <StudyPageHeader
-        badge="UTME SYLLABUS & REVISION COACH"
+        badge="MY 4 REGISTERED UTME SUBJECTS"
         badgeIcon={<BookOpen size={13} className="text-[#116149]" />}
         title="Study & Subject Summaries"
-        subtitle="Master official JAMB syllabus topics, core formulas, key concepts, and exam strategies across your registered examination subjects."
+        subtitle="Master official JAMB syllabus topics, core formulas, key concepts, and exam strategies across your 4 registered examination subjects."
         rightElement={
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-bold text-[#092E28] shadow-xs">
-              {enrolledSubjectCodes.length} Registered Subjects
+            <span className="px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-800 shadow-xs">
+              {displayedSubjects.length} Registered Courses
             </span>
           </div>
         }
       />
 
-      {/* Global Search Bar */}
-      <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-        />
-        <input
-          type="text"
-          placeholder="Search any syllabus topic, formula, or concept across all UTME subjects..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#116149] focus:ring-1 focus:ring-[#116149] shadow-xs"
-        />
-      </div>
+      {/* Cards Grid: strictly the candidate's 4 registered courses, English first */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {displayedSubjects.map((subj) => {
+          const completedInSubj = subj.topics.filter((t) =>
+            readTopicKeys.has(`${subj.code.toUpperCase()}:${t.slug.toLowerCase()}`)
+          ).length;
+          const subjPercent = Math.round((completedInSubj / (subj.totalTopics || 1)) * 100);
+          const isEnglish = subj.code.toUpperCase() === "ENG";
 
-      {/* Search Results (if searching) */}
-      {searchQuery.trim() && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold px-1">
-            <span>SEARCH RESULTS ({searchResults.length})</span>
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="text-[#116149] hover:underline cursor-pointer"
+          return (
+            <div
+              key={subj.code}
+              onClick={() => handleSelectSubject(subj.code)}
+              className="group relative flex flex-col justify-between p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#116149] hover:shadow-xs transition-all cursor-pointer space-y-4"
             >
-              Clear Search
-            </button>
-          </div>
+              {/* Header row */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-1 rounded-md bg-slate-100 font-mono text-xs font-bold text-slate-700 border border-slate-200">
+                    {subj.code}
+                  </span>
 
-          <div className="space-y-2">
-            {searchResults.slice(0, 15).map(({ subject, topic }) => (
-              <div
-                key={topic.id}
-                onClick={() => handleSelectTopic(subject.code, topic.slug)}
-                className="p-4 rounded-xl border border-slate-200 bg-white hover:border-[#116149] hover:shadow-xs transition-all cursor-pointer flex items-center justify-between gap-3"
-              >
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700">
-                      {subject.code}
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">
-                      {subject.name}
-                    </span>
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900">
-                    {topic.title}
-                  </h4>
-                  {topic.subtopics.length > 0 && (
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-1">
-                      {topic.subtopics.join(" • ")}
-                    </p>
-                  )}
-                </div>
-
-                <ChevronRight size={16} className="text-slate-400 shrink-0" />
-              </div>
-            ))}
-
-            {searchResults.length === 0 && (
-              <div className="p-8 text-center rounded-xl border border-slate-200 bg-white text-sm text-slate-500">
-                No syllabus topics found matching "{searchQuery}".
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Subject Segmented Tab Switcher */}
-      {!searchQuery.trim() && (
-        <div className="space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveTab("enrolled")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
-                  activeTab === "enrolled"
-                    ? "bg-[#092E28] text-white font-bold shadow-xs"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold"
-                }`}
-              >
-                My Registered Subjects ({enrolledSubjectCodes.length})
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab("all")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
-                  activeTab === "all"
-                    ? "bg-[#092E28] text-white font-bold shadow-xs"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold"
-                }`}
-              >
-                All 25 UTME Subjects
-              </button>
-            </div>
-
-            <span className="text-xs text-slate-500 hidden sm:inline-block font-medium">
-              {activeTab === "enrolled"
-                ? "Your 4 examination course subjects"
-                : "Full official JAMB IBASS catalog"}
-            </span>
-          </div>
-
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {displayedSubjects.map((subj) => {
-              const completedInSubj = subj.topics.filter((t) =>
-                readTopicKeys.has(`${subj.code.toUpperCase()}:${t.slug.toLowerCase()}`)
-              ).length;
-              const subjPercent = Math.round((completedInSubj / (subj.totalTopics || 1)) * 100);
-
-              return (
-                <div
-                  key={subj.code}
-                  onClick={() => handleSelectSubject(subj.code)}
-                  className="group relative flex flex-col justify-between p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#116149] hover:shadow-xs transition-all cursor-pointer space-y-4"
-                >
-                  {/* Header row */}
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-2.5 py-1 rounded-md bg-slate-100 font-mono text-xs font-bold text-slate-700 border border-slate-200">
-                        {subj.code}
+                  <div className="flex items-center gap-1.5">
+                    {isEnglish || subj.isCompulsory ? (
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#116149] border border-emerald-200 text-[10.5px] font-bold">
+                        Compulsory Course
                       </span>
-
-                      <div className="flex items-center gap-1.5">
-                        {subj.isCompulsory ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#116149] border border-emerald-200 text-[10.5px] font-bold">
-                            Compulsory
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200 text-[10.5px] font-semibold">
-                            Elective
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <h3 className="text-lg font-bold text-[#092E28] group-hover:text-[#116149] transition-colors">
-                      {subj.name}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                      {getCleanSubjectSnippet(subj.overview)}
-                    </p>
-
-                    {completedInSubj > 0 && (
-                      <div className="space-y-1.5 pt-1">
-                        <div className="flex items-center justify-between text-[11px] font-semibold">
-                          <span className="text-emerald-700 font-bold">
-                            {completedInSubj} of {subj.totalTopics} read
-                          </span>
-                          <span className="font-mono text-emerald-800">{subjPercent}%</span>
-                        </div>
-                        <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                          <div
-                            className="bg-emerald-600 h-full rounded-full transition-all duration-300"
-                            style={{ width: `${subjPercent}%` }}
-                          />
-                        </div>
-                      </div>
+                    ) : (
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200 text-[10.5px] font-semibold">
+                        Registered Elective
+                      </span>
                     )}
                   </div>
-
-                  {/* Footer row */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-3 text-slate-500 font-medium">
-                      <span className="flex items-center gap-1">
-                        <BookOpen size={13} />
-                        <span>{subj.totalTopics} Topics</span>
-                      </span>
-                      <span>•</span>
-                      <span className={completedInSubj > 0 ? "text-emerald-700 font-bold" : "text-slate-500"}>
-                        {completedInSubj > 0 ? `${completedInSubj}/${subj.totalTopics} Read` : `${subj.questionCount} Questions`}
-                      </span>
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
-                      <span>Explore Topics</span>
-                      <ArrowRight size={14} />
-                    </span>
-                  </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
+
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#116149] transition-colors">
+                  {subj.name}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                  {getCleanSubjectSnippet(subj.overview)}
+                </p>
+
+                {completedInSubj > 0 && (
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold">
+                      <span className="text-emerald-700 font-bold">
+                        {completedInSubj} of {subj.totalTopics} read
+                      </span>
+                      <span className="font-mono text-emerald-800">{subjPercent}%</span>
+                    </div>
+                    <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className="bg-emerald-600 h-full rounded-full transition-all duration-300"
+                        style={{ width: `${subjPercent}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Footer row */}
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div className="flex items-center gap-3 text-slate-500 font-medium">
+                  <span className="flex items-center gap-1">
+                    <BookOpen size={13} />
+                    <span>{subj.totalTopics} Topics</span>
+                  </span>
+                  <span>•</span>
+                  <span className={completedInSubj > 0 ? "text-emerald-700 font-bold" : "text-slate-500"}>
+                    {completedInSubj > 0 ? `${completedInSubj}/${subj.totalTopics} Read` : `${subj.questionCount} Questions`}
+                  </span>
+                </div>
+
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#116149] group-hover:translate-x-0.5 transition-transform">
+                  <span>Explore Topics</span>
+                  <ArrowRight size={14} />
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

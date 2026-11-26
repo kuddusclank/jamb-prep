@@ -2,7 +2,7 @@
 
 import { ResultShare } from "@/components/result-share";
 import { practiceShareText } from "@/lib/share";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ReportQuestionDialog } from "@/components/report-question-dialog";
 import { QuestionDiagram } from "@/components/question-diagram";
 import { MathRenderer } from "@/components/math-renderer";
@@ -20,6 +20,7 @@ import {
   BookA,
   CheckCircle2, 
   XCircle, 
+  ArrowLeft,
   ArrowRight, 
   RotateCcw, 
   Loader2, 
@@ -128,7 +129,7 @@ export function PracticeClient({
   // Enforce English Language always first in enrolled subjects list
   const sortedEnrolledSubjects = useMemo(() => {
     const list = Array.isArray(enrolledSubjects) ? [...enrolledSubjects] : [];
-    const engIdx = list.findIndex((s) => s?.code?.toUpperCase() === "ENG");
+    const engIdx = list.findIndex((s: SubjectOption) => s?.code?.toUpperCase() === "ENG");
     if (engIdx > 0) {
       const [eng] = list.splice(engIdx, 1);
       list.unshift(eng);
@@ -137,7 +138,7 @@ export function PracticeClient({
   }, [enrolledSubjects]);
 
   const initialSub =
-    sortedEnrolledSubjects.find((s) => s?.code?.toUpperCase() === initialSubjectCode?.toUpperCase())?.code ||
+    sortedEnrolledSubjects.find((s: SubjectOption) => s?.code?.toUpperCase() === initialSubjectCode?.toUpperCase())?.code ||
     initialSubjectCode?.toUpperCase() ||
     sortedEnrolledSubjects[0]?.code ||
     "";
@@ -191,7 +192,7 @@ export function PracticeClient({
   }, [questions.length, setFocusMode, setOnQuit, effectiveReturnUrl]);
 
   const subject = sortedEnrolledSubjects.find(
-    (s) => s?.code && selectedSubject && s.code.toUpperCase() === selectedSubject.toUpperCase()
+    (s: SubjectOption) => s?.code && selectedSubject && s.code.toUpperCase() === selectedSubject.toUpperCase()
   );
 
   const selectedTopic = useMemo(() => {
@@ -199,7 +200,7 @@ export function PracticeClient({
       return undefined;
     }
     const cleanTarget = selectedTopicSlug.trim().toLowerCase();
-    return subject.topics.find((t) => {
+    return subject.topics.find((t: PracticeTopic) => {
       if (!t) return false;
       if (t.slug && t.slug.toLowerCase() === cleanTarget) {
         return true;
@@ -209,7 +210,7 @@ export function PracticeClient({
       }
       if (Array.isArray(t.aliases)) {
         return t.aliases.some(
-          (a) => typeof a === "string" && a.trim().toLowerCase() === cleanTarget
+          (a: string) => typeof a === "string" && a.trim().toLowerCase() === cleanTarget
         );
       }
       return false;
@@ -573,7 +574,7 @@ export function PracticeClient({
               1. Choose Subject
             </label>
             <div className="grid gap-2.5 sm:grid-cols-2">
-              {sortedEnrolledSubjects.map((sub) => {
+              {sortedEnrolledSubjects.map((sub: SubjectOption) => {
                 const isSelected = selectedSubject === sub.code;
                 return (
                   <button
