@@ -42,8 +42,20 @@ import { PageHeader } from "@/components/page-header";
 import { useRouter } from "next/navigation";
 import type { PracticeSubject, PracticeTopic } from "@/lib/api/practice-dtos";
 type SubjectOption = PracticeSubject;
-function evidenceLabel(value:{sampleSize:number;accuracy:number|null;strength:string}) {return value.strength==='unassessed'?'Not assessed':value.strength==='early'?`Early evidence · ${value.sampleSize} answered`:`${value.accuracy}% · ${value.sampleSize} answered · ${value.strength}`;}
-function topicOrder(a:PracticeTopic,b:PracticeTopic){const ranks:Record<string,number>={weak:0,developing:1,strong:2,provisional:3,early:4,unassessed:5};return ranks[a.strength]-ranks[b.strength]||a.title.localeCompare(b.title);}
+function evidenceLabel(value?: { sampleSize?: number; accuracy?: number | null; strength?: string }) {
+  if (!value) return "Not assessed";
+  const strength = value.strength || "unassessed";
+  if (strength === "unassessed") return "Not assessed";
+  if (strength === "early") return `Early evidence · ${value.sampleSize ?? 0} answered`;
+  return `${value.accuracy ?? 0}% · ${value.sampleSize ?? 0} answered · ${strength}`;
+}
+
+function topicOrder(a: PracticeTopic, b: PracticeTopic) {
+  const ranks: Record<string, number> = { weak: 0, developing: 1, strong: 2, provisional: 3, early: 4, unassessed: 5 };
+  const rankA = ranks[a?.strength || "unassessed"] ?? 5;
+  const rankB = ranks[b?.strength || "unassessed"] ?? 5;
+  return (rankA - rankB) || (a?.title || "").localeCompare(b?.title || "");
+}
 
 function DifficultyIndicator({ difficulty }: { difficulty?: string }) {
   const diff = difficulty?.toLowerCase() || "medium";
@@ -86,28 +98,67 @@ interface PracticeClientProps {
   initialSubjectCode?: string;
   initialTopicSlug?: string;
   isPremium?: boolean;
-  dailySessionUsed:boolean;
-  activeSessionId:string|null;
-  initialSessionId?:string;
-  refreshCatalogue:()=>void;
+  dailySessionUsed: boolean;
+  activeSessionId: string | null;
+  initialSessionId?: string;
+  refreshCatalogue: () => void;
+  autoStart?: boolean;
+  initialCount?: number;
+  returnUrl?: string;
+  studySubject?: string;
+  studyTopic?: string;
 }
 
 export function PracticeClient({ 
   enrolledSubjects, 
   initialSubjectCode,
   initialTopicSlug,
-  isPremium = false, dailySessionUsed, activeSessionId, initialSessionId, refreshCatalogue
+  isPremium = false,
+  dailySessionUsed,
+  activeSessionId,
+  initialSessionId,
+  refreshCatalogue,
+  autoStart = false,
+  initialCount = 5,
+  returnUrl,
+  studySubject,
+  studyTopic,
 }: PracticeClientProps) {
 
-  const initialSub = enrolledSubjects.find((s) => s.code === initialSubjectCode)?.code || enrolledSubjects[0]?.code || "";
-  const router=useRouter();
-  const currentSessionRef=useRef<string|null>(null);
-  const [sessionId,setSessionId]=useState<string|null>(null);
-  const [savedFeedback,setSavedFeedback]=useState<Record<string,PracticeAnswerResult>>({});
+  // Enforce English Language always first in enrolled subjects list
+  const sortedEnrolledSubjects = useMemo(() => {
+    const list = Array.isArray(enrolledSubjects) ? [...enrolledSubjects] : [];
+    const engIdx = list.findIndex((s) => s?.code?.toUpperCase() === "ENG");
+    if (engIdx > 0) {
+      const [eng] = list.splice(engIdx, 1);
+      list.unshift(eng);
+    }
+    return list;
+  }, [enrolledSubjects]);
+
+  const initialSub =
+    sortedEnrolledSubjects.find((s) => s?.code?.toUpperCase() === initialSubjectCode?.toUpperCase())?.code ||
+    initialSubjectCode?.toUpperCase() ||
+    sortedEnrolledSubjects[0]?.code ||
+    "";
+
+  const effectiveReturnUrl = useMemo(() => {
+    if (returnUrl) return returnUrl;
+    if (studySubject && studyTopic) {
+      return `/study?subject=${encodeURIComponent(studySubject.toUpperCase())}&topic=${encodeURIComponent(studyTopic.toLowerCase())}`;
+    }
+    return null;
+  }, [returnUrl, studySubject, studyTopic]);
+
+  const router = useRouter();
+  const currentSessionRef = useRef<string | null>(null);
+  const autoStartedRef = useRef<boolean>(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [savedFeedback, setSavedFeedback] = useState<Record<string, PracticeAnswerResult>>({});
   const [selectedSubject, setSelectedSubject] = useState<string>(initialSub);
   const [selectedTopicSlug, setSelectedTopicSlug] = useState<string | undefined>(initialTopicSlug);
-  const [topicSearch,setTopicSearch]=useState("");
-  const [questionCount, setQuestionCount] = useState<number>(5);
+  const [topicSearch, setTopicSearch] = useState("");
+  const [questionCount, setQuestionCount] = useState<number>(initialCount || 5);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [questions, setQuestions] = useState<PracticeQuestionItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -121,13 +172,15 @@ export function PracticeClient({
   const tier = useAccountTier();
   const { setFocusMode, setOnQuit } = useWorkspaceFocus();
 
-  const endPracticeRef = useRef<() => Promise<void>>(async () => {});
+  const endPracticeRef = useRef<(andNavigateBack?: boolean) => Promise<void>>(async () => {});
 
   useEffect(() => {
     const isPracticing = questions.length > 0;
     setFocusMode(isPracticing);
     if (isPracticing) {
-      setOnQuit(() => { void endPracticeRef.current(); });
+      setOnQuit(() => {
+        void endPracticeRef.current(Boolean(effectiveReturnUrl));
+      });
     } else {
       setOnQuit(undefined);
     }
@@ -135,25 +188,126 @@ export function PracticeClient({
       setFocusMode(false);
       setOnQuit(undefined);
     };
-  }, [questions.length, setFocusMode, setOnQuit]);
+  }, [questions.length, setFocusMode, setOnQuit, effectiveReturnUrl]);
 
-  const subject=enrolledSubjects.find(s=>s.code===selectedSubject);
-  const selectedTopic=subject?.topics.find(t=>t.slug===selectedTopicSlug||t.aliases.some(a=>a.toLowerCase()===selectedTopicSlug?.toLowerCase()));
-  const available=selectedTopicSlug ? selectedTopic?.available??0 : subject?.available??0;
-  const invalidSelection=!subject || Boolean(selectedTopicSlug&&!selectedTopic);
-  function writeUrl(nextSubject:string,nextTopic?:string,nextSession?:string){const params=new URLSearchParams({subject:nextSubject});if(nextTopic)params.set('topic',nextTopic);if(nextSession)params.set('session',nextSession);router.replace('/practice/?'+params.toString(),{scroll:false});}
-  useEffect(()=>{setSelectedSubject(initialSubjectCode?.toUpperCase()??enrolledSubjects[0]?.code??'');setSelectedTopicSlug(initialTopicSlug);},[initialSubjectCode,initialTopicSlug,enrolledSubjects]);
-  useEffect(()=>{
-    if(!initialSessionId||initialSessionId===currentSessionRef.current)return;
-    let active=true;setIsLoading(true);setErrorMessage(null);
-    void resumePracticeSession(initialSessionId).then(result=>{if(!active)return;currentSessionRef.current=result.sessionId;setSessionId(result.sessionId);setQuestions(result.questions);const feedback=Object.fromEntries((result.answers??[]).filter(a=>a.feedback).map(a=>[a.questionId,a.feedback!]));setSavedFeedback(feedback);setScore(Object.values(feedback).filter(f=>f.isCorrect).length);const first=result.questions.findIndex(q=>!feedback[q.id]);setCurrentIndex(first<0?Math.max(0,result.questions.length-1):first);setIsCompleted(result.status==='completed');setAnswerResult(first<0?feedback[result.questions[result.questions.length-1]?.id]??null:null);setSelectedOption(null);if(result.status!=='completed'&&(result.status==='expired'||(result.expiresAt&&new Date(result.expiresAt).getTime()<=Date.now()))){setQuestions([]);setErrorMessage('This practice session has ended. Choose a new session when your allowance permits.');}}).catch(error=>{if(active)setErrorMessage(error instanceof Error?error.message:'Unable to resume practice.');}).finally(()=>{if(active)setIsLoading(false);});return()=>{active=false;};
-  },[initialSessionId]);
-  const startPractice=async()=>{
-    setIsLoading(true);setErrorMessage(null);
-    try{const result=await getPracticeQuestions(selectedSubject,selectedTopic?.slug,questionCount);currentSessionRef.current=result.sessionId;setSessionId(result.sessionId);setQuestions(result.questions);setCurrentIndex(0);setSavedFeedback({});setSelectedOption(null);setAnswerResult(null);setScore(0);setIsCompleted(false);writeUrl(selectedSubject,selectedTopic?.slug,result.sessionId);}
-    catch(error){setErrorMessage(error instanceof Error?error.message:'Unable to issue practice.');}finally{setIsLoading(false);}
+  const subject = sortedEnrolledSubjects.find(
+    (s) => s?.code && selectedSubject && s.code.toUpperCase() === selectedSubject.toUpperCase()
+  );
+
+  const selectedTopic = useMemo(() => {
+    if (!selectedTopicSlug || !subject?.topics || !Array.isArray(subject.topics)) {
+      return undefined;
+    }
+    const cleanTarget = selectedTopicSlug.trim().toLowerCase();
+    return subject.topics.find((t) => {
+      if (!t) return false;
+      if (t.slug && t.slug.toLowerCase() === cleanTarget) {
+        return true;
+      }
+      if (t.title && t.title.toLowerCase() === cleanTarget) {
+        return true;
+      }
+      if (Array.isArray(t.aliases)) {
+        return t.aliases.some(
+          (a) => typeof a === "string" && a.trim().toLowerCase() === cleanTarget
+        );
+      }
+      return false;
+    });
+  }, [subject, selectedTopicSlug]);
+
+  const available = selectedTopicSlug ? (selectedTopic?.available ?? 0) : (subject?.available ?? 0);
+  const invalidSelection = !subject || Boolean(selectedTopicSlug && !selectedTopic);
+
+  function writeUrl(nextSubject: string, nextTopic?: string, nextSession?: string) {
+    const params = new URLSearchParams({ subject: nextSubject });
+    if (nextTopic) params.set('topic', nextTopic);
+    if (nextSession) params.set('session', nextSession);
+    if (effectiveReturnUrl) params.set('returnUrl', effectiveReturnUrl);
+    if (studySubject) params.set('studySubject', studySubject);
+    if (studyTopic) params.set('studyTopic', studyTopic);
+    router.replace('/practice/?' + params.toString(), { scroll: false });
+  }
+
+  useEffect(() => {
+    if (initialSubjectCode) {
+      setSelectedSubject(initialSubjectCode.toUpperCase());
+    }
+    if (initialTopicSlug) {
+      setSelectedTopicSlug(initialTopicSlug);
+    }
+  }, [initialSubjectCode, initialTopicSlug]);
+
+  useEffect(() => {
+    if (!initialSessionId || initialSessionId === currentSessionRef.current) return;
+    let active = true;
+    setIsLoading(true);
+    setErrorMessage(null);
+    void resumePracticeSession(initialSessionId)
+      .then((result) => {
+        if (!active) return;
+        currentSessionRef.current = result.sessionId;
+        setSessionId(result.sessionId);
+        setQuestions(result.questions);
+        const feedback = Object.fromEntries((result.answers ?? []).filter((a) => a.feedback).map((a) => [a.questionId, a.feedback!]));
+        setSavedFeedback(feedback);
+        setScore(Object.values(feedback).filter((f) => f.isCorrect).length);
+        const first = result.questions.findIndex((q) => !feedback[q.id]);
+        setCurrentIndex(first < 0 ? Math.max(0, result.questions.length - 1) : first);
+        setIsCompleted(result.status === 'completed');
+        setAnswerResult(first < 0 ? feedback[result.questions[result.questions.length - 1]?.id] ?? null : null);
+        setSelectedOption(null);
+        if (result.status !== 'completed' && (result.status === 'expired' || (result.expiresAt && new Date(result.expiresAt).getTime() <= Date.now()))) {
+          setQuestions([]);
+          setErrorMessage('This practice session has ended. Choose a new session when your allowance permits.');
+        }
+      })
+      .catch((error) => {
+        if (active) setErrorMessage(error instanceof Error ? error.message : 'Unable to resume practice.');
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [initialSessionId]);
+
+  const startPractice = async (overrideCount?: number) => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    const countToIssue = (typeof overrideCount === "number" && overrideCount > 0) ? overrideCount : questionCount;
+    const targetTopicSlug = selectedTopic?.slug || selectedTopicSlug || undefined;
+    try {
+      const result = await getPracticeQuestions(selectedSubject, targetTopicSlug, countToIssue);
+      currentSessionRef.current = result.sessionId;
+      setSessionId(result.sessionId);
+      setQuestions(result.questions || []);
+      setCurrentIndex(0);
+      setSavedFeedback({});
+      setSelectedOption(null);
+      setAnswerResult(null);
+      setScore(0);
+      setIsCompleted(false);
+      writeUrl(selectedSubject, targetTopicSlug, result.sessionId);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Unable to issue practice.');
+    } finally {
+      setIsLoading(false);
+    }
   };
-  async function endPractice() {
+
+  // Automatically launch 5-question practice session if user arrived with autostart=true
+  useEffect(() => {
+    if (!autoStart || autoStartedRef.current) return;
+    if (!selectedSubject) return;
+    if (questions.length > 0 || isLoading || sessionId || initialSessionId) return;
+
+    autoStartedRef.current = true;
+    void startPractice(initialCount || 5);
+  }, [autoStart, selectedSubject, selectedTopic, selectedTopicSlug, questions.length, isLoading, sessionId, initialSessionId, initialCount]);
+
+  async function endPractice(andNavigateBack = false) {
     setIsSubmitting(true);
     try {
       if (sessionId) {
@@ -165,9 +319,13 @@ export function PracticeClient({
       setQuestions([]);
       currentSessionRef.current = null;
       setSessionId(null);
-      writeUrl(selectedSubject, selectedTopic?.slug);
       refreshCatalogue();
       setIsSubmitting(false);
+      if (andNavigateBack && effectiveReturnUrl) {
+        router.push(effectiveReturnUrl);
+      } else {
+        writeUrl(selectedSubject, selectedTopic?.slug);
+      }
     }
   }
   endPracticeRef.current = endPractice;
@@ -245,6 +403,22 @@ export function PracticeClient({
 
   // 1. PRACTICE SETUP SCREEN
   if (questions.length === 0 || isCompleted) {
+    if (isLoading && autoStart && !isCompleted) {
+      return (
+        <div className="max-w-2xl mx-auto py-24 text-center space-y-4">
+          <div className="mx-auto size-14 rounded-2xl bg-emerald-50 text-[#116149] flex items-center justify-center animate-pulse shadow-xs border border-emerald-100">
+            <Layers size={28} />
+          </div>
+          <h3 className="text-lg font-bold text-slate-900">
+            Launching Practice Session...
+          </h3>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            Preparing 5 targeted questions directly from the question bank.
+          </p>
+        </div>
+      );
+    }
+
     if (isCompleted) {
       const percentage = Math.round((score / questions.length) * 100);
       return (
@@ -302,6 +476,15 @@ export function PracticeClient({
               }
             />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              {effectiveReturnUrl && (
+                <Link
+                  href={effectiveReturnUrl}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#0e523e] transition-colors shadow-sm"
+                >
+                  <ArrowLeft size={16} />
+                  <span>Return to Study Note</span>
+                </Link>
+              )}
               {isPremium ? (
                 <button
                   onClick={() => {
@@ -331,7 +514,11 @@ export function PracticeClient({
               )}
               <Link
                 href="/dashboard"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0e523e] transition-colors"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
+                  effectiveReturnUrl
+                    ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                    : "bg-[#116149] text-white hover:bg-[#0e523e]"
+                }`}
               >
                 Return to Dashboard <ArrowRight size={16} />
               </Link>
@@ -368,7 +555,7 @@ export function PracticeClient({
               </p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-              {enrolledSubjects.length} enrolled subjects
+              {sortedEnrolledSubjects.length} enrolled subjects
             </span>
           </div>
 
@@ -386,7 +573,7 @@ export function PracticeClient({
               1. Choose Subject
             </label>
             <div className="grid gap-2.5 sm:grid-cols-2">
-              {enrolledSubjects.map((sub) => {
+              {sortedEnrolledSubjects.map((sub) => {
                 const isSelected = selectedSubject === sub.code;
                 return (
                   <button
@@ -422,7 +609,7 @@ export function PracticeClient({
             <select id="practice-topic" aria-describedby="practice-topic-evidence" value={selectedTopic?.slug??selectedTopicSlug??''} onChange={e=>{const value=e.target.value||undefined;setSelectedTopicSlug(value);writeUrl(selectedSubject,value);}} className="min-h-12 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm">
               <option value="">All topics</option>
               {selectedTopicSlug&&!selectedTopic&&<option value={selectedTopicSlug}>Requested topic unavailable — choose another</option>}
-              {[...(subject?.topics??[])].filter(t=>t.id===selectedTopic?.id||t.title.toLowerCase().includes(topicSearch.toLowerCase())).sort(topicOrder).map(t=><option key={t.id} value={t.slug}>{t.title} · {evidenceLabel(t)}</option>)}
+              {[...(subject?.topics??[])].filter(t=>t && (t.id===selectedTopic?.id||(t.title||'').toLowerCase().includes((topicSearch||'').toLowerCase()))).sort(topicOrder).map(t=><option key={t.id} value={t.slug}>{t.title || 'Untitled topic'} · {evidenceLabel(t)}</option>)}
             </select>
             <p id="practice-topic-evidence" className="mt-2 text-xs leading-relaxed text-slate-500">{selectedTopic ? <><span className="font-medium text-slate-700">{selectedTopic.title}</span>{" · "}{evidenceLabel(selectedTopic)}</> : "Strength comes from your saved answers. Topics without evidence appear last."}</p>
             {invalidSelection&&<p role="alert" className="mt-2 text-sm text-red-700">This link does not match an active enrolled subject and topic. Choose a valid selection.</p>}
@@ -481,7 +668,7 @@ export function PracticeClient({
           ) : (
             <button
               type="button"
-              onClick={startPractice}
+              onClick={() => void startPractice()}
               disabled={isLoading||invalidSelection||available<questionCount||Boolean(activeSessionId)}
               className="w-full flex items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-4 text-sm font-semibold text-white shadow-sm hover:bg-[#0e523e] transition-all cursor-pointer disabled:opacity-50"
             >
@@ -510,6 +697,24 @@ export function PracticeClient({
           <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
             {errorMessage}
           </p>
+        </div>
+      )}
+
+      {/* Return to Study Note button when arrived from study */}
+      {effectiveReturnUrl && (
+        <div className="mb-2.5 flex items-center justify-between px-3 sm:px-0">
+          <button
+            type="button"
+            onClick={() => void endPractice(true)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#116149] transition cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-2xs"
+            title="End practice session and return directly to study note"
+          >
+            <ArrowLeft size={14} className="text-[#116149]" />
+            <span>Return to Study Note</span>
+          </button>
+          <span className="text-[11px] text-slate-400 font-medium">
+            Study Practice Check (5 Questions)
+          </span>
         </div>
       )}
 

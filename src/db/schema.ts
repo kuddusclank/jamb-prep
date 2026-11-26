@@ -15,6 +15,8 @@ export const attemptStatusEnum = pgEnum('attempt_status', ['in_progress', 'compl
 export const paymentStatusEnum = pgEnum('payment_status', ['pending', 'success', 'failed']);
 export const referralStatusEnum = pgEnum('referral_status', ['pending', 'qualified']);
 export const rewardStatusEnum = pgEnum('reward_status', ['available', 'redeemed', 'expired']);
+export const blogPostStatusEnum = pgEnum('blog_post_status', ['draft', 'published', 'archived']);
+export const blogCategoryEnum = pgEnum('blog_category', ['news', 'solution', 'tips', 'guide']);
 
 // ==========================================
 // 1. User Profiles & Academic Preferences
@@ -600,4 +602,31 @@ export const schoolMocks = pgTable('school_mocks', {
 }, (table) => [
   index('school_mocks_school_status_idx').on(table.schoolId, table.status),
   index('school_mocks_school_created_idx').on(table.schoolId, table.createdAt),
+]).enableRLS();
+
+// ==========================================
+// 12. Blog & Editorial News Engine
+// ==========================================
+export const blogPosts = pgTable('blog_posts', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  title: text('title').notNull(),
+  slug: text('slug').notNull().unique(),
+  excerpt: text('excerpt').notNull(),
+  content: text('content').notNull(), // Markdown + KaTeX math
+  category: blogCategoryEnum('category').notNull(),
+  status: blogPostStatusEnum('status').default('draft').notNull(),
+  featuredImage: text('featured_image'),
+  authorId: uuid('author_id').references(() => profiles.id, { onDelete: 'set null' }),
+  isPinned: boolean('is_pinned').default(false).notNull(), // Pinned student dashboard announcement
+  targetSubjectId: uuid('target_subject_id').references(() => subjects.id, { onDelete: 'set null' }),
+  readingTimeMinutes: integer('reading_time_minutes').default(3).notNull(),
+  viewsCount: integer('views_count').default(0).notNull(),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  uniqueIndex('blog_posts_slug_idx').on(table.slug),
+  index('blog_posts_status_published_idx').on(table.status, table.publishedAt),
+  index('blog_posts_category_idx').on(table.category),
+  index('blog_posts_pinned_idx').on(table.isPinned),
 ]).enableRLS();

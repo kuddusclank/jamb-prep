@@ -67,6 +67,7 @@ import { OfflineGatedNotice } from "./offline-gated-notice";
 import { getOfflineProfile, isOfflineAccessValid, saveOfflineProfile } from "@/lib/offline/offline-profile-cache";
 import { useNetworkStatus, isNetworkOrTimeoutError } from "@/lib/offline/network-state";
 import { MorningReminderPrompt } from "@/components/morning-reminder-prompt";
+import { StudentNewsCard } from "@/components/dashboard/student-news-card";
 
 export default function DashboardPage() {
   const resource = useApiResource<DashboardData>('/api/v1/dashboard');
@@ -211,6 +212,9 @@ export default function DashboardPage() {
       {/* Main Content Area */}
       <main className="shell section-space">
         <div className="max-w-5xl mx-auto space-y-8">
+
+          {/* Dismissible Student Announcement / News Card */}
+          <StudentNewsCard />
 
           {/* Welcome & Target Strip */}
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 border-b border-slate-200 pb-6">
@@ -448,7 +452,7 @@ export default function DashboardPage() {
 
                       <div className="mt-4 pt-3 border-t border-slate-100">
                         <Link
-                          href={`/practice?subject=${item.subjectCode}&topic=${item.topicSlug}`}
+                          href={`/practice?subject=${item.subjectCode}&topic=${item.topicSlug}&autostart=true&count=5&returnUrl=/dashboard`}
                           className="text-xs font-semibold text-[#116149] hover:text-[#0b4936] flex items-center justify-between group"
                         >
                           <span>Practice this topic</span>

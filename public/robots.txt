@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /blog/
+Allow: /blog/*
+Allow: /study/
+Allow: /study/*
 Allow: /combinations/
 Allow: /pricing/
 Allow: /schools/

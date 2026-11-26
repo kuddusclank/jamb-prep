@@ -199,6 +199,9 @@ export default function Home() {
               <Link href="/pricing" className="hover:text-[#116149] font-medium transition-colors">
                 Pricing
               </Link>
+              <Link href="/blog" className="hover:text-[#116149] font-medium transition-colors">
+                Blog
+              </Link>
               {!isPremium && (
                 <Link href="/referrals" className="text-amber-800 font-semibold hover:text-amber-900 flex items-center gap-1 text-xs">
                   50% Off
@@ -213,6 +216,7 @@ export default function Home() {
               </Link>
               <a href="#how-it-works" className="hover:text-[#116149] transition-colors">How it works</a>
               <a href="#pricing" className="hover:text-[#116149] transition-colors">Pricing</a>
+              <Link href="/blog" className="hover:text-[#116149] transition-colors">Blog</Link>
               <a href="#faq" className="hover:text-[#116149] transition-colors">FAQs</a>
               <Link href="/schools" className="hover:text-[#116149] font-medium text-[#116149] transition-colors">For Schools</Link>
             </nav>
