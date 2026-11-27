@@ -42,6 +42,7 @@ import { useWorkspaceFocus } from "@/components/study-workspace-context";
 
 import { PageHeader } from "@/components/page-header";
 import { useRouter } from "next/navigation";
+import { getStudyNoteUrl } from "@/lib/study/study-practice-bridge";
 import type { PracticeSubject, PracticeTopic } from "@/lib/api/practice-dtos";
 type SubjectOption = PracticeSubject;
 function evidenceLabel(value?: { sampleSize?: number; accuracy?: number | null; strength?: string }) {
@@ -392,6 +393,32 @@ export function PracticeClient({
 
   const currentQ = questions[currentIndex];
 
+  const targetStudyNoteUrl = useMemo(() => {
+    return getStudyNoteUrl(
+      selectedSubject || currentQ?.subjectCode || initialSubjectCode,
+      selectedTopicSlug || selectedTopic?.slug || currentQ?.topicTitle || initialTopicSlug,
+      studyTopic,
+      studySubject
+    );
+  }, [selectedSubject, selectedTopicSlug, selectedTopic, currentQ?.topicTitle, currentQ?.subjectCode, initialSubjectCode, initialTopicSlug, studyTopic, studySubject]);
+
+  async function goToStudyNotes() {
+    setIsSubmitting(true);
+    try {
+      if (sessionId) {
+        await finishPracticeSession(sessionId, true);
+      }
+    } catch {
+      // non-blocking
+    } finally {
+      setQuestions([]);
+      currentSessionRef.current = null;
+      setSessionId(null);
+      setIsSubmitting(false);
+      window.location.href = targetStudyNoteUrl;
+    }
+  }
+
   // Scroll to top whenever a new question is loaded into view
   useEffect(() => {
     if (questions.length > 0 && currentQ) {
@@ -476,7 +503,7 @@ export function PracticeClient({
             />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
-                href={effectiveReturnUrl || (selectedSubject ? `/study/?subject=${encodeURIComponent(selectedSubject)}` : "/study/")}
+                href={targetStudyNoteUrl}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0e523e] transition-colors shadow-sm"
               >
                 <BookOpen size={16} />
@@ -685,23 +712,21 @@ export function PracticeClient({
         </div>
       )}
 
-      {/* Return to Study Note button when arrived from study */}
-      {effectiveReturnUrl && (
-        <div className="mb-2.5 flex items-center justify-between px-3 sm:px-0">
-          <button
-            type="button"
-            onClick={() => void endPractice(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#116149] transition cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-slate-200/90 shadow-2xs"
-            title="End practice session and return directly to study note"
-          >
-            <ArrowLeft size={14} className="text-[#116149]" />
-            <span>Notes</span>
-          </button>
-          <span className="text-[11px] text-slate-400 font-medium">
-            Study Practice Check (5 Questions)
-          </span>
-        </div>
-      )}
+      {/* Link to study notes for the active topic */}
+      <div className="mb-2.5 flex items-center justify-between px-3 sm:px-0">
+        <button
+          type="button"
+          onClick={() => void goToStudyNotes()}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#116149] transition cursor-pointer bg-white px-3.5 py-1.5 rounded-xl border border-slate-200/90 shadow-2xs hover:border-emerald-300"
+          title="Open study notes for this topic"
+        >
+          <BookOpen size={14} className="text-[#116149]" />
+          <span>Notes</span>
+        </button>
+        <span className="text-[11px] text-slate-400 font-medium">
+          Study Practice Check (5 Questions)
+        </span>
+      </div>
 
       {/* Top Question Metadata Card (glued to top on mobile, borderless full width) */}
       <div className="bg-white border-b sm:border border-slate-200/90 rounded-none sm:rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-none sm:shadow-2xs sticky top-14 z-20 sm:static sm:mb-3">

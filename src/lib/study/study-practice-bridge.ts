@@ -1,3 +1,5 @@
+import rawStudyData from "./study-data.json";
+
 // Auto-generated bridge mapping study topics to active question bank practice topics
 export interface StudyPracticeTopicTarget {
   practiceSlug: string;
@@ -1491,4 +1493,89 @@ export function buildPracticeUrl(
   }
 
   return "/practice/?" + params.toString();
+}
+
+export function getStudyNoteUrl(
+  subjectCode?: string,
+  topicSlugOrTitle?: string,
+  studyTopicSlug?: string,
+  studySubjectCode?: string
+): string {
+  const subj = (studySubjectCode || subjectCode || "ENG").toUpperCase();
+  if (studyTopicSlug) {
+    return `/study/?subject=${encodeURIComponent(subj)}&topic=${encodeURIComponent(studyTopicSlug)}`;
+  }
+  if (topicSlugOrTitle) {
+    const cleanSlug = topicSlugOrTitle.toLowerCase().trim();
+    const cleanTarget = topicSlugOrTitle.toLowerCase().replace(/[-_()]/g, " ").trim();
+
+    const studySub = (rawStudyData as Array<{ code: string; topics: Array<{ slug: string; title: string }> }>).find(
+      (s) => s.code.toUpperCase() === subj
+    );
+    if (studySub && Array.isArray(studySub.topics)) {
+      // 1. Direct slug match in study topics
+      const bySlug = studySub.topics.find((t) => t.slug.toLowerCase() === cleanSlug);
+      if (bySlug) return `/study/?subject=${encodeURIComponent(subj)}&topic=${encodeURIComponent(bySlug.slug)}`;
+
+      // 2. High-specificity subject-aware domain heuristics (covers top tested JAMB sections)
+      if (subj === "ENG") {
+        if (cleanTarget.includes("novel") || cleanTarget.includes("lekki") || cleanTarget.includes("headmaster")) {
+          return `/study/?subject=ENG&topic=what-candidates-must-master-for-the-prescribed-novel`;
+        }
+        if (cleanTarget.includes("comprehension") || cleanTarget.includes("passage")) {
+          return `/study/?subject=ENG&topic=the-anatomy-of-a-jamb-passage`;
+        }
+        if (cleanTarget.includes("cloze")) {
+          return `/study/?subject=ENG&topic=what-is-a-cloze-test`;
+        }
+        if (cleanTarget.includes("lexis") || cleanTarget.includes("structure") || cleanTarget.includes("concord")) {
+          return `/study/?subject=ENG&topic=the-12-mandatory-rules-of-concord-for-utme`;
+        }
+        if (cleanTarget.includes("antonym")) {
+          return `/study/?subject=ENG&topic=key-high-frequency-antonyms-pairs-in-utme`;
+        }
+        if (cleanTarget.includes("synonym")) {
+          return `/study/?subject=ENG&topic=high-frequency-jamb-synonyms-list`;
+        }
+        if (cleanTarget.includes("stress")) {
+          return `/study/?subject=ENG&topic=how-emphatic-stress-is-tested-in-jamb`;
+        }
+        if (cleanTarget.includes("consonant")) {
+          return `/study/?subject=ENG&topic=tricky-consonant-identifications`;
+        }
+        if (cleanTarget.includes("vowel")) {
+          return `/study/?subject=ENG&topic=the-12-pure-vowels-monophthongs`;
+        }
+        if (cleanTarget.includes("idiom") || cleanTarget.includes("figurative")) {
+          return `/study/?subject=ENG&topic=essential-idioms-figurative-expressions-for-utme`;
+        }
+      }
+
+      // 3. Exact or substring title match
+      const byTitle = studySub.topics.find((t) => {
+        const titleLower = t.title.toLowerCase();
+        return titleLower.includes(cleanTarget) || cleanTarget.includes(titleLower);
+      });
+      if (byTitle) return `/study/?subject=${encodeURIComponent(subj)}&topic=${encodeURIComponent(byTitle.slug)}`;
+
+      // 4. Keyword matching
+      const keywords = cleanTarget.split(" ").filter((w) => w.length > 3 && !["the", "and", "for", "with", "from"].includes(w));
+      const byKeyword = studySub.topics.find((t) => {
+        const titleLower = t.title.toLowerCase();
+        return keywords.some((kw) => titleLower.includes(kw));
+      });
+      if (byKeyword) return `/study/?subject=${encodeURIComponent(subj)}&topic=${encodeURIComponent(byKeyword.slug)}`;
+    }
+
+    // 5. Syllabus bridge reverse lookup
+    const subMap = STUDY_TO_PRACTICE_MAP[subj] || (subj === "ARB" ? STUDY_TO_PRACTICE_MAP["ARA"] : null);
+    if (subMap) {
+      for (const [sSlug, target] of Object.entries(subMap)) {
+        if (target.practiceSlug && target.practiceSlug.toLowerCase() === cleanSlug) {
+          return `/study/?subject=${encodeURIComponent(subj)}&topic=${encodeURIComponent(sSlug)}`;
+        }
+      }
+    }
+  }
+  return `/study/?subject=${encodeURIComponent(subj)}`;
 }
