@@ -177,11 +177,11 @@ export function CombinationPromptDialog() {
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="combo-prompt-title"
       aria-describedby="combo-prompt-desc"
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-emerald-950/15 bg-white p-6 sm:p-8 text-[#092E28] shadow-2xl backdrop:bg-slate-950/55 backdrop:backdrop-blur-xs"
+      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-emerald-950/15 bg-white p-5 sm:p-7 text-[#092E28] shadow-2xl backdrop:bg-slate-950/55 backdrop:backdrop-blur-xs"
     >
-      <div className="flex items-start justify-between gap-3 mb-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f4ee] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0b4936]">
-          <Compass size={13} /> Official JAMB IBASS Brochure Guide
+      <div className="flex items-start justify-between gap-3 mb-3.5">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f4ee] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#0b4936]">
+          <Compass size={12} /> Official JAMB IBASS Guide
         </span>
         <button
           type="button"
@@ -193,12 +193,12 @@ export function CombinationPromptDialog() {
         </button>
       </div>
 
-      <h2 id="combo-prompt-title" className="text-2xl font-extrabold tracking-tight text-slate-950">
-        Don&rsquo;t know your JAMB subject combination?
+      <h2 id="combo-prompt-title" className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">
+        Don&rsquo;t know your JAMB combination?
       </h2>
 
-      <p id="combo-prompt-desc" className="mt-2.5 text-sm leading-relaxed text-slate-600">
-        Enter your dream university, polytechnic, or college course to get your official 4 UTME subjects, flexible elective options, and competitive target score before you start practicing.
+      <p id="combo-prompt-desc" className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+        Enter your dream course to get your official 4 UTME subjects, flexible elective options, and target score before you start practicing.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-1.5">
