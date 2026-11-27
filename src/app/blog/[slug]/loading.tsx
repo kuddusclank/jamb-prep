@@ -52,7 +52,7 @@ export default function BlogArticleLoading() {
         </div>
 
         {/* Article Body Skeleton */}
-        <div className="rounded-3xl border border-zinc-200/60 bg-white p-6 sm:p-10 space-y-6">
+        <div className="rounded-3xl border border-zinc-200/60 bg-white px-5 py-6 sm:px-8 sm:py-8 space-y-6">
           <div className="space-y-2.5">
             <div className="h-4 w-full rounded bg-zinc-100" />
             <div className="h-4 w-full rounded bg-zinc-100" />

@@ -172,38 +172,39 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
     <div className={`space-y-5 text-zinc-700 text-[15px] sm:text-base leading-relaxed ${className}`}>
       {blocks.map((block, idx) => {
         const text = block.content;
+        const isFirst = idx === 0;
 
         // 1. Horizontal Rule
         if (block.type === "hr") {
-          return <hr key={idx} className="my-8 border-zinc-200/60" />;
+          return <hr key={idx} className={`${isFirst ? "mt-0 mb-8" : "my-8"} border-zinc-200/60`} />;
         }
 
         // 2. Headings
         if (block.type === "heading") {
           if (text.startsWith("#### ")) {
             return (
-              <h4 key={idx} className="text-sm sm:text-base font-bold text-zinc-800 mt-5 mb-1.5 tracking-tight">
+              <h4 key={idx} className={`text-sm sm:text-base font-bold text-zinc-800 ${isFirst ? "mt-0" : "mt-5"} mb-1.5 tracking-tight`}>
                 <MathRenderer content={text.slice(5).trim()} />
               </h4>
             );
           }
           if (text.startsWith("### ")) {
             return (
-              <h3 key={idx} className="text-base sm:text-lg font-bold text-[#092E28] mt-6 mb-2 tracking-tight">
+              <h3 key={idx} className={`text-base sm:text-lg font-bold text-[#092E28] ${isFirst ? "mt-0" : "mt-6"} mb-2 tracking-tight`}>
                 <MathRenderer content={text.slice(4).trim()} />
               </h3>
             );
           }
           if (text.startsWith("## ")) {
             return (
-              <h2 key={idx} className="text-xl sm:text-2xl font-bold text-[#092E28] mt-8 mb-3 tracking-tight border-b border-zinc-100 pb-2">
+              <h2 key={idx} className={`text-xl sm:text-2xl font-bold text-[#092E28] ${isFirst ? "mt-0" : "mt-8"} mb-3 tracking-tight border-b border-zinc-100 pb-2`}>
                 <MathRenderer content={text.slice(3).trim()} />
               </h2>
             );
           }
           if (text.startsWith("# ")) {
             return (
-              <h1 key={idx} className="text-2xl sm:text-3xl font-extrabold text-[#092E28] mt-8 mb-4 tracking-tight border-b border-zinc-100 pb-2">
+              <h1 key={idx} className={`text-2xl sm:text-3xl font-extrabold text-[#092E28] ${isFirst ? "mt-0" : "mt-8"} mb-4 tracking-tight border-b border-zinc-100 pb-2`}>
                 <MathRenderer content={text.slice(2).trim()} />
               </h1>
             );
@@ -225,7 +226,7 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
             return (
               <blockquote
                 key={idx}
-                className="my-5 rounded-2xl border-l-4 border-[#116149] bg-zinc-50/80 border-y border-r border-zinc-200/50 p-4 sm:p-5 text-zinc-700 leading-relaxed shadow-xs"
+                className={`${isFirst ? "mt-0 mb-5" : "my-5"} rounded-2xl border-l-4 border-[#116149] bg-zinc-50/80 border-y border-r border-zinc-200/50 p-4 sm:p-5 text-zinc-700 leading-relaxed shadow-xs`}
               >
                 <MathRenderer content={bodyText} />
               </blockquote>
@@ -235,7 +236,7 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
           return (
             <div
               key={idx}
-              className="my-5 rounded-2xl border-l-4 border-[#116149] bg-emerald-50/30 border-y border-r border-zinc-200/50 p-4 sm:p-5 shadow-xs"
+              className={`${isFirst ? "mt-0 mb-5" : "my-5"} rounded-2xl border-l-4 border-[#116149] bg-emerald-50/30 border-y border-r border-zinc-200/50 p-4 sm:p-5 shadow-xs`}
             >
               <div className="flex items-center gap-2 mb-2">
                 {isImportant && <AlertCircle size={16} className="text-amber-700 shrink-0" />}
@@ -272,7 +273,7 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
             );
 
             return (
-              <div key={idx} className="my-5 overflow-x-auto rounded-2xl border border-zinc-200/60 bg-white shadow-xs">
+              <div key={idx} className={`${isFirst ? "mt-0 mb-5" : "my-5"} overflow-x-auto rounded-2xl border border-zinc-200/60 bg-white shadow-xs`}>
                 <table className="w-full text-left text-sm border-collapse">
                   <thead className="bg-zinc-50/80 text-zinc-800 font-semibold border-b border-zinc-200/60">
                     <tr>
@@ -307,7 +308,7 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
           return (
             <pre
               key={idx}
-              className="my-4 rounded-2xl border border-zinc-800 bg-zinc-900 text-zinc-100 p-4 font-mono text-xs sm:text-sm overflow-x-auto"
+              className={`${isFirst ? "mt-0 mb-4" : "my-4"} rounded-2xl border border-zinc-800 bg-zinc-900 text-zinc-100 p-4 font-mono text-xs sm:text-sm overflow-x-auto`}
             >
               <code>{code}</code>
             </pre>
@@ -322,7 +323,7 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
             .filter((parsed) => Boolean(parsed.mainLine));
 
           return (
-            <ul key={idx} className="my-3 space-y-2.5 text-zinc-700">
+            <ul key={idx} className={`${isFirst ? "mt-0 mb-3" : "my-3"} space-y-2.5 text-zinc-700`}>
               {validItems.map((item, itemIdx) => {
                 return (
                   <li key={itemIdx} className="flex items-start gap-2.5 leading-relaxed">
@@ -367,7 +368,7 @@ export function StudyContentRenderer({ content, className = "" }: StudyContentRe
             .filter((parsed) => Boolean(parsed.mainLine));
 
           return (
-            <ol key={idx} className="my-3 space-y-2.5 text-zinc-700">
+            <ol key={idx} className={`${isFirst ? "mt-0 mb-3" : "my-3"} space-y-2.5 text-zinc-700`}>
               {validItems.map((item, itemIdx) => {
                 return (
                   <li key={itemIdx} className="flex items-start gap-2.5 leading-relaxed">

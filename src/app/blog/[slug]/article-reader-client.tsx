@@ -208,7 +208,7 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
         </div>
 
         {/* Article Body with Markdown + KaTeX Math Rendering */}
-        <article className="rounded-3xl border border-zinc-200/60 bg-white p-6 sm:p-10 shadow-xs">
+        <article className="rounded-3xl border border-zinc-200/60 bg-white px-5 py-6 sm:px-8 sm:py-8 shadow-xs">
           <StudyContentRenderer content={post.content} />
 
           {/* Bottom Share Bar */}
