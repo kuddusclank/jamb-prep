@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 import PwaProvider from "@/components/pwa-provider";
@@ -73,6 +74,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full scroll-smooth">
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18548324491"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-aw-18548324491" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18548324491');
+          `}
+        </Script>
+      </head>
       <body className="min-h-full flex flex-col antialiased bg-[#F6F8F5] text-[#092E28]">
         <script
           type="application/ld+json"

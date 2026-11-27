@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BrandMark } from "@/components/brand-mark";
 import { createClient } from "@/lib/supabase/client";
+import { trackGoogleAdsPurchase } from "@/lib/analytics/google-ads";
 import { 
   CheckCircle2, 
   XCircle, 
@@ -106,6 +107,10 @@ export function SchoolVerifyClient() {
         if (verifyData && verifyData.success) {
           setResult(verifyData);
           setLoading(false);
+          trackGoogleAdsPurchase(
+            verifyData.order?.reference || reference,
+            verifyData.order?.totalAmountKobo ? verifyData.order.totalAmountKobo / 100 : undefined
+          );
         } else {
           setError(failureMessage || "Transaction was cancelled or not confirmed by Paystack. No licences have been granted.");
           setLoading(false);

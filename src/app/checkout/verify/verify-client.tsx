@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { verifyPaystackPaymentAction, VerifyPaymentResult } from "@/lib/client-actions";
 import { CheckCircle2, XCircle, Loader2, ArrowRight, BookOpen, ShieldCheck } from "lucide-react";
 import Link from "@/components/pending-link";
+import { trackGoogleAdsPurchase } from "@/lib/analytics/google-ads";
 
 interface VerifyClientProps {
   reference: string;
@@ -23,6 +24,9 @@ export function VerifyClient({ reference }: VerifyClientProps) {
         if (isMounted) {
           setResult(res);
           setLoading(false);
+          if (res && res.success) {
+            trackGoogleAdsPurchase(reference);
+          }
         }
       } catch (err: any) {
         if (isMounted) {
