@@ -60,7 +60,7 @@ export class FreeDictionaryService {
     try {
       const primaryEntry = await this.fetchWithTimeout(
         `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
-        3500
+        6500
       );
 
       if (primaryEntry && Array.isArray(primaryEntry) && primaryEntry.length > 0) {
@@ -127,7 +127,7 @@ export class FreeDictionaryService {
   private static async fetchFromDatamuse(word: string): Promise<UtmeWordEntry | null> {
     const data = await this.fetchWithTimeout(
       `https://api.datamuse.com/words?sp=${encodeURIComponent(word)}&md=dpsf&max=1`,
-      3500
+      5000
     );
 
     if (!Array.isArray(data) || data.length === 0) return null;
@@ -219,7 +219,7 @@ export class FreeDictionaryService {
   private static async fetchFromWiktionary(word: string): Promise<UtmeWordEntry | null> {
     const data = await this.fetchWithTimeout(
       `https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`,
-      3500
+      5000
     );
 
     if (!data || !Array.isArray(data.en) || data.en.length === 0) return null;

@@ -7,18 +7,42 @@ const SAVED_WORDS_KEY = 'jambprep_user_saved_words_v1';
 export class DictionaryService {
   /**
    * Search local lexicon by query string (matches word, definition, or synonyms)
+   * Ranked: exact word match > starts with > word includes > definition/synonym match
    */
   static searchWords(query: string): UtmeWordEntry[] {
     const q = query.trim().toLowerCase();
     if (!q) return UTME_LEXICON.slice(0, 30);
 
-    return UTME_LEXICON.filter((entry) => {
+    const matches = UTME_LEXICON.filter((entry) => {
       return (
         entry.word.toLowerCase().includes(q) ||
         entry.definition.toLowerCase().includes(q) ||
         entry.synonyms.some((s) => s.toLowerCase().includes(q)) ||
         entry.antonyms.some((a) => a.toLowerCase().includes(q))
       );
+    });
+
+    return matches.sort((a, b) => {
+      const aWord = a.word.toLowerCase();
+      const bWord = b.word.toLowerCase();
+
+      // 1. Exact match first
+      if (aWord === q && bWord !== q) return -1;
+      if (bWord === q && aWord !== q) return 1;
+
+      // 2. Starts with query
+      const aStarts = aWord.startsWith(q);
+      const bStarts = bWord.startsWith(q);
+      if (aStarts && !bStarts) return -1;
+      if (bStarts && !aStarts) return 1;
+
+      // 3. Word contains query
+      const aInWord = aWord.includes(q);
+      const bInWord = bWord.includes(q);
+      if (aInWord && !bInWord) return -1;
+      if (bInWord && !aInWord) return 1;
+
+      return 0;
     });
   }
 
