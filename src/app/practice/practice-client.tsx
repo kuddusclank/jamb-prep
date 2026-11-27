@@ -177,7 +177,7 @@ export function PracticeClient({
   const endPracticeRef = useRef<(andNavigateBack?: boolean) => Promise<void>>(async () => {});
 
   useEffect(() => {
-    const isPracticing = questions.length > 0;
+    const isPracticing = questions.length > 0 && !isCompleted;
     setFocusMode(isPracticing);
     if (isPracticing) {
       setOnQuit(() => {
@@ -190,7 +190,7 @@ export function PracticeClient({
       setFocusMode(false);
       setOnQuit(undefined);
     };
-  }, [questions.length, setFocusMode, setOnQuit, effectiveReturnUrl]);
+  }, [questions.length, isCompleted, setFocusMode, setOnQuit, effectiveReturnUrl]);
 
   const subject = sortedEnrolledSubjects.find(
     (s: SubjectOption) => s?.code && selectedSubject && s.code.toUpperCase() === selectedSubject.toUpperCase()
@@ -241,7 +241,7 @@ export function PracticeClient({
   }, [initialSubjectCode, initialTopicSlug]);
 
   useEffect(() => {
-    if (!initialSessionId || initialSessionId === currentSessionRef.current) return;
+    if (isCompleted || !initialSessionId || initialSessionId === currentSessionRef.current) return;
     let active = true;
     setIsLoading(true);
     setErrorMessage(null);
@@ -273,7 +273,7 @@ export function PracticeClient({
     return () => {
       active = false;
     };
-  }, [initialSessionId]);
+  }, [initialSessionId, isCompleted]);
 
   const startPractice = async (overrideCount?: number) => {
     setIsLoading(true);
@@ -301,13 +301,13 @@ export function PracticeClient({
 
   // Automatically launch 5-question practice session if user arrived with autostart=true
   useEffect(() => {
-    if (!autoStart || autoStartedRef.current) return;
+    if (isCompleted || !autoStart || autoStartedRef.current) return;
     if (!selectedSubject) return;
     if (questions.length > 0 || isLoading || sessionId || initialSessionId) return;
 
     autoStartedRef.current = true;
     void startPractice(initialCount || 5);
-  }, [autoStart, selectedSubject, selectedTopic, selectedTopicSlug, questions.length, isLoading, sessionId, initialSessionId, initialCount]);
+  }, [isCompleted, autoStart, selectedSubject, selectedTopic, selectedTopicSlug, questions.length, isLoading, sessionId, initialSessionId, initialCount]);
 
   async function endPractice(andNavigateBack = false) {
     setIsSubmitting(true);
@@ -376,6 +376,9 @@ export function PracticeClient({
       try {
         await finishPracticeSession(sessionId);
         setIsCompleted(true);
+        currentSessionRef.current = null;
+        writeUrl(selectedSubject, selectedTopicSlug, undefined);
+        refreshCatalogue();
         if (typeof window !== "undefined") {
           window.scrollTo({ top: 0, left: 0, behavior: "instant" });
         }
@@ -951,12 +954,17 @@ export function PracticeClient({
           ) : (
             <button
               type="button"
-              disabled={isSubmitting} onClick={()=>void handleNextQuestion()}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-7 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#0e523e] transition-all cursor-pointer"
+              disabled={isSubmitting}
+              onClick={() => void handleNextQuestion()}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-7 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#0e523e] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:pointer-events-none"
             >
               {currentIndex + 1 < questions.length ? (
                 <>
                   Next Question <ArrowRight size={16} />
+                </>
+              ) : isSubmitting ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" /> Completing Session...
                 </>
               ) : (
                 "Finish Session"
