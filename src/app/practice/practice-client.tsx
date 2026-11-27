@@ -427,14 +427,8 @@ export function PracticeClient({
     if (isCompleted) {
       const percentage = Math.round((score / questions.length) * 100);
       return (
-        <div className="max-w-5xl mx-auto space-y-8">
-          <PageHeader
-            badge={{ icon: <Award size={13} />, text: "Practice Session Complete" }}
-            title="Session Performance Summary"
-            subtitle={`You completed ${questions.length} questions in ${currentQ?.subjectName || "Practice Mode"}.`}
-          />
-
-          <div className="rounded-3xl border border-emerald-950/10 bg-white p-6 sm:p-10 shadow-sm text-center max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto py-2 sm:py-6">
+          <div className="rounded-3xl border border-emerald-950/10 bg-white p-6 sm:p-10 shadow-sm text-center">
             <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-emerald-50 text-[#116149] mb-4">
               <Award size={32} />
             </div>
