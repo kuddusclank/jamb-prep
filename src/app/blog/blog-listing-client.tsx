@@ -44,8 +44,6 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
 
   const homeLabel = isAuthenticated ? "Dashboard" : "Home";
 
-  const displayName = identity?.user?.fullName || identity?.user?.email?.split("@")[0] || "Student";
-
   const filteredPosts = initialPosts.filter((post) => {
     if (selectedCategory !== "all" && post.category !== selectedCategory) return false;
     if (searchQuery.trim()) {
@@ -148,23 +146,6 @@ export default function BlogListingClient({ initialPosts }: { initialPosts: Publ
             Verified updates on UTME registration, step-by-step past question breakdowns, 
             prescribed text guides, and high-yield strategies to score 300+ in your exam.
           </p>
-
-          {/* Logged-in Fast Return Banner */}
-          {isAuthenticated && (
-            <div className="pt-2 flex justify-center">
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-4 py-1.5 text-xs font-medium text-emerald-900 hover:bg-emerald-100/80 transition shadow-xs"
-              >
-                <LayoutDashboard size={13} className="text-emerald-700" />
-                <span>Signed in as <strong className="font-semibold text-[#116149]">{displayName}</strong></span>
-                <span className="text-emerald-400">•</span>
-                <span className="font-semibold text-[#116149] flex items-center gap-1">
-                  Back to Dashboard <ArrowRight size={12} />
-                </span>
-              </Link>
-            </div>
-          )}
 
           {/* Real-time Search */}
           <div className="mx-auto max-w-md pt-4">

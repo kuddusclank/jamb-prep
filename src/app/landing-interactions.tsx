@@ -220,7 +220,7 @@ export function CombinationPromptDialog() {
         )}
       </div>
 
-      <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+      <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <button
           type="button"
           onClick={() => {
@@ -228,17 +228,17 @@ export function CombinationPromptDialog() {
             if (dialogRef.current?.open) dialogRef.current.close();
             router.push("/combinations");
           }}
-          className="flex-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0b4936] transition cursor-pointer"
+          className="flex-1 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#116149] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#0b4936] transition cursor-pointer shadow-xs whitespace-nowrap"
         >
-          <span>Find My Course Combination</span>
-          <ArrowRight size={16} />
+          <span>Check Combinations</span>
+          <ArrowRight size={15} />
         </button>
         <button
           type="button"
           onClick={closePrompt}
-          className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 px-5 py-3 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200/90 bg-white px-4 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition cursor-pointer whitespace-nowrap"
         >
-          I already know my subjects
+          I Know Mine
         </button>
       </div>
     </dialog>
