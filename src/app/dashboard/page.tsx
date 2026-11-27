@@ -833,7 +833,7 @@ export default function DashboardPage() {
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">📖 680+ Words & Free Dictionary</span>
+                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">📖 680+ Words & English Dictionary</span>
                 <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">🔊 IPA & Native Audio</span>
                 <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">🎮 4 Games (300 Words Each)</span>
               </div>

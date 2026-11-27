@@ -168,7 +168,7 @@ export function QuickLookupDialog({ isOpen, onClose }: QuickLookupDialogProps) {
                   <Loader2 size={14} className="animate-spin text-[#116149]" />
                   <span>Looking up &ldquo;<strong>{cleanQuery}</strong>&rdquo; in dictionary...</span>
                 </span>
-                <span className="text-[10px] text-emerald-600 font-medium">Free Dictionary API</span>
+                <span className="text-[10px] text-emerald-600 font-medium">Dictionary</span>
               </div>
             )}
 

@@ -103,8 +103,8 @@ export function WordInspectorSheet({ wordEntry, isOpen, onClose }: WordInspector
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#116149] border border-emerald-200">
-              {current.source === "free_dictionary" ? <Globe size={12} /> : <BookOpen size={12} />}
-              {current.source === "free_dictionary" ? "Free Dictionary API" : "UTME Lexicon"}
+              <BookOpen size={12} />
+              {current.source === "free_dictionary" ? "Dictionary" : "UTME Lexicon"}
             </span>
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 capitalize">
               {wordEntry.partOfSpeech}
