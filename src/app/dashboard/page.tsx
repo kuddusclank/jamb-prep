@@ -18,7 +18,8 @@ BookA,
 BookOpen,
 Gamepad2,
 Building2,
-X
+X,
+ExternalLink
 } from "lucide-react";
 import Link from "@/components/pending-link";
 
@@ -69,41 +70,49 @@ import { useNetworkStatus, isNetworkOrTimeoutError } from "@/lib/offline/network
 import { MorningReminderPrompt } from "@/components/morning-reminder-prompt";
 import { StudentNewsCard } from "@/components/dashboard/student-news-card";
 
+function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
+
 export default function DashboardPage() {
   const resource = useApiResource<DashboardData>('/api/v1/dashboard');
   const account = useBrowserAccount();
   const flameScrollRef = useRef<HTMLDivElement>(null);
-  const [showLexisModal, setShowLexisModal] = useState(false);
+  const [showChannelModal, setShowChannelModal] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const dismissed = localStorage.getItem("jambprep_lexis_modal_dismissed");
+      const dismissed = localStorage.getItem("jambprep_whatsapp_channel_dismissed");
       if (!dismissed) {
-        setShowLexisModal(true);
+        setShowChannelModal(true);
       }
     }
   }, []);
 
-  const handleDismissLexisModal = () => {
-    setShowLexisModal(false);
+  const handleDismissChannelModal = () => {
+    setShowChannelModal(false);
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("jambprep_lexis_modal_dismissed", "true");
+        localStorage.setItem("jambprep_whatsapp_channel_dismissed", "true");
       } catch (err) {
-        console.error("Failed to dismiss modal in localStorage:", err);
+        console.error("Failed to dismiss channel modal in localStorage:", err);
       }
     }
   };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && showLexisModal) {
-        handleDismissLexisModal();
+      if (e.key === "Escape" && showChannelModal) {
+        handleDismissChannelModal();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showLexisModal]);
+  }, [showChannelModal]);
 
   useEffect(() => {
     const scrollToLast = () => {
@@ -780,14 +789,14 @@ export default function DashboardPage() {
 
       {/* Footer */}
 
-      {/* Lexis & Word Games Pop-up Modal */}
-      {showLexisModal && (
+      {/* WhatsApp Official Channel Pop-up Modal */}
+      {showChannelModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="lexis-modal-title"
-          onClick={handleDismissLexisModal}
+          aria-labelledby="channel-modal-title"
+          onClick={handleDismissChannelModal}
         >
           <div
             className="relative w-full max-w-lg rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950 via-[#092E28] to-emerald-900 p-6 sm:p-8 text-white shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
@@ -801,22 +810,13 @@ export default function DashboardPage() {
               {/* Header: Badge on left, Close button on right */}
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider border border-emerald-400/20 min-w-0">
-                  {isPremium ? (
-                    <>
-                      <BookOpen size={12} className="shrink-0 text-emerald-300" />
-                      <span className="truncate">UTME Lexis & Oral English</span>
-                    </>
-                  ) : (
-                    <>
-                      <Lock size={12} className="shrink-0 text-amber-300" />
-                      <span className="truncate">Pro · UTME Lexis & Oral English</span>
-                    </>
-                  )}
+                  <WhatsAppIcon className="h-3.5 w-3.5 fill-emerald-300 shrink-0" />
+                  <span className="truncate">Official WhatsApp Channel</span>
                 </div>
 
                 <button
                   type="button"
-                  onClick={handleDismissLexisModal}
+                  onClick={handleDismissChannelModal}
                   className="shrink-0 flex size-8 sm:size-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white transition cursor-pointer active:scale-95 border border-white/10"
                   aria-label="Close modal"
                 >
@@ -824,64 +824,39 @@ export default function DashboardPage() {
                 </button>
               </div>
 
-              <h2 id="lexis-modal-title" className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Master Vocabulary & Speech Sounds
+              <h2 id="channel-modal-title" className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Follow the JAMBPrep By LecternIQ channel on WhatsApp
               </h2>
 
               <p className="mt-2 text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                Boost your Use of English score with high-yield UTME words, syllable stress drills, silent letter hunting, and rhyme rush games.
+                Stay updated with official JAMB 2026 dates, syllabus changes, high-yield revision tips, and weekly CBT mock schedules directly in WhatsApp.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">📖 680+ Words & English Dictionary</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">🔊 IPA & Native Audio</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">🎮 4 Games (300 Words Each)</span>
+                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">⚡ Real-time JAMB 2026 Alerts</span>
+                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">📝 Daily Question Breakdown</span>
+                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-100 font-medium">🏆 Free Weekly Mock Links</span>
               </div>
 
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                {isPremium ? (
-                  <>
-                    <Link
-                      href="/study"
-                      onClick={handleDismissLexisModal}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-xs sm:text-sm font-bold text-[#092E28] hover:bg-emerald-50 transition shadow-md flex-1 text-center"
-                    >
-                      <BookOpen size={16} /> Open Study Summaries
-                    </Link>
-                    <Link
-                      href="/study"
-                      onClick={handleDismissLexisModal}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-800/40 px-5 py-3 text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70 transition flex-1 text-center"
-                    >
-                      <span>Explore Topics</span> <ArrowRight size={16} />
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/pricing"
-                      onClick={handleDismissLexisModal}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 text-amber-950 px-5 py-3 text-xs sm:text-sm font-bold hover:bg-amber-300 transition shadow-md flex-1 text-center cursor-pointer"
-                    >
-                      {isSchoolAttached ? (
-                        <>
-                          <Building2 size={16} /> Contact School Admin to Unlock
-                        </>
-                      ) : (
-                        <>
-                          <Lock size={16} /> Unlock with Pro (₦1,000)
-                        </>
-                      )}
-                    </Link>
-                    <Link
-                      href="/pricing"
-                      onClick={handleDismissLexisModal}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-800/40 px-5 py-3 text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70 transition flex-1 text-center cursor-pointer"
-                    >
-                      {isSchoolAttached ? "View School License" : "View Pro Plans"} <ArrowRight size={16} />
-                    </Link>
-                  </>
-                )}
+                <a
+                  href="https://whatsapp.com/channel/0029VbDUuq0C1Fu5dXjTsw38"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleDismissChannelModal}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold px-6 py-3.5 text-xs sm:text-sm transition-all shadow-md active:scale-95 cursor-pointer flex-1 text-center"
+                >
+                  <WhatsAppIcon className="h-4 w-4 fill-slate-950" />
+                  <span>Join WhatsApp Channel</span>
+                  <ExternalLink size={14} className="stroke-[2.5]" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleDismissChannelModal}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs sm:text-sm font-semibold text-emerald-100 hover:bg-white/20 transition cursor-pointer"
+                >
+                  Maybe Later
+                </button>
               </div>
             </div>
           </div>
