@@ -31,7 +31,8 @@ import {
   Building2,
   SignalLow,
   SignalMedium,
-  SignalHigh
+  SignalHigh,
+  Home
 } from "lucide-react";
 import Link from "@/components/pending-link";
 import { InspectableText } from "@/components/dictionary/inspectable-text";
@@ -477,51 +478,37 @@ export function PracticeClient({
               }
             />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              {effectiveReturnUrl && (
-                <Link
-                  href={effectiveReturnUrl}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#0e523e] transition-colors shadow-sm"
-                >
-                  <ArrowLeft size={16} />
-                  <span>Return to Study Note</span>
-                </Link>
-              )}
-              {isPremium ? (
-                <button
-                  onClick={() => {
-                    setQuestions([]);
-                    setIsCompleted(false);
-                    currentSessionRef.current=null;setSessionId(null);
-                    writeUrl(selectedSubject,selectedTopic?.slug);
-                    refreshCatalogue();
-                  }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-                >
-                  <RotateCcw size={16} /> Choose Another Topic
-                </button>
-              ) : (
-                <Link
-                  href="/pricing"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-6 py-3.5 text-sm font-semibold text-amber-900 hover:bg-amber-100 transition-colors"
-                >
-                  {tier.isSchoolAttached ? (
-                    <>
-                      <Building2 size={16} className="text-[#116149]" /> Contact School Admin for Unlimited Practice
-                    </>
-                  ) : (
-                    <>Upgrade for Unlimited Practice</>
-                  )}
-                </Link>
-              )}
+              <Link
+                href={effectiveReturnUrl || (selectedSubject ? `/study/?subject=${encodeURIComponent(selectedSubject)}` : "/study/")}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#116149] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0e523e] transition-colors shadow-sm"
+              >
+                <BookOpen size={16} />
+                <span>Notes</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setQuestions([]);
+                  setIsCompleted(false);
+                  currentSessionRef.current = null;
+                  setSessionId(null);
+                  setSelectedTopicSlug(undefined);
+                  writeUrl(selectedSubject, undefined);
+                  refreshCatalogue();
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+              >
+                <RotateCcw size={16} />
+                <span>Practice</span>
+              </button>
+
               <Link
                 href="/dashboard"
-                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
-                  effectiveReturnUrl
-                    ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                    : "bg-[#116149] text-white hover:bg-[#0e523e]"
-                }`}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
               >
-                Return to Dashboard <ArrowRight size={16} />
+                <Home size={16} />
+                <span>Dashboard</span>
               </Link>
             </div>
           </div>
@@ -711,7 +698,7 @@ export function PracticeClient({
             title="End practice session and return directly to study note"
           >
             <ArrowLeft size={14} className="text-[#116149]" />
-            <span>Return to Study Note</span>
+            <span>Notes</span>
           </button>
           <span className="text-[11px] text-slate-400 font-medium">
             Study Practice Check (5 Questions)
