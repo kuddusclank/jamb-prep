@@ -15,7 +15,6 @@ import {
   ArrowRight,
   Pin,
   LayoutDashboard,
-  Layers,
   Sparkles,
 } from "lucide-react";
 import type { PublicBlogPost } from "@/lib/blog/queries";
@@ -121,22 +120,13 @@ export default function ArticleReaderClient({ post }: { post: PublicBlogPost }) 
           {/* Right: Auth-Aware Actions */}
           <div className="flex items-center gap-2 shrink-0">
             {isAuthenticated ? (
-              <>
-                <Link
-                  href="/practice"
-                  className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/60 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
-                >
-                  <Layers size={13} className="text-[#116149]" />
-                  Practice
-                </Link>
-                <Link
-                  href={homeHref}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3 py-1.5 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
-                >
-                  <LayoutDashboard size={13} />
-                  <span>{homeLabel}</span>
-                </Link>
-              </>
+              <Link
+                href={homeHref}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#116149] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0e523e] transition"
+              >
+                <LayoutDashboard size={13} />
+                <span>{homeLabel}</span>
+              </Link>
             ) : (
               <>
                 <Link

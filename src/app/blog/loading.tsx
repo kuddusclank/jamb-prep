@@ -18,7 +18,6 @@ export default function BlogListingLoading() {
       {/* Hero Section Skeleton */}
       <section className="border-b border-zinc-200/60 bg-white px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl text-center space-y-4">
-          <div className="mx-auto h-6 w-48 rounded-full bg-zinc-200/60" />
           <div className="mx-auto h-10 w-3/4 rounded-xl bg-zinc-200/80" />
           <div className="mx-auto h-4 w-1/2 rounded bg-zinc-200/50" />
           <div className="mx-auto max-w-md pt-4">
