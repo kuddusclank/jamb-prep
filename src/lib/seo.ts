@@ -1,23 +1,52 @@
 import type { Metadata } from 'next';
+
 export const SITE_URL = 'https://jambprep.lecterniq.com';
-export function pageMetadata(title: string, description: string, path: string, index = false): Metadata {
-  const url = `${SITE_URL}${path}`;
+
+export const DEFAULT_SEO_KEYWORDS = [
+  'JAMB CBT practice',
+  'free online JAMB CBT practice test',
+  'JAMB past questions and answers',
+  'JAMB mock exam 2026',
+  'JAMB subject combination',
+  'JAMB brochure 2026',
+  'JAMB CBT app',
+  'UTME practice online',
+  'JAMB CBT simulator Nigeria',
+  'JAMB 8-key exam method',
+  'JAMB study notes',
+  'JAMB syllabus 2026',
+  'JAMBPrep by LecternIQ',
+  'LecternIQ',
+];
+
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  index = true,
+  customKeywords: string[] = []
+): Metadata {
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const url = `${SITE_URL}${cleanPath}`;
   const brandedTitle = `${title} | JAMBPrep by LecternIQ`;
+  const combinedKeywords = Array.from(new Set([...customKeywords, ...DEFAULT_SEO_KEYWORDS]));
+
   return {
     title,
     description,
-    keywords: [
-      'JAMBPrep',
-      'JAMBPrep by LecternIQ',
-      'JAMBPrep by Lecteriq',
-      'LecternIQ',
-      'UTME practice',
-      'JAMB CBT',
-      'JAMB mock exam',
-      'JAMB exam preparation',
-    ],
+    keywords: combinedKeywords,
     alternates: { canonical: url },
-    robots: { index, follow: true },
+    robots: {
+      index,
+      follow: true,
+      googleBot: {
+        index,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
       title: brandedTitle,
       description,
@@ -30,7 +59,7 @@ export function pageMetadata(title: string, description: string, path: string, i
           url: `${SITE_URL}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: 'JAMBPrep by LecternIQ — Prepare with confidence',
+          alt: 'JAMBPrep by LecternIQ — Prepare for JAMB UTME with Confidence',
         },
       ],
     },

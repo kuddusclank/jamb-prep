@@ -21,22 +21,25 @@ import { PolicyLinks } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   ...pageMetadata(
-    'JAMB UTME CBT Practice & Mock Exam Simulator',
-    'Prepare for Nigeria JAMB UTME 2026 with full-length 4-subject CBT mock exams, 420+ accredited course combinations, instant step-by-step explanations, and offline practice.',
+    'JAMB CBT Practice 2026 | Free Past Questions & Mock Exam Simulator',
+    'Prepare for JAMB UTME 2026 with free online CBT practice tests, official past questions and answers across 25+ subjects, full 4-subject timed mock exams, and official IBASS course combinations.',
     '/',
-    true
+    true,
+    [
+      'JAMB CBT practice',
+      'cbt jamb practise',
+      'free online JAMB CBT practice test',
+      'JAMB past questions and answers',
+      'JAMB mock exam 2026',
+      'JAMB mock exam simulator',
+      'JAMB subject combinations',
+      'JAMB CBT app',
+      'UTME practice online',
+      'JAMB past questions by topic',
+      'JAMB 8-key exam method',
+      'LecternIQ JAMBPrep',
+    ]
   ),
-  keywords: [
-    'JAMB CBT practice',
-    'JAMB mock exam simulator',
-    'JAMB 2026 practice questions',
-    'UTME practice online',
-    'JAMB subject combinations',
-    'JAMB CBT software Nigeria',
-    'free JAMB mock test',
-    'JAMB past questions and answers',
-    'LecternIQ JAMBPrep',
-  ],
 };
 
 const button = "inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#116149] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0b4936] hover:-translate-y-0.5";
