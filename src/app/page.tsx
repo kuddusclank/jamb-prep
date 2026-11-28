@@ -21,8 +21,8 @@ import { PolicyLinks } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   ...pageMetadata(
-    'JAMB CBT Practice 2026 | Free Past Questions & Mock Exam Simulator',
-    'Prepare for JAMB UTME 2026 with free online CBT practice tests, official past questions and answers across 25+ subjects, full 4-subject timed mock exams, and official IBASS course combinations.',
+    'JAMB CBT Practice 2027 | Free Past Questions & Mock Exam Simulator',
+    'Prepare for JAMB UTME 2027 with free online CBT practice tests, official past questions and answers across 25+ subjects, full 4-subject timed mock exams, and official IBASS course combinations.',
     '/',
     true,
     [
@@ -30,7 +30,8 @@ export const metadata: Metadata = {
       'cbt jamb practise',
       'free online JAMB CBT practice test',
       'JAMB past questions and answers',
-      'JAMB mock exam 2026',
+      'JAMB mock exam 2027',
+      'JAMB 2027 practice questions',
       'JAMB mock exam simulator',
       'JAMB subject combinations',
       'JAMB CBT app',
@@ -62,7 +63,7 @@ const faq = [
   ],
   [
     'How does Premium access work?',
-    'Premium access is ₦1,000 for 30 days during our launch offer (regularly ₦2,000) through December 31, 2026. It includes unlimited CBT mocks, unlimited practice questions, full answer explanations, and advanced study coach analytics. An eligible referral reward can reduce the first month to ₦500.',
+    'Premium access is ₦1,000 for 30 days during our launch offer (regularly ₦2,000) through December 31, 2027. It includes unlimited CBT mocks, unlimited practice questions, full answer explanations, and advanced study coach analytics. An eligible referral reward can reduce the first month to ₦500.',
   ],
   [
     'How do I find the correct JAMB subject combination for my course?',
@@ -131,7 +132,7 @@ export default function Home() {
         name: 'Premium Monthly Access',
         price: '1000',
         priceCurrency: 'NGN',
-        priceValidUntil: '2026-12-31',
+        priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
       },
     ],
@@ -517,7 +518,7 @@ export default function Home() {
                 name: 'Premium',
                 price: '₦1,000',
                 regularPrice: '₦2,000',
-                period: 'for 30 days · launch offer ends Dec 31, 2026',
+                period: 'for 30 days · launch offer ends Dec 31, 2027',
                 desc: 'Full access to practise, review and simulate CBT exams.',
                 features: [
                   'Unlimited 180-question full mock exams',

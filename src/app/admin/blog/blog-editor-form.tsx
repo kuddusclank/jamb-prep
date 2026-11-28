@@ -162,7 +162,7 @@ export function BlogEditorForm({ initialData, isEdit = false }: BlogEditorFormPr
               type="text"
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
-              placeholder="e.g. JAMB 2026 Registration Guide: Important Dates & Steps"
+              placeholder="e.g. JAMB 2027 Registration Guide: Important Dates & Steps"
               className="w-full rounded-xl border border-zinc-200/60 bg-white px-4 py-2.5 text-base font-semibold text-zinc-900 placeholder:text-zinc-300 focus:border-emerald-700 focus:outline-none shadow-xs"
             />
           </div>

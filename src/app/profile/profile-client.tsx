@@ -665,7 +665,7 @@ export function ProfileClient({
               Follow the JAMBPrep By LecternIQ channel on WhatsApp
             </h3>
             <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              Stay ahead with real-time JAMB 2026 registration updates, syllabus changes, study hacks, weekly mock exam timetables, and direct tips from top scorers.
+              Stay ahead with real-time JAMB 2027 registration updates, syllabus changes, study hacks, weekly mock exam timetables, and direct tips from top scorers.
             </p>
           </div>
 

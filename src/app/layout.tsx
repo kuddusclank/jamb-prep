@@ -8,14 +8,14 @@ export const viewport: Viewport = { themeColor: "#116149", viewportFit: "cover" 
 
 export const metadata: Metadata = {
   ...pageMetadata(
-    'JAMB CBT Practice, Mock Exams & Syllabus Notes',
-    'Prepare for Nigeria JAMB UTME 2026 with free CBT practice questions, full-length timed mock exams, official course combinations, and detailed diagnostic solutions.',
+    'JAMB CBT Practice, Mock Exams & Syllabus Notes (UTME 2027)',
+    'Prepare for Nigeria JAMB UTME 2027 with free CBT practice questions, full-length timed mock exams, official course combinations, and detailed diagnostic solutions.',
     '/',
     true
   ),
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'JAMBPrep by LecternIQ — JAMB CBT Practice & UTME Mock Exams',
+    default: 'JAMBPrep by LecternIQ — JAMB CBT Practice & UTME Mock Exams (2027)',
     template: '%s | JAMBPrep by LecternIQ',
   },
   applicationName: 'JAMBPrep by LecternIQ',
@@ -38,8 +38,8 @@ const rootStructuredData = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'JAMBPrep by LecternIQ',
-      alternateName: ['JAMBPrep', 'LecternIQ JAMB CBT', 'JAMB CBT Practice Portal'],
-      description: 'Free online JAMB CBT practice test, 4-subject timed mock exam simulator, and official IBASS course combination guide.',
+      alternateName: ['JAMBPrep', 'LecternIQ JAMB CBT', 'JAMB CBT Practice Portal 2027'],
+      description: 'Free online JAMB CBT practice test, 4-subject timed mock exam simulator, and official IBASS course combination guide for UTME 2027.',
       publisher: {
         '@id': `${SITE_URL}/#organization`,
       },

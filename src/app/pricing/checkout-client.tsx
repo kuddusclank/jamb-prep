@@ -278,7 +278,7 @@ export function CheckoutClient({ pricing }: CheckoutClientProps) {
                 <span className="text-sm font-semibold text-slate-400 line-through">₦2,000</span>
                 <span className="text-xs text-slate-500">/ 30 days</span>
               </div>
-              <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">Launch price · ends December 31, 2026</p>
+              <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">Launch price · ends December 31, 2027</p>
               {pricing.hasDiscount && <p className="mt-2 text-xs text-slate-600">Your referral reward lowers the launch price by another 50% for this first month.</p>}
             </div>
 

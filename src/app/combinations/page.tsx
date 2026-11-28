@@ -10,24 +10,25 @@ import { CombinationsClient } from './combinations-client';
 
 export const metadata: Metadata = {
   ...pageMetadata(
-    'JAMB Subject Combination Finder for All Courses (Official IBASS Guide)',
-    'Find the official JAMB UTME 4-subject combination, flexible electives, and target cut-off scores for 420+ accredited Nigerian university, polytechnic, and college courses.',
+    'JAMB Subject Combination Finder for All Courses (Official IBASS Guide 2027)',
+    'Find the official JAMB UTME 2027 4-subject combination, flexible electives, and target cut-off scores for 420+ accredited Nigerian university, polytechnic, and college courses.',
     '/combinations/',
-    true
+    true,
+    [
+      'JAMB subject combination 2027',
+      'JAMB subject combination for all courses',
+      'UTME subject combination finder',
+      'JAMB IBASS brochure 2027',
+      'JAMB subject combination for Medicine and Surgery',
+      'JAMB subject combination for Computer Science',
+      'JAMB subject combination for Nursing',
+      'JAMB subject combination for Law',
+      'JAMB subject combination for Accounting',
+      'JAMB subject combination for Mass Communication',
+      'JAMBPrep by LecternIQ',
+      'UTME 2027',
+    ]
   ),
-  keywords: [
-    'JAMB subject combination',
-    'JAMB subject combination for all courses',
-    'UTME subject combination finder',
-    'JAMB IBASS brochure',
-    'JAMB subject combination for Medicine and Surgery',
-    'JAMB subject combination for Computer Science',
-    'JAMB subject combination for Nursing',
-    'JAMB subject combination for Law',
-    'JAMB subject combination for Accounting',
-    'JAMB subject combination for Mass Communication',
-    'JAMBPrep by LecternIQ',
-  ],
 };
 
 export default function CombinationsPage() {

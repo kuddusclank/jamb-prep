@@ -2,8 +2,8 @@ import { pageMetadata } from '@/lib/seo';
 import type { ReactNode } from 'react';
 
 export const metadata = pageMetadata(
-  "Plans & Pricing — Free CBT Practice & Pro Access",
-  "Compare free daily JAMB CBT practice sessions with Pro full-length timed UTME mock exams, offline practice packs, and unlimited diagnostic insights.",
+  "Plans & Pricing — Free CBT Practice & Pro Access (UTME 2027)",
+  "Compare free daily JAMB CBT practice sessions with Pro full-length timed UTME 2027 mock exams, offline practice packs, and unlimited diagnostic insights.",
   "/pricing/",
   true,
   [
@@ -11,6 +11,7 @@ export const metadata = pageMetadata(
     'JAMB practice plan',
     'JAMB mock exam price',
     'JAMBPrep Pro',
+    'JAMB 2027 price',
   ]
 );
 
