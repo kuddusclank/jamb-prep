@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Pin,
   LayoutDashboard,
+  Layers,
   Sparkles,
 } from "lucide-react";
 import type { PublicBlogPost } from "@/lib/blog/queries";
