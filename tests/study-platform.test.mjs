@@ -33,7 +33,7 @@ test("Study Platform — Data Registry Integrity", async (t) => {
     assert.equal(eng.isCompulsory, true);
     assert.equal(eng.questionCount, 60);
     assert.equal(eng.timeTargetMinutes, 40);
-    assert.ok(eng.topics.length >= 10, "ENG must have syllabus topics");
+    assert.equal(eng.topics.length, 16, "ENG must have exactly 16 canonical syllabus topics");
     assert.ok(eng.strategies.length === 10, "ENG must have 10 golden exam strategies");
   });
 
@@ -44,7 +44,7 @@ test("Study Platform — Data Registry Integrity", async (t) => {
     assert.equal(mth.isCompulsory, false);
     assert.equal(mth.questionCount, 40);
     assert.equal(mth.timeTargetMinutes, 25);
-    assert.equal(mth.topics.length, 18);
+    assert.equal(mth.topics.length, 19);
     assert.equal(mth.strategies.length, 10);
 
     const numBases = mth.topics.find((t) => t.slug === "number-bases");

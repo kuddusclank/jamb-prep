@@ -9,6 +9,86 @@ export interface StudyPracticeTopicTarget {
 
 export const STUDY_TO_PRACTICE_MAP: Record<string, Record<string, StudyPracticeTopicTarget>> = {
   "ENG": {
+    "reading-comprehension-mastery": {
+      "practiceSlug": "reading-comprehension",
+      "practiceTitle": "Reading Comprehension",
+      "questionCount": 73
+    },
+    "the-cloze-passage": {
+      "practiceSlug": "lexis-and-structure",
+      "practiceTitle": "Lexis and Structure (The Cloze Passage)",
+      "questionCount": 122
+    },
+    "the-prescribed-reading-text": {
+      "practiceSlug": "prescribed-prose-novel",
+      "practiceTitle": "Prescribed Prose Novel (The Lekki Headmaster)",
+      "questionCount": 146
+    },
+    "synonyms": {
+      "practiceSlug": "synonyms",
+      "practiceTitle": "Synonyms",
+      "questionCount": 102
+    },
+    "antonyms": {
+      "practiceSlug": "antonyms",
+      "practiceTitle": "Antonyms",
+      "questionCount": 97
+    },
+    "sentence-interpretation-and-idioms": {
+      "practiceSlug": "sentence-interpretation",
+      "practiceTitle": "Sentence Interpretation & Idioms",
+      "questionCount": 24
+    },
+    "lexical-and-grammatical-concord": {
+      "practiceSlug": "lexis-and-structure",
+      "practiceTitle": "Lexis and Structure (Concord & Agreement)",
+      "questionCount": 122
+    },
+    "tenses-aspects-and-mood": {
+      "practiceSlug": "lexis-and-structure",
+      "practiceTitle": "Lexis and Structure (Tenses & Mood)",
+      "questionCount": 122
+    },
+    "prepositions-phrasal-verbs-and-collocations": {
+      "practiceSlug": "prepositions-and-phrasal-verbs",
+      "practiceTitle": "Prepositions and Phrasal Verbs",
+      "questionCount": 2
+    },
+    "clauses-and-sentence-architecture": {
+      "practiceSlug": "lexis-and-structure",
+      "practiceTitle": "Lexis and Structure (Clauses & Syntax)",
+      "questionCount": 122
+    },
+    "punctuation-capitalization-and-spelling": {
+      "practiceSlug": "lexis-and-structure",
+      "practiceTitle": "Lexis and Structure (Punctuation & Spelling)",
+      "questionCount": 122
+    },
+    "vowel-sounds": {
+      "practiceSlug": "vowel-sounds",
+      "practiceTitle": "Vowel Sounds",
+      "questionCount": 26
+    },
+    "consonant-sounds-and-silent-letters": {
+      "practiceSlug": "consonant-sounds",
+      "practiceTitle": "Consonant Sounds & Silent Letters",
+      "questionCount": 17
+    },
+    "rhymes-and-homophones": {
+      "practiceSlug": "rhyme-schemes-and-rhymes",
+      "practiceTitle": "Rhyme Schemes, Rhymes & Homophones",
+      "questionCount": 4
+    },
+    "word-stress": {
+      "practiceSlug": "stress-patterns",
+      "practiceTitle": "Stress Patterns (Word Stress)",
+      "questionCount": 46
+    },
+    "emphatic-stress-and-intonation": {
+      "practiceSlug": "stress-patterns",
+      "practiceTitle": "Stress Patterns (Emphatic Stress)",
+      "questionCount": 46
+    },
     "the-anatomy-of-a-jamb-passage": {
       "practiceSlug": "prescribed-prose-novel",
       "practiceTitle": "Prescribed Prose Novel (The Lekki Headmaster)",
@@ -1520,34 +1600,34 @@ export function getStudyNoteUrl(
       // 2. High-specificity subject-aware domain heuristics (covers top tested JAMB sections)
       if (subj === "ENG") {
         if (cleanTarget.includes("novel") || cleanTarget.includes("lekki") || cleanTarget.includes("headmaster")) {
-          return `/study/?subject=ENG&topic=what-candidates-must-master-for-the-prescribed-novel`;
+          return `/study/?subject=ENG&topic=the-prescribed-reading-text`;
         }
         if (cleanTarget.includes("comprehension") || cleanTarget.includes("passage")) {
-          return `/study/?subject=ENG&topic=the-anatomy-of-a-jamb-passage`;
+          return `/study/?subject=ENG&topic=reading-comprehension-mastery`;
         }
         if (cleanTarget.includes("cloze")) {
-          return `/study/?subject=ENG&topic=what-is-a-cloze-test`;
+          return `/study/?subject=ENG&topic=the-cloze-passage`;
         }
         if (cleanTarget.includes("lexis") || cleanTarget.includes("structure") || cleanTarget.includes("concord")) {
-          return `/study/?subject=ENG&topic=the-12-mandatory-rules-of-concord-for-utme`;
+          return `/study/?subject=ENG&topic=lexical-and-grammatical-concord`;
         }
         if (cleanTarget.includes("antonym")) {
-          return `/study/?subject=ENG&topic=key-high-frequency-antonyms-pairs-in-utme`;
+          return `/study/?subject=ENG&topic=antonyms`;
         }
         if (cleanTarget.includes("synonym")) {
-          return `/study/?subject=ENG&topic=high-frequency-jamb-synonyms-list`;
+          return `/study/?subject=ENG&topic=synonyms`;
         }
         if (cleanTarget.includes("stress")) {
-          return `/study/?subject=ENG&topic=how-emphatic-stress-is-tested-in-jamb`;
+          return `/study/?subject=ENG&topic=word-stress`;
         }
         if (cleanTarget.includes("consonant")) {
-          return `/study/?subject=ENG&topic=tricky-consonant-identifications`;
+          return `/study/?subject=ENG&topic=consonant-sounds-and-silent-letters`;
         }
         if (cleanTarget.includes("vowel")) {
-          return `/study/?subject=ENG&topic=the-12-pure-vowels-monophthongs`;
+          return `/study/?subject=ENG&topic=vowel-sounds`;
         }
         if (cleanTarget.includes("idiom") || cleanTarget.includes("figurative")) {
-          return `/study/?subject=ENG&topic=essential-idioms-figurative-expressions-for-utme`;
+          return `/study/?subject=ENG&topic=sentence-interpretation-and-idioms`;
         }
       }
 
