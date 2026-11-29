@@ -3,6 +3,7 @@ import Script from "next/script";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 import PwaProvider from "@/components/pwa-provider";
+import { WhatsAppChannelPrompt } from "@/components/whatsapp-channel-prompt";
 
 export const viewport: Viewport = { themeColor: "#116149", viewportFit: "cover" };
 
@@ -95,6 +96,7 @@ export default function RootLayout({
         />
         {children}
         <PwaProvider />
+        <WhatsAppChannelPrompt />
       </body>
     </html>
   );

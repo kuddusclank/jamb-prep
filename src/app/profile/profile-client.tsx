@@ -652,20 +652,20 @@ export function ProfileClient({
       </div>
 
       {/* Community Section: WhatsApp Channel */}
-      <div className="rounded-3xl border border-emerald-950/10 bg-gradient-to-br from-emerald-900 via-[#092E28] to-slate-900 p-6 sm:p-8 text-white shadow-xs relative overflow-hidden">
+      <div className="rounded-3xl border border-emerald-950/10 bg-gradient-to-br from-emerald-900 via-[#092E28] to-slate-900 p-5 sm:p-7 text-white shadow-xs relative overflow-hidden">
         {/* Subtle decorative glow */}
         <div className="absolute -top-16 -right-16 size-40 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider border border-emerald-400/20">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1.5 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider border border-emerald-400/20">
               <WhatsAppIcon className="h-3 w-3 fill-emerald-300" />
               <span>Official WhatsApp Channel</span>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
-              Follow the JAMBPrep By LecternIQ channel on WhatsApp
+            <h3 className="text-base sm:text-lg font-bold tracking-tight text-white">
+              Join the JAMBPrep Community
             </h3>
             <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-              Stay ahead with real-time JAMB 2027 registration updates, syllabus changes, study hacks, weekly mock exam timetables, and direct tips from top scorers.
+              Stay ahead with real-time JAMB 2027 registration updates, syllabus changes, study hacks, and free weekly CBT mock links directly on WhatsApp.
             </p>
           </div>
 
@@ -673,11 +673,11 @@ export function ProfileClient({
             href="https://whatsapp.com/channel/0029VbDUuq0C1Fu5dXjTsw38"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold px-6 py-3.5 text-xs sm:text-sm transition-all shadow-md active:scale-95 cursor-pointer"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-bold px-5 py-3 text-xs sm:text-sm transition-all shadow-md active:scale-95 cursor-pointer text-center shrink-0"
           >
-            <WhatsAppIcon className="h-4 w-4 fill-slate-950" />
+            <WhatsAppIcon className="h-4 w-4 fill-slate-950 shrink-0" />
             <span>Follow on WhatsApp</span>
-            <ExternalLink size={14} className="stroke-[2.5]" />
+            <ExternalLink size={13} className="stroke-[2.5]" />
           </a>
         </div>
       </div>
