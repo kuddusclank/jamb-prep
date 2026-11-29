@@ -50,10 +50,200 @@ export function Reveal({ children, className = "" }: { children: ReactNode; clas
 }
 
 /**
- * Scrapped out by user request in favor of global disposable WhatsApp Channel prompt.
+ * 10-Second Smart Prompt Dialog for Guest Visitors on `/` (C03)
+ * Uses native `<dialog closedby="any">` + `showModal()` with fallback backdrop click dismissal.
+ * Mobile-optimized CTA button layout prevents clustered/wrapped text.
  */
 export function CombinationPromptDialog() {
-  return null;
+  const router = useRouter();
+  const account = useBrowserAccount();
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const [shouldRender, setShouldRender] = useState(false);
+
+  const isAuthenticated = Boolean(account.identity?.user);
+
+  function markDismissed() {
+    try {
+      window.sessionStorage.setItem(COMBO_PROMPT_DISMISSED_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function closePrompt() {
+    markDismissed();
+    const dialog = dialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+    setShouldRender(false);
+  }
+
+  useEffect(() => {
+    if (isAuthenticated) return;
+
+    // Suppress prompt inside installed PWA / standalone environments
+    if (typeof window !== "undefined") {
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        Boolean((navigator as Navigator & { standalone?: boolean }).standalone) ||
+        window.location.search.includes("source=pwa") ||
+        document.referrer.includes("android-app://");
+      if (isStandalone) return;
+    }
+
+    try {
+      if (window.sessionStorage.getItem(COMBO_PROMPT_DISMISSED_SESSION_KEY) === "1") {
+        return;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (getLockedCombination() !== null) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (isAuthenticated || hasInteractedWithInlineCombinationFinder) {
+        return;
+      }
+      if (getLockedCombination() !== null) {
+        return;
+      }
+      try {
+        if (window.sessionStorage.getItem(COMBO_PROMPT_DISMISSED_SESSION_KEY) === "1") {
+          return;
+        }
+      } catch {
+        // Ignore
+      }
+      setShouldRender(true);
+    }, 10_000);
+
+    return () => window.clearTimeout(timer);
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!shouldRender || !dialog) return;
+
+    if (!dialog.open && typeof dialog.showModal === "function") {
+      try {
+        dialog.showModal();
+      } catch {
+        // Fallback if already open
+      }
+    }
+
+    // Fallback for browsers that do not yet support `closedby="any"` on HTMLDialogElement
+    function handleDialogClick(event: MouseEvent) {
+      if (!dialog) return;
+      if (event.target === dialog) {
+        const rect = dialog.getBoundingClientRect();
+        const isInDialog =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!isInDialog) {
+          dialog.close();
+        }
+      }
+    }
+
+    function handleDialogClose() {
+      markDismissed();
+      setShouldRender(false);
+    }
+
+    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+      dialog.addEventListener("click", handleDialogClick);
+    }
+    dialog.addEventListener("close", handleDialogClose);
+
+    return () => {
+      dialog.removeEventListener("click", handleDialogClick);
+      dialog.removeEventListener("close", handleDialogClose);
+    };
+  }, [shouldRender]);
+
+  if (!shouldRender || isAuthenticated) {
+    return null;
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby="combo-prompt-title"
+      aria-describedby="combo-prompt-desc"
+      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-emerald-950/15 bg-white p-5 sm:p-7 text-[#092E28] shadow-2xl backdrop:bg-slate-950/55 backdrop:backdrop-blur-xs"
+    >
+      <div className="flex items-start justify-between gap-3 mb-3.5">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f4ee] px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#0b4936]">
+          <Compass size={12} /> Official JAMB IBASS Guide
+        </span>
+        <button
+          type="button"
+          onClick={closePrompt}
+          aria-label="Close prompt"
+          className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      <h2 id="combo-prompt-title" className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">
+        Don&rsquo;t know your JAMB combination?
+      </h2>
+
+      <p id="combo-prompt-desc" className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+        Enter your dream course to get your official 4 UTME subjects, flexible elective options, and target score before you start practicing.
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {["Medicine & Surgery", "Computer Science", "Common Law", "Nursing Science", "Accounting", "Mass Communication"].map(
+          (courseLabel) => (
+            <button
+              key={courseLabel}
+              type="button"
+              onClick={() => {
+                markDismissed();
+                if (dialogRef.current?.open) dialogRef.current.close();
+                router.push(`/combinations?q=${encodeURIComponent(courseLabel)}`);
+              }}
+              className="rounded-full border border-emerald-950/10 bg-[#fafbf7] px-3 py-1 text-xs font-semibold text-slate-700 hover:border-[#116149] hover:text-[#116149] cursor-pointer"
+            >
+              {courseLabel}
+            </button>
+          )
+        )}
+      </div>
+
+      <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => {
+            markDismissed();
+            if (dialogRef.current?.open) dialogRef.current.close();
+            router.push("/combinations");
+          }}
+          className="flex-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#116149] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#0b4936] transition cursor-pointer shadow-xs whitespace-nowrap active:scale-[0.99]"
+        >
+          <span>Find My Subjects</span>
+          <ArrowRight size={15} />
+        </button>
+        <button
+          type="button"
+          onClick={closePrompt}
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200/90 bg-white px-4 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition cursor-pointer whitespace-nowrap active:scale-[0.99]"
+        >
+          I Know Mine
+        </button>
+      </div>
+    </dialog>
+  );
 }
 
 const QUICK_LANDING_COURSES = [

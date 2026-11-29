@@ -15,7 +15,7 @@ import {
   BarChart3, 
   LogOut 
 } from "lucide-react";
-import { MobileMenu, Reveal } from "./landing-interactions";
+import { CombinationPromptDialog, MobileMenu, Reveal } from "./landing-interactions";
 import { UserDropdown } from "@/components/user-dropdown";
 import { PolicyLinks } from "@/components/legal-page";
 
@@ -170,6 +170,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <a href="#main" className="skip-link">Skip to content</a>
+      <CombinationPromptDialog />
 
       {/* Header Navigation */}
       <header className="sticky top-0 z-40 border-b border-emerald-950/10 bg-[#fafbf7]/95 backdrop-blur-lg">
