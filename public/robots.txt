@@ -8,6 +8,7 @@ Allow: /combinations/
 Allow: /combinations/*
 Allow: /blog/
 Allow: /blog/*
+Allow: /download/
 Allow: /pricing/
 Allow: /schools/
 Allow: /login/

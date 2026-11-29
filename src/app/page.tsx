@@ -206,6 +206,9 @@ export default function Home() {
               <Link href="/blog" className="hover:text-[#116149] font-medium transition-colors">
                 Blog
               </Link>
+              <Link href="/download" className="hover:text-[#116149] font-medium transition-colors">
+                Download App
+              </Link>
               {!isPremium && (
                 <Link href="/referrals" className="text-amber-800 font-semibold hover:text-amber-900 flex items-center gap-1 text-xs">
                   50% Off
@@ -221,6 +224,7 @@ export default function Home() {
               <a href="#how-it-works" className="hover:text-[#116149] transition-colors">How it works</a>
               <a href="#pricing" className="hover:text-[#116149] transition-colors">Pricing</a>
               <Link href="/blog" className="hover:text-[#116149] transition-colors">Blog</Link>
+              <Link href="/download" className="hover:text-[#116149] transition-colors">Download App</Link>
               <a href="#faq" className="hover:text-[#116149] transition-colors">FAQs</a>
               <Link href="/schools" className="hover:text-[#116149] font-medium text-[#116149] transition-colors">For Schools</Link>
             </nav>
@@ -675,6 +679,7 @@ export default function Home() {
           An independent UTME preparation platform. Not affiliated with the Joint Admissions and Matriculation Board.
         </p>
         <div className="flex items-center gap-4 self-start">
+          <Link href="/download" className="hover:text-[#116149] font-medium transition-colors">Download App</Link>
           <a href="#faq" className="hover:text-[#116149] transition-colors">FAQs</a>
           <a href="#main" className="inline-flex min-h-11 items-center gap-2">Back to top ↑</a>
         </div>

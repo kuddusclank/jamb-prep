@@ -86,9 +86,11 @@ export function CombinationPromptDialog() {
     if (typeof window !== "undefined") {
       const isStandalone =
         window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: window-controls-overlay)").matches ||
         Boolean((navigator as Navigator & { standalone?: boolean }).standalone) ||
         window.location.search.includes("source=pwa") ||
-        document.referrer.includes("android-app://");
+        document.referrer.includes("android-app://") ||
+        document.referrer.includes("app-info://platform/microsoft-store");
       if (isStandalone) return;
     }
 
@@ -748,6 +750,7 @@ export function MobileMenu() {
             <>
               {[
                 ['Check Combination', '/combinations'],
+                ['Download App', '/download'],
                 ['How it works', '#how-it-works'],
                 ['Pricing', '#pricing'],
                 ['FAQs', '#faq'],
