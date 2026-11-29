@@ -1,0 +1,22 @@
+[
+  {
+    "packageFamilyName": "LecternIQ.JAMBPrep_sfjtdmr8ayy1g",
+    "paths": [
+      "/*"
+    ],
+    "excludePaths": [
+      "/api/*",
+      "/admin/*"
+    ]
+  },
+  {
+    "packageFamilyName": "LecternIQ.JAMBPrep_9k1q23xvwp0mc",
+    "paths": [
+      "/*"
+    ],
+    "excludePaths": [
+      "/api/*",
+      "/admin/*"
+    ]
+  }
+]

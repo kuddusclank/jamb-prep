@@ -28,8 +28,13 @@ function loadMathRenderer() {
     isArabicText: (str) => /[\u0600-\u06FF]/.test(str),
   };
 
+  const mockNextLink = {
+    default: ({ href, children, ...props }) => React.createElement("a", { href, ...props }, children),
+  };
+
   const customRequire = (id) => {
     if (id === "react") return React;
+    if (id === "next/link") return mockNextLink;
     if (id === "katex") return mockKatex;
     if (id === "@/lib/utils") return mockUtils;
     throw new Error(`Unexpected import ${id}`);

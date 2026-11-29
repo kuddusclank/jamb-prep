@@ -356,4 +356,12 @@ select[aria-invalid="true"] { border-color: #dc2626; }
   }
 }
 
+/* Defensive safe-area inset if Windows/Edge activates Window Controls Overlay */
+@media (display-mode: window-controls-overlay) {
+  body {
+    padding-top: env(titlebar-area-height, 0px);
+  }
+}
+
+
 

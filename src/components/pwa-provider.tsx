@@ -49,6 +49,7 @@ export default function PwaProvider() {
   const [dismissed, setDismissed] = useState(false);
   const [update, setUpdate] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isInstalling, setIsInstalling] = useState(false);
   const [visible, setVisible] = useState(false);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
   const latestBuildIdRef = useRef<string | null>(null);
@@ -77,13 +78,16 @@ export default function PwaProvider() {
     // 2. Standalone / Installation detection
     const isStandaloneEnv = () => {
       const mode = window.matchMedia('(display-mode: standalone)');
-      const isStandaloneMedia = mode.matches;
+      const wcoMode = window.matchMedia('(display-mode: window-controls-overlay)');
+      const isStandaloneMedia = mode.matches || wcoMode.matches;
       const isStandaloneNav = Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
       const isPwaSource =
         window.location.search.includes('source=pwa') ||
+        window.location.search.includes('source=pwa_shortcut') ||
         window.location.search.includes('source=homescreen');
       const isAndroidApp = document.referrer.includes('android-app://');
-      return isStandaloneMedia || isStandaloneNav || isPwaSource || isAndroidApp;
+      const isWindowsStoreApp = document.referrer.includes('app-info://platform/microsoft-store');
+      return isStandaloneMedia || isStandaloneNav || isPwaSource || isAndroidApp || isWindowsStoreApp;
     };
 
     const mode = window.matchMedia('(display-mode: standalone)');
@@ -208,23 +212,46 @@ export default function PwaProvider() {
   if (!visible) return null;
   if (!update && (standalone || dismissed || (!install && !manual))) return null;
 
+  const supportsNativeWebInstall =
+    typeof navigator !== 'undefined' &&
+    typeof (navigator as Navigator & { install?: () => Promise<void> }).install === 'function';
+
   async function beginInstall() {
+    if (isInstalling) return;
+    if (supportsNativeWebInstall) {
+      setIsInstalling(true);
+      try {
+        await (navigator as Navigator & { install: () => Promise<void> }).install();
+        setStandalone(true);
+        setInstall(null);
+      } catch (err: unknown) {
+        if ((err as { name?: string })?.name !== 'AbortError') {
+          setInstructions(true);
+        }
+      } finally {
+        setIsInstalling(false);
+      }
+      return;
+    }
     if (!install) {
       setInstructions(true);
       return;
     }
     const event = install;
+    setInstall(null);
+    setIsInstalling(true);
     try {
       await event.prompt();
       const result = await event.userChoice;
       if (result.outcome === 'accepted') {
         setStandalone(true);
-        setInstall(null);
       } else {
         dismiss();
       }
     } catch {
       setInstructions(true);
+    } finally {
+      setIsInstalling(false);
     }
   }
 
@@ -394,11 +421,13 @@ export default function PwaProvider() {
 
             <div className={styles.actions}>
               <button
+                type="button"
                 className={styles.installBtn}
+                aria-disabled={isInstalling ? 'true' : undefined}
                 onClick={() => void beginInstall()}
               >
                 <Download size={17} />
-                <span>{install ? 'Install App (1-Tap)' : 'How to Add to Home Screen'}</span>
+                <span>{install || supportsNativeWebInstall ? 'Install App (1-Tap)' : 'How to Add to Home Screen'}</span>
               </button>
               <button className={styles.dismissBtn} onClick={dismiss}>
                 Maybe Later
