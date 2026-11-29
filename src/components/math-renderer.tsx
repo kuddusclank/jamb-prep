@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import katex from 'katex';
 import { isArabicText } from '@/lib/utils';
 
@@ -8,7 +9,7 @@ interface MathRendererProps {
 }
 
 const TOKEN_REGEX =
-  /(\u0000(?:MATH|CODE|BI|BOLD|IT)_\d+\u0000|<(?:u|i|em|b|strong|sub|sup)(?:\s+[^>]*)?>[\s\S]+?<\/(?:u|i|em|b|strong|sub|sup)>)/gi;
+  /(\u0000(?:MATH|CODE|LINK|BI|BOLD|IT)_\d+\u0000|<(?:u|i|em|b|strong|sub|sup|a)(?:\s+[^>]*)?>[\s\S]+?<\/(?:u|i|em|b|strong|sub|sup|a)>)/gi;
 
 /**
  * Normalizes common chemical and LaTeX edge cases so KaTeX can render without double-subscript errors.
@@ -72,6 +73,11 @@ function renderKaTeXToken(rawToken: string, key: string): React.ReactNode {
   }
 }
 
+interface LinkToken {
+  label: string;
+  href: string;
+}
+
 /**
  * Hierarchically expands tokenized markdown placeholders and safe HTML tags into React nodes
  * using the shared document token table.
@@ -81,6 +87,7 @@ function expandTokens(
   keyPrefix: string,
   mathTokens: string[],
   codeTokens: string[],
+  linkTokens: LinkToken[],
   biTokens: string[],
   boldTokens: string[],
   italicTokens: string[],
@@ -113,49 +120,141 @@ function expandTokens(
           key={key}
           className="px-1.5 py-0.5 rounded-md bg-slate-100 font-mono text-[12px] text-slate-800 border border-slate-200"
         >
-          {expandTokens(code, key, mathTokens, codeTokens, biTokens, boldTokens, italicTokens, depth + 1)}
+          {expandTokens(code, key, mathTokens, codeTokens, linkTokens, biTokens, boldTokens, italicTokens, depth + 1)}
         </code>
       );
     }
 
-    // 3. Bold-Italic placeholder (***...***)
+    // 3. Link placeholder ([text](url))
+    const linkMatch = part.match(/^\u0000LINK_(\d+)\u0000$/);
+    if (linkMatch) {
+      const linkToken = linkTokens[Number(linkMatch[1])];
+      if (!linkToken) return null;
+      const { label, href } = linkToken;
+      const isExternal =
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('tel:');
+      const inner = expandTokens(
+        label,
+        key,
+        mathTokens,
+        codeTokens,
+        linkTokens,
+        biTokens,
+        boldTokens,
+        italicTokens,
+        depth + 1
+      );
+
+      if (isExternal) {
+        return (
+          <a
+            key={key}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#116149] underline decoration-1 underline-offset-2 hover:text-[#0b4231] hover:decoration-2 transition-all cursor-pointer"
+          >
+            {inner}
+          </a>
+        );
+      }
+
+      return (
+        <Link
+          key={key}
+          href={href}
+          className="font-medium text-[#116149] underline decoration-1 underline-offset-2 hover:text-[#0b4231] hover:decoration-2 transition-all cursor-pointer"
+        >
+          {inner}
+        </Link>
+      );
+    }
+
+    // 4. Bold-Italic placeholder (***...***)
     const biMatch = part.match(/^\u0000BI_(\d+)\u0000$/);
     if (biMatch) {
       const inner = biTokens[Number(biMatch[1])];
       return (
         <strong key={key} className="font-semibold italic">
-          {expandTokens(inner, key, mathTokens, codeTokens, biTokens, boldTokens, italicTokens, depth + 1)}
+          {expandTokens(inner, key, mathTokens, codeTokens, linkTokens, biTokens, boldTokens, italicTokens, depth + 1)}
         </strong>
       );
     }
 
-    // 4. Bold placeholder (**...**)
+    // 5. Bold placeholder (**...**)
     const boldMatch = part.match(/^\u0000BOLD_(\d+)\u0000$/);
     if (boldMatch) {
       const inner = boldTokens[Number(boldMatch[1])];
       return (
         <strong key={key} className="font-semibold">
-          {expandTokens(inner, key, mathTokens, codeTokens, biTokens, boldTokens, italicTokens, depth + 1)}
+          {expandTokens(inner, key, mathTokens, codeTokens, linkTokens, biTokens, boldTokens, italicTokens, depth + 1)}
         </strong>
       );
     }
 
-    // 5. Italic placeholder (*...* or _..._)
+    // 6. Italic placeholder (*...* or _..._)
     const itMatch = part.match(/^\u0000IT_(\d+)\u0000$/);
     if (itMatch) {
       const inner = italicTokens[Number(itMatch[1])];
       return (
         <em key={key} className="italic">
-          {expandTokens(inner, key, mathTokens, codeTokens, biTokens, boldTokens, italicTokens, depth + 1)}
+          {expandTokens(inner, key, mathTokens, codeTokens, linkTokens, biTokens, boldTokens, italicTokens, depth + 1)}
         </em>
       );
     }
 
-    // 6. Safe HTML tags: <u>, <i>, <em>, <b>, <strong>, <sub>, <sup>
+    // 7. Safe HTML links: <a href="...">...</a>
+    const aTagMatch = part.match(/^<a(?:\s+[^>]*?href=["']([^"']*)["'][^>]*)?>([\s\S]+?)<\/a>$/i);
+    if (aTagMatch) {
+      const href = aTagMatch[1] || '#';
+      const inner = expandTokens(
+        aTagMatch[2],
+        key,
+        mathTokens,
+        codeTokens,
+        linkTokens,
+        biTokens,
+        boldTokens,
+        italicTokens,
+        depth + 1
+      );
+      const isExternal =
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('tel:');
+      if (isExternal) {
+        return (
+          <a
+            key={key}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#116149] underline decoration-1 underline-offset-2 hover:text-[#0b4231] hover:decoration-2 transition-all cursor-pointer"
+          >
+            {inner}
+          </a>
+        );
+      }
+      return (
+        <Link
+          key={key}
+          href={href}
+          className="font-medium text-[#116149] underline decoration-1 underline-offset-2 hover:text-[#0b4231] hover:decoration-2 transition-all cursor-pointer"
+        >
+          {inner}
+        </Link>
+      );
+    }
+
+    // 8. Safe HTML tags: <u>, <i>, <em>, <b>, <strong>, <sub>, <sup>
     const tagMatch = part.match(/^<(u|i|em|b|strong|sub|sup)(?:\s+[^>]*)?>([\s\S]+)<\/\1>$/i);
     if (tagMatch) {
       const tag = tagMatch[1].toLowerCase();
-      const inner = expandTokens(tagMatch[2], key, mathTokens, codeTokens, biTokens, boldTokens, italicTokens, depth + 1);
+      const inner = expandTokens(tagMatch[2], key, mathTokens, codeTokens, linkTokens, biTokens, boldTokens, italicTokens, depth + 1);
       if (tag === 'u') {
         return (
           <u key={key} className="underline decoration-2 underline-offset-2">
@@ -222,7 +321,15 @@ export function MathRenderer({ content, className = '' }: MathRendererProps) {
     return `\u0000CODE_${idx}\u0000`;
   });
 
-  // Step 3: Extract bold-italic (***...***) into placeholders
+  // Step 3: Extract markdown links ([label](href)) into placeholders
+  const linkTokens: LinkToken[] = [];
+  text = text.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+    const idx = linkTokens.length;
+    linkTokens.push({ label, href });
+    return `\u0000LINK_${idx}\u0000`;
+  });
+
+  // Step 4: Extract bold-italic (***...***) into placeholders
   const biTokens: string[] = [];
   text = text.replace(/\*\*\*(?:(?!\*\*\*|\n\n)[\s\S])+?\*\*\*/g, (m) => {
     const idx = biTokens.length;
@@ -230,7 +337,7 @@ export function MathRenderer({ content, className = '' }: MathRendererProps) {
     return `\u0000BI_${idx}\u0000`;
   });
 
-  // Step 4: Extract bold (**...**) into placeholders
+  // Step 5: Extract bold (**...**) into placeholders
   const boldTokens: string[] = [];
   text = text.replace(/\*\*(?:(?!\*\*|\n\n)[\s\S])+?\*\*/g, (m) => {
     const idx = boldTokens.length;
@@ -238,7 +345,7 @@ export function MathRenderer({ content, className = '' }: MathRendererProps) {
     return `\u0000BOLD_${idx}\u0000`;
   });
 
-  // Step 5: Extract italic (*...* and _..._) into placeholders
+  // Step 6: Extract italic (*...* and _..._) into placeholders
   const italicTokens: string[] = [];
   text = text.replace(/(?<![\w*])\*(?!\s)(?:(?!\*|\n\n)[\s\S])+?(?<!\s)\*(?![\w*])/g, (m) => {
     const idx = italicTokens.length;
@@ -265,12 +372,32 @@ export function MathRenderer({ content, className = '' }: MathRendererProps) {
     });
   }
 
-  // Step 6: Expand all placeholders recursively into clean React nodes
+  // Also extract bold and italic markers that were nested inside link labels
+  for (let i = 0; i < linkTokens.length; i++) {
+    linkTokens[i].label = linkTokens[i].label.replace(/\*\*(?:(?!\*\*|\n\n)[\s\S])+?\*\*/g, (m) => {
+      const idx = boldTokens.length;
+      boldTokens.push(m.slice(2, -2));
+      return `\u0000BOLD_${idx}\u0000`;
+    });
+    linkTokens[i].label = linkTokens[i].label.replace(/(?<![\w*])\*(?!\s)(?:(?!\*|\n\n)[\s\S])+?(?<!\s)\*(?![\w*])/g, (m) => {
+      const idx = italicTokens.length;
+      italicTokens.push(m.slice(1, -1));
+      return `\u0000IT_${idx}\u0000`;
+    });
+    linkTokens[i].label = linkTokens[i].label.replace(/(?<![\w_])_(?!\s)(?:(?!_|\n\n)[\s\S])+?(?<!\s)_(?![\w_])/g, (m) => {
+      const idx = italicTokens.length;
+      italicTokens.push(m.slice(1, -1));
+      return `\u0000IT_${idx}\u0000`;
+    });
+  }
+
+  // Step 7: Expand all placeholders recursively into clean React nodes
   const renderedChildren = expandTokens(
     text,
     'math-root',
     mathTokens,
     codeTokens,
+    linkTokens,
     biTokens,
     boldTokens,
     italicTokens
